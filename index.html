@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Nhà Nước & Pháp Luật — Ôn Tập USSH • Gia Hân</title>
+<title>Pháp Luật Đại Cương — Ôn Tập USSH • Gia Hân</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,6 +24,10 @@
     --success-bg: #dcfce7;
     --danger: #b91c1c;
     --danger-bg: #fee2e2;
+    --info-bg: #eff6ff;
+    --info-border: #3b82f6;
+    --warn-bg: #fffbeb;
+    --warn-border: #d97706;
     --radius: 18px;
   }
 
@@ -42,6 +46,10 @@
     --success-bg: #143322;
     --danger: #f87171;
     --danger-bg: #3b191c;
+    --info-bg: #172554;
+    --info-border: #60a5fa;
+    --warn-bg: #332510;
+    --warn-border: #f59e0b;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -61,8 +69,8 @@
 
   .app-shell {
     width: 100%;
-    max-width: 880px;
-    padding: 18px 16px 48px;
+    max-width: 920px;
+    padding: 18px 16px 56px;
   }
 
   .topbar {
@@ -125,6 +133,7 @@
     align-items: center;
     gap: 6px;
     transition: transform 0.12s, border-color 0.15s;
+    font-family: inherit;
   }
 
   .icon-btn:hover { border-color: var(--gold); }
@@ -172,8 +181,9 @@
 
   .hero-banner p {
     margin: 0;
-    font-size: 14px;
+    font-size: 13.8px;
     color: #cbd5e1;
+    line-height: 1.45;
   }
 
   .stats-row {
@@ -196,7 +206,7 @@
     font-size: 15px;
     font-weight: 800;
     color: var(--navy);
-    margin: 20px 0 12px;
+    margin: 22px 0 12px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -204,7 +214,7 @@
 
   .mode-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 12px;
   }
 
@@ -220,6 +230,7 @@
     flex-direction: column;
     gap: 6px;
     color: var(--text);
+    font-family: inherit;
   }
 
   .mode-btn:hover {
@@ -231,6 +242,11 @@
   .mode-btn.primary-mode {
     background: var(--gold-light);
     border-color: var(--gold);
+  }
+
+  .mode-btn.new-mode {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, var(--card) 0%, var(--gold-light) 100%);
   }
 
   .mode-badge {
@@ -245,13 +261,14 @@
     color: var(--text);
   }
 
-  .primary-mode .mode-badge {
+  .primary-mode .mode-badge,
+  .new-mode .mode-badge {
     background: #1b2a41;
     color: #e3b866;
   }
 
-  .mode-title { font-size: 16px; font-weight: 800; }
-  .mode-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .mode-title { font-size: 15.8px; font-weight: 800; }
+  .mode-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
 
   .topic-grid {
     display: grid;
@@ -271,6 +288,7 @@
     gap: 12px;
     color: var(--text);
     transition: all 0.15s;
+    font-family: inherit;
   }
 
   .topic-btn:hover { border-color: var(--gold); background: var(--gold-light); }
@@ -278,13 +296,13 @@
   .topic-info strong { display: block; font-size: 14px; font-weight: 700; }
   .topic-info span { font-size: 12px; color: var(--muted); }
 
-  /* QUIZ SCREEN */
+  /* COMMON HEADER / PILLS / BUTTONS */
   .quiz-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     flex-wrap: wrap;
   }
 
@@ -307,6 +325,358 @@
     border-radius: 99px;
   }
 
+  .law-tag {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--navy);
+    border: 1px solid var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin: 0 2px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.15s;
+    font-family: inherit;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: #1b2a41; color: #e3b866; }
+  body.dark .btn-primary { background: #e3b866; color: #0f172a; }
+  .btn-secondary { background: var(--border); color: var(--text); }
+  .btn-gold { background: #c6922d; color: #fff; }
+  .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 10px; }
+
+  /* KNOWLEDGE SYSTEM SCREEN */
+  .search-bar-wrap {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14.5px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .search-input:focus { border-color: var(--gold); }
+
+  .filter-chips {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s;
+  }
+
+  .chip:hover { border-color: var(--gold); }
+  .chip.active {
+    background: #1b2a41;
+    color: #e3b866;
+    border-color: #1b2a41;
+  }
+  body.dark .chip.active {
+    background: #e3b866;
+    color: #0f172a;
+    border-color: #e3b866;
+  }
+
+  .acc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .acc-item {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
+    background: var(--card);
+    overflow: hidden;
+  }
+
+  .acc-head {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  .acc-head:hover { background: var(--gold-light); }
+
+  .acc-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .acc-title {
+    font-size: 15.2px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .acc-sub {
+    font-size: 12.2px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .acc-arrow {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    transition: transform 0.2s;
+  }
+
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+
+  .acc-body {
+    display: none;
+    padding: 4px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    line-height: 1.62;
+  }
+
+  .acc-item.open .acc-body { display: block; }
+
+  .acc-body ul {
+    margin: 8px 0;
+    padding-left: 18px;
+  }
+
+  .acc-body li { margin-bottom: 6px; }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 13.3px;
+  }
+
+  .mini-table th, .mini-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .mini-table th {
+    background: var(--gold-light);
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  .callout-warn {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    padding: 11px 14px;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-size: 13.6px;
+    line-height: 1.55;
+  }
+
+  .callout-info {
+    background: var(--info-bg);
+    border-left: 4px solid var(--info-border);
+    padding: 11px 14px;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-size: 13.6px;
+    line-height: 1.55;
+  }
+
+  /* CASE STUDY (CRIMINAL & INHERITANCE) */
+  .case-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .case-tab-btn {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s;
+  }
+
+  .case-tab-btn:hover { border-color: var(--gold); }
+  .case-tab-btn.active {
+    background: #1b2a41;
+    color: #e3b866;
+    border-color: #1b2a41;
+  }
+  body.dark .case-tab-btn.active {
+    background: #e3b866;
+    color: #0f172a;
+    border-color: #e3b866;
+  }
+
+  .case-box {
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+    background: var(--card);
+    margin-bottom: 16px;
+  }
+
+  .case-badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .case-source {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #1b2a41;
+    color: #e3b866;
+  }
+
+  .case-scenario {
+    background: var(--gold-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14.8px;
+    line-height: 1.65;
+    margin: 10px 0 14px;
+  }
+
+  .quick-check-box {
+    border: 1.5px dashed var(--gold);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+
+  .quick-check-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .qc-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+  }
+
+  .qc-btn {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.14s;
+  }
+
+  .qc-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-light); }
+  .qc-btn.correct { border-color: var(--success); background: var(--success-bg); font-weight: 700; }
+  .qc-btn.wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+  .qc-fb {
+    margin-top: 10px;
+    font-size: 13.8px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .qc-fb.ok { background: var(--success-bg); border: 1px solid var(--success); }
+  .qc-fb.no { background: var(--danger-bg); border: 1px solid var(--danger); }
+
+  .solution-wrap {
+    margin-top: 14px;
+    border-top: 1.5px solid var(--border);
+    padding-top: 14px;
+  }
+
+  .sol-step {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 14.2px;
+    line-height: 1.62;
+  }
+
+  .sol-step h4 {
+    margin: 0 0 6px;
+    font-size: 14.6px;
+    color: var(--navy);
+  }
+
+  .sol-conclusion {
+    background: var(--success-bg);
+    border: 1.5px solid var(--success);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 14.6px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+
+  /* QUIZ SCREEN */
   .progress-wrap {
     width: 100%;
     height: 8px;
@@ -354,6 +724,7 @@
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    font-family: inherit;
   }
 
   .bookmark-btn.active {
@@ -363,7 +734,7 @@
   }
 
   .question-text {
-    font-size: 18.5px;
+    font-size: 18px;
     font-weight: 700;
     line-height: 1.55;
     margin: 0 0 18px;
@@ -386,12 +757,13 @@
     align-items: flex-start;
     gap: 13px;
     text-align: left;
-    font-size: 15.5px;
+    font-size: 15.2px;
     font-weight: 500;
     color: var(--text);
     cursor: pointer;
     transition: all 0.14s;
     line-height: 1.48;
+    font-family: inherit;
   }
 
   .option-btn:hover:not(:disabled) {
@@ -416,24 +788,10 @@
     margin-top: 1px;
   }
 
-  .option-btn.selected {
-    border-color: var(--gold);
-    background: var(--gold-light);
-  }
-
-  .option-btn.correct {
-    border-color: var(--success);
-    background: var(--success-bg);
-    font-weight: 700;
-  }
-
+  .option-btn.selected { border-color: var(--gold); background: var(--gold-light); }
+  .option-btn.correct { border-color: var(--success); background: var(--success-bg); font-weight: 700; }
   .option-btn.correct .opt-letter { background: var(--success); color: #fff; }
-
-  .option-btn.wrong {
-    border-color: var(--danger);
-    background: var(--danger-bg);
-  }
-
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); }
   .option-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
 
   .feedback-box {
@@ -456,22 +814,6 @@
     gap: 10px;
     flex-wrap: wrap;
   }
-
-  .btn {
-    border: none;
-    border-radius: 12px;
-    padding: 12px 20px;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.12s, opacity 0.15s;
-  }
-
-  .btn:active { transform: scale(0.97); }
-  .btn-primary { background: #1b2a41; color: #e3b866; }
-  body.dark .btn-primary { background: #e3b866; color: #0f172a; }
-  .btn-secondary { background: var(--border); color: var(--text); }
-  .btn-gold { background: #c6922d; color: #fff; }
 
   /* EXAM NAVIGATOR GRID */
   .exam-nav {
@@ -502,6 +844,7 @@
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    font-family: inherit;
   }
 
   .nav-dot.current { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(198, 146, 45, 0.35); }
@@ -510,11 +853,7 @@
   .nav-dot.flagged { border-color: #f59e0b; background: #fef3c7; color: #92400e; }
 
   /* FLASHCARD SCREEN */
-  .flashcard-wrap {
-    perspective: 1000px;
-    margin: 14px 0 18px;
-  }
-
+  .flashcard-wrap { perspective: 1000px; margin: 14px 0 18px; }
   .flashcard {
     min-height: 290px;
     border-radius: 18px;
@@ -528,7 +867,6 @@
     box-shadow: 0 10px 26px rgba(27, 42, 65, 0.08);
     transition: transform 0.2s;
   }
-
   .flashcard:active { transform: scale(0.99); }
   .fc-side-tag {
     font-size: 11.5px;
@@ -538,10 +876,9 @@
     color: var(--gold);
     margin-bottom: 10px;
   }
-
-  .fc-q { font-size: 19px; font-weight: 700; line-height: 1.55; margin-bottom: 14px; }
+  .fc-q { font-size: 18.5px; font-weight: 700; line-height: 1.55; margin-bottom: 14px; }
   .fc-ans {
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 700;
     color: var(--success);
     background: var(--success-bg);
@@ -552,38 +889,6 @@
   }
   .fc-exp { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
   .fc-hint { font-size: 13px; color: var(--muted); text-align: center; margin-top: 14px; }
-
-  /* CHEAT SHEET */
-  .cheat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-    margin: 14px 0 18px;
-  }
-
-  .cheat-box {
-    border: 1.5px solid var(--border);
-    border-left: 4px solid var(--gold);
-    border-radius: 14px;
-    padding: 14px 16px;
-    background: var(--card);
-  }
-
-  .cheat-box h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
-    color: var(--navy);
-  }
-
-  .cheat-box ul {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 13.8px;
-    line-height: 1.58;
-    color: var(--text);
-  }
-
-  .cheat-box li { margin-bottom: 5px; }
 
   /* RESULT */
   .result-hero { text-align: center; padding: 12px 10px 20px; }
@@ -607,9 +912,11 @@
   .review-item .rv-exp { color: var(--muted); font-size: 13.5px; }
 
   @media (max-width: 600px) {
-    .card { padding: 18px 15px; }
+    .card { padding: 18px 14px; }
     .question-text { font-size: 16.5px; }
     .option-btn { font-size: 14.5px; padding: 11px 13px; }
+    .mini-table { font-size: 12.2px; }
+    .mini-table th, .mini-table td { padding: 6px 7px; }
   }
 </style>
 </head>
@@ -619,8 +926,8 @@
     <div class="brand">
       <div class="brand-icon">⚖️</div>
       <div>
-        <h1>Nhà Nước & Pháp Luật</h1>
-        <p>USSH Năm 1 • Bộ Ôn Tập Cá Nhân — Gia Hân</p>
+        <h1>Pháp Luật Đại Cương</h1>
+        <p>USSH Năm 1 • Trợ Lý Ôn Thi Toàn Diện — Gia Hân</p>
       </div>
     </div>
     <div class="top-actions">
@@ -633,9 +940,9 @@
   <main id="screenHome" class="card">
     <div class="hero-banner">
       <div>
-        <div class="eyebrow">USSH • ĐỀ CƯƠNG 19.12.2026</div>
+        <div class="eyebrow">USSH • HỆ THỐNG PLĐC & TỰ LUẬN CHUẨN ĐIỀU LUẬT</div>
         <h2>Chào Gia Hân! Chinh phục điểm A+ nhé ⚖️✨</h2>
-        <p>40 câu trắc nghiệm chuẩn luật + giải thích điều luật + Flashcard lật thẻ + Thi thử 30 phút.</p>
+        <p>Đầy đủ: Bảng hệ thống 10 chuyên đề + 7 bài tự luận Hình sự + 6 bài Chia tài sản & Thừa kế (có trích Điều, Khoản) + 55 câu Trắc nghiệm & Thi thử.</p>
       </div>
       <div class="stats-row">
         <div class="stat-pill" id="statTests">📝 Đã thi: 0 lượt</div>
@@ -643,24 +950,45 @@
       </div>
     </div>
 
-    <div class="section-title">🚀 Chọn chế độ ôn tập</div>
+    <div class="section-title">🌟 Học hệ thống & Luyện Tự luận (Mới cập nhật)</div>
+    <div class="mode-grid">
+      <button class="mode-btn new-mode" onclick="openKnowledge()">
+        <span class="mode-badge">HỆ THỐNG KIẾN THỨC</span>
+        <span class="mode-title">📚 Bảng Cần Nhớ PLĐC (10 Chuyên Đề)</span>
+        <span class="mode-desc">Tóm gọn toàn bộ giáo trình dễ nhớ + Cây phân biệt tội phạm + Bảng con số vàng & tìm nhanh điều luật.</span>
+      </button>
+
+      <button class="mode-btn new-mode" onclick="openCriminal()">
+        <span class="mode-badge">TỰ LUẬN HÌNH SỰ</span>
+        <span class="mode-title">⚖️ Cấu Thành Tội Phạm (7 Bài)</span>
+        <span class="mode-desc">Gồm bài mẫu của Thầy + các tội trọng tâm (Giết người, Cướp, Trộm, Lừa đảo, Cố ý gây thương tích, Vô ý...) kèm đủ 4 yếu tố & Điều, Khoản.</span>
+      </button>
+
+      <button class="mode-btn new-mode" onclick="openInheritance()">
+        <span class="mode-badge">TỰ LUẬN DÂN SỰ & HNGĐ</span>
+        <span class="mode-title">🏠 Chia Tài Sản & Thừa Kế (6 Bài)</span>
+        <span class="mode-desc">Gồm bài ông Tần – bà Tảo + đủ dạng: Di chúc vô hiệu (Đ.643), 2/3 suất (Đ.644), Thế vị (Đ.652), Ly hôn (Đ.59), Trừ nợ (Đ.615, Đ.658).</span>
+      </button>
+    </div>
+
+    <div class="section-title">🚀 Trắc nghiệm & Thi thử tốc độ</div>
     <div class="mode-grid">
       <button class="mode-btn primary-mode" onclick="startQuiz('practice')">
         <span class="mode-badge">HỌC SÂU</span>
-        <span class="mode-title">📖 Luyện Tập (40 câu)</span>
-        <span class="mode-desc">Xáo trộn câu hỏi & đáp án, hiện ngay giải thích căn cứ pháp lý sau mỗi câu.</span>
+        <span class="mode-title">📖 Luyện Tập Trắc Nghiệm (55 câu)</span>
+        <span class="mode-desc">40 câu đề 19.12 + 15 câu Hình sự & Thừa kế. Xáo trộn thông minh, hiện ngay căn cứ Điều, Khoản.</span>
       </button>
 
       <button class="mode-btn" onclick="startQuiz('exam')">
         <span class="mode-badge">GIỐNG THI THẬT</span>
         <span class="mode-title">⏱️ Thi Thử 30 Phút (40 câu)</span>
-        <span class="mode-desc">Tính giờ, đánh dấu câu phân vân, nộp bài chấm thang 10 & xem chi tiết câu sai.</span>
+        <span class="mode-desc">Rút ngẫu nhiên 40 câu, bấm giờ 30 phút, đánh dấu câu phân vân & chấm thang điểm 10.</span>
       </button>
 
       <button class="mode-btn" onclick="startFlashcards()">
         <span class="mode-badge">NHỚ NHANH</span>
-        <span class="mode-title">🃏 Flashcard Lật Thẻ</span>
-        <span class="mode-desc">Ôn nhanh trên điện thoại mọi lúc mọi nơi — chạm để lật xem đáp án & điều luật.</span>
+        <span class="mode-title">🃏 Flashcard Lật Thẻ (55 thẻ)</span>
+        <span class="mode-desc">Ôn nhanh trên điện thoại mọi lúc — chạm lật thẻ xem đáp án và trích dẫn điều luật.</span>
       </button>
 
       <button class="mode-btn" id="btnWrongMode" onclick="startQuiz('wrong')">
@@ -674,78 +1002,72 @@
         <span class="mode-title">⭐ Câu Đã Đánh Dấu</span>
         <span class="mode-desc">Xem lại các câu Gia Hân bấm sao lưu riêng để ôn kỹ trước giờ thi.</span>
       </button>
-
-      <button class="mode-btn" onclick="openCheatSheet()">
-        <span class="mode-badge">TÓM TẮT</span>
-        <span class="mode-title">📌 Bảng Mốc Luật Cốt Lõi</span>
-        <span class="mode-desc">Tổng hợp các con số & quy tắc dễ nhầm nhất trong đề 40 câu.</span>
-      </button>
     </div>
 
-    <div class="section-title">📚 Hoặc luyện riêng theo từng chuyên đề</div>
+    <div class="section-title">📂 Hoặc luyện trắc nghiệm riêng theo từng chuyên đề</div>
     <div class="topic-grid" id="topicGrid"></div>
   </main>
 
-  <!-- CHEAT SHEET SCREEN -->
-  <section id="screenCheat" class="card hidden">
+  <!-- KNOWLEDGE SYSTEM SCREEN -->
+  <section id="screenKnowledge" class="card hidden">
     <div class="quiz-header">
-      <span class="pill">📌 Bảng Tóm Tắt Kiến Thức & Con Số Cốt Lõi</span>
-      <button class="btn btn-primary" style="padding:9px 15px; font-size:14px;" onclick="startQuiz('practice')">📖 Vào luyện ngay</button>
-    </div>
-    <div class="cheat-grid">
-      <div class="cheat-box">
-        <h3>1. Mốc Tuổi & Thời Gian Hay Ra Thi</h3>
-        <ul>
-          <li><b>Ứng cử Đại biểu Quốc hội:</b> từ đủ <b>21 tuổi</b> trở lên (bầu cử là 18 tuổi — Điều 27 Hiến pháp 2013).</li>
-          <li><b>Kết hôn (Luật HNGĐ 2014):</b> Nam từ đủ <b>20 tuổi</b>, Nữ từ đủ <b>18 tuổi</b> trở lên.</li>
-          <li><b>Giờ làm việc bình thường (BLLĐ 2019):</b> không quá <b>08 giờ/ngày</b> và <b>48 giờ/tuần</b>.</li>
-          <li><b>Chính phủ họp thường kỳ (Luật TCCP 2025):</b> <b>mỗi tháng 1 phiên</b> (hoặc họp bất thường theo quyết định Thủ tướng).</li>
-        </ul>
-      </div>
-      <div class="cheat-box">
-        <h3>2. Phân Loại Tội Phạm (BLHS 2015)</h3>
-        <ul>
-          <li><b>Ít nghiêm trọng:</b> mức cao nhất đến <b>03 năm</b> tù.</li>
-          <li><b>Nghiêm trọng:</b> trên 03 năm đến <b>07 năm</b> tù.</li>
-          <li><b>Rất nghiêm trọng:</b> trên 07 năm đến <b>15 năm</b> tù.</li>
-          <li><b>Đặc biệt nghiêm trọng:</b> trên 15 năm, chung thân hoặc tử hình.</li>
-        </ul>
-      </div>
-      <div class="cheat-box">
-        <h3>3. 3 Bộ Phận Quy Phạm Pháp Luật</h3>
-        <ul>
-          <li><b>Giả định:</b> Ai? Điều kiện, hoàn cảnh nào?</li>
-          <li><b>Quy định:</b> Được làm gì? Phải làm gì? Không được làm gì?</li>
-          <li><b>Chế tài:</b> Biện pháp tác động của nhà nước nếu vi phạm.</li>
-        </ul>
-      </div>
-      <div class="cheat-box">
-        <h3>4. 4 Hình Thức Thực Hiện Pháp Luật</h3>
-        <ul>
-          <li><b>Tuân thủ PL:</b> Kiềm chế, <i>không làm</i> điều PL cấm.</li>
-          <li><b>Thi hành PL:</b> Chủ động <i>làm</i> nghĩa vụ PL bắt buộc.</li>
-          <li><b>Sử dụng PL:</b> Thực hiện <i>quyền</i> mà PL cho phép.</li>
-          <li><b>Áp dụng PL:</b> <i>Cơ quan có thẩm quyền</i> ra quyết định pháp lý.</li>
-        </ul>
-      </div>
-      <div class="cheat-box">
-        <h3>5. Bộ Máy Nhà Nước & Chính Thể</h3>
-        <ul>
-          <li><b>Việt Nam hiện nay:</b> Chính thể <b>Cộng hòa</b> – Cấu trúc <b>Đơn nhất</b>.</li>
-          <li><b>Quyền lực NN VN:</b> Thống nhất, có <i>phân công, phối hợp, kiểm soát</i> giữa lập pháp, hành pháp, tư pháp.</li>
-          <li><b>Thủ tướng Chính phủ:</b> Do <b>Quốc hội</b> bầu theo đề nghị của <b>Chủ tịch nước</b>.</li>
-          <li><b>UBND các cấp:</b> Do <b>HĐND cùng cấp</b> bầu ra; cùng Chính phủ thực hiện quản lý hành chính nhà nước.</li>
-        </ul>
-      </div>
-      <div class="cheat-box">
-        <h3>6. Phân Biệt Dễ Nhầm</h3>
-        <ul>
-          <li><b>Nguyên nhân ra đời NN (Mác-Lênin):</b> Kinh tế → tư hữu; <b>Xã hội</b> → giai cấp đối kháng không thể điều hòa.</li>
-          <li><b>Năng lực pháp luật</b> (có quyền/nghĩa vụ do NN quy định) ≠ <b>Năng lực hành vi</b> (tự mình bằng hành vi xác lập, thực hiện quyền/nghĩa vụ).</li>
-          <li><b>Quân chủ nhị nguyên:</b> Chia quyền giữa Vua và Nghị viện. <b>Cộng hòa tổng thống:</b> Tổng thống vừa là nguyên thủ vừa đứng đầu Chính phủ.</li>
-        </ul>
+      <span class="pill">📚 Bảng Hệ Thống Kiến Thức PLĐC Cần Nhớ</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-secondary btn-sm" onclick="toggleAllKnowledge(true)">Mở tất cả</button>
+        <button class="btn btn-secondary btn-sm" onclick="toggleAllKnowledge(false)">Thu gọn</button>
       </div>
     </div>
+
+    <div class="search-bar-wrap">
+      <input type="text" id="knowledgeSearch" class="search-input" placeholder="🔍 Tìm nhanh từ khóa hoặc số điều luật (VD: 644, 168, thế vị, thử việc, VBQPPL)..." oninput="renderKnowledgeList()">
+    </div>
+
+    <div class="filter-chips" id="knowledgeChips"></div>
+    <div class="acc-list" id="knowledgeList"></div>
+
+    <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
+  </section>
+
+  <!-- CRIMINAL CASE STUDIES SCREEN -->
+  <section id="screenCriminal" class="card hidden">
+    <div class="quiz-header">
+      <span class="pill">⚖️ Tự Luận: Phân Tích Các Yếu Tố Cấu Thành Tội Phạm</span>
+      <button class="btn btn-secondary btn-sm" onclick="openKnowledge('hinhsu')">📌 Xem cây phân biệt tội</button>
+    </div>
+
+    <div class="callout-info">
+      <b>💡 Khung chuẩn làm bài tự luận Hình sự USSH (luôn đủ 5 ý):</b><br>
+      (1) <b>Mặt khách quan</b> (Hành vi – Hậu quả – Mối quan hệ nhân quả – Công cụ/thời gian/địa điểm) →
+      (2) <b>Mặt chủ quan</b> (Lỗi cố ý trực tiếp/gián tiếp Đ.10 hay vô ý Đ.11 + Mục đích, động cơ) →
+      (3) <b>Khách thể</b> (Quan hệ xã hội bị xâm phạm; lưu ý Cướp/Cưỡng đoạt xâm phạm <b>2 khách thể</b>) →
+      (4) <b>Chủ thể</b> (Độ tuổi Đ.12 + Có năng lực TNHS Đ.21) →
+      (5) <b>Kết luận tội danh</b> (nêu đúng Điều, Khoản BLHS 2015, sửa đổi 2017).
+    </div>
+
+    <div class="case-tabs" id="criminalTabs"></div>
+    <div id="criminalBody"></div>
+
+    <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
+  </section>
+
+  <!-- INHERITANCE & PROPERTY DIVISION SCREEN -->
+  <section id="screenInheritance" class="card hidden">
+    <div class="quiz-header">
+      <span class="pill">🏠 Tự Luận: Chia Tài Sản & Chia Thừa Kế</span>
+      <button class="btn btn-secondary btn-sm" onclick="openKnowledge('thuake')">📌 Xem bảng luật Thừa kế</button>
+    </div>
+
+    <div class="callout-info">
+      <b>💡 Công thức 4 bước giải mọi bài Chia Thừa Kế đạt điểm tối đa:</b><br>
+      <b>B1.</b> Xác định di sản = Tài sản chung vợ chồng (trừ nợ chung) ÷ 2 + Tài sản riêng − Nghĩa vụ riêng & chi phí mai táng (<span class="law-tag">Đ.33, Đ.43, Đ.66 Luật HNGĐ</span>; <span class="law-tag">Đ.612, Đ.615, Đ.658 BLDS</span>).<br>
+      <b>B2.</b> Kiểm tra tính hợp pháp của di chúc (<span class="law-tag">Đ.629, Đ.630</span>) và phần vô hiệu (<span class="law-tag">Đ.643</span>).<br>
+      <b>B3.</b> Chia theo di chúc → Kiểm tra <b>2/3 suất bắt buộc</b> (<span class="law-tag">Đ.644</span>) → Chia phần còn lại theo pháp luật (<span class="law-tag">Đ.650, Đ.651</span>) + kiểm tra <b>Thế vị</b> (<span class="law-tag">Đ.652</span>) & người không được hưởng (<span class="law-tag">Đ.621</span>).<br>
+      <b>B4.</b> Kết luận rõ số tiền từng người + kiểm tra tổng khớp 100% di sản (và nêu thẩm quyền Tòa án theo <span class="law-tag">Đ.39 BLTTDS</span> nếu đề hỏi).
+    </div>
+
+    <div class="case-tabs" id="inheritanceTabs"></div>
+    <div id="inheritanceBody"></div>
+
     <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
   </section>
 
@@ -798,8 +1120,8 @@
   <!-- FLASHCARD SCREEN -->
   <section id="screenFlashcard" class="card hidden">
     <div class="quiz-header">
-      <span class="pill" id="fcCounter">Thẻ 1 / 40</span>
-      <button class="btn btn-secondary" style="padding:7px 13px; font-size:13px;" onclick="shuffleFlashcards()">🔀 Xáo trộn thẻ</button>
+      <span class="pill" id="fcCounter">Thẻ 1 / 55</span>
+      <button class="btn btn-secondary btn-sm" onclick="shuffleFlashcards()">🔀 Xáo trộn thẻ</button>
     </div>
     <div class="flashcard-wrap">
       <div class="flashcard" onclick="flipCard()">
@@ -809,7 +1131,7 @@
           <div class="fc-ans" id="fcAnswer">...</div>
           <div class="fc-exp" id="fcExp">...</div>
         </div>
-        <div class="fc-hint" id="fcHint">👆 Chạm vào thẻ để lật xem đáp án & giải thích</div>
+        <div class="fc-hint" id="fcHint">👆 Chạm vào thẻ để lật xem đáp án & điều luật</div>
       </div>
     </div>
     <div class="quiz-footer">
@@ -842,16 +1164,774 @@
 </div>
 
 <script>
+// =========================================================================
+// 1. DỮ LIỆU BẢNG HỆ THỐNG KIẾN THỨC PLĐC (11 CHUYÊN ĐỀ CỐT LÕI)
+// =========================================================================
+const KNOWLEDGE_CATS = [
+  { id: "all", label: "Tất cả (11)" },
+  { id: "nnpl", label: "Nhà nước & PL" },
+  { id: "hienphap", label: "Hiến pháp & BMNN" },
+  { id: "hanhchinh", label: "Hành chính & PCTN" },
+  { id: "hngd_ld", label: "HNGĐ & Lao động" },
+  { id: "dansu", label: "Dân sự & Thừa kế" },
+  { id: "hinhsu", label: "Luật Hình sự" },
+  { id: "conso", label: "Mốc con số vàng" }
+];
+
+const KNOWLEDGE_DATA = [
+  {
+    id: "k1", cat: "nnpl", icon: "🏛️",
+    title: "1. Lý luận chung về Nhà nước",
+    sub: "5 đặc trưng • 4 kiểu NN • Chính thể & Cấu trúc",
+    keywords: "nha nuoc dac trung kieu chuc nang chinh the quan chu cong hoa don nhat lien bang mac lenin",
+    html: `
+      <ul>
+        <li><b>Nguyên nhân ra đời (Mác – Lênin):</b> Kinh tế → xuất hiện <b>chế độ tư hữu</b>; Xã hội → phân hóa thành <b>giai cấp đối kháng không thể điều hòa</b>.</li>
+        <li><b>5 đặc trưng cơ bản:</b> (1) Thiết lập quyền lực công cộng đặc biệt; (2) Phân chia dân cư theo đơn vị hành chính – lãnh thổ; (3) Có chủ quyền quốc gia; (4) Ban hành pháp luật và quản lý xã hội bằng pháp luật; (5) Quy định và thu các loại thuế bắt buộc.</li>
+        <li><b>4 kiểu nhà nước trong lịch sử:</b> Chiếm hữu nô lệ → Phong kiến → Tư sản → Xã hội chủ nghĩa.</li>
+        <li><b>2 chức năng (theo phạm vi):</b> <b>Đối nội</b> (giữ vai trò chủ đạo, quyết định) và <b>Đối ngoại</b>.</li>
+      </ul>
+      <table class="mini-table">
+        <tr><th>Hình thức Chính thể</th><th>Đặc điểm nhận diện</th></tr>
+        <tr><td><b>Quân chủ tuyệt đối</b></td><td>Vua nắm toàn bộ quyền lực tối cao, cha truyền con nối.</td></tr>
+        <tr><td><b>Quân chủ hạn chế (Nhị nguyên / Đại nghị)</b></td><td><i>Nhị nguyên:</i> chia quyền giữa Vua và Nghị viện. <i>Đại nghị:</i> Vua chỉ mang tính biểu tượng ("trị vì nhưng không cai trị", VD: Anh, Nhật).</td></tr>
+        <tr><td><b>Cộng hòa tổng thống</b></td><td>Tổng thống vừa là nguyên thủ quốc gia vừa trực tiếp đứng đầu Chính phủ (VD: Hoa Kỳ).</td></tr>
+        <tr><td><b>Cộng hòa đại nghị / Lưỡng tính</b></td><td><i>Đại nghị:</i> Chính phủ do Nghị viện lập ra. <i>Lưỡng tính:</i> Kết hợp cả Tổng thống và Thủ tướng (VD: Pháp).</td></tr>
+        <tr><td><b>Việt Nam hiện nay</b></td><td>Chính thể: <b>Cộng hòa dân chủ XHCN</b> • Cấu trúc: <b>Nhà nước đơn nhất</b>.</td></tr>
+      </table>
+    `
+  },
+  {
+    id: "k2", cat: "nnpl", icon: "📜",
+    title: "2. Pháp luật, Quy phạm PL & Hệ thống VBQPPL mới",
+    sub: "3 đặc trưng • 3 bộ phận QPPL • Cập nhật bỏ VB cấp huyện",
+    keywords: "phap luat quy pham gia dinh quy dinh che tai nguon tap quan tien le vbqppl hieu luc cap huyen",
+    html: `
+      <ul>
+        <li><b>3 đặc trưng của pháp luật:</b> (1) Tính quy phạm phổ biến, bắt buộc chung; (2) Tính xác định chặt chẽ về mặt hình thức; (3) Tính được nhà nước bảo đảm thực hiện (kể cả bằng cưỡng chế).</li>
+        <li><b>3 nguồn (hình thức) pháp luật:</b> Tập quán pháp, Tiền lệ pháp (Án lệ), Văn bản quy phạm pháp luật (VBQPPL — nguồn chủ yếu ở Việt Nam).</li>
+        <li><b>3 chức năng:</b> Điều chỉnh, Bảo vệ, Giáo dục.</li>
+        <li><b>3 bộ phận của Quy phạm pháp luật (QPPL):</b>
+          <ul>
+            <li><b>Giả định:</b> Chủ thể nào? Điều kiện, hoàn cảnh nào?</li>
+            <li><b>Quy định:</b> Được làm gì, phải làm gì, hoặc không được làm gì?</li>
+            <li><b>Chế tài:</b> Biện pháp tác động bất lợi khi không thực hiện đúng quy định.</li>
+          </ul>
+        </li>
+        <li><b>Hiệu lực của VBQPPL:</b> Xác định trên 3 phương diện: <b>Thời gian</b>, <b>Không gian</b>, và <b>Đối tượng tác động</b>.</li>
+      </ul>
+      <div class="callout-warn">
+        <b>🔔 Cập nhật mới về Hệ thống VBQPPL địa phương:</b> Đã <b>bỏ văn bản quy phạm pháp luật cấp huyện/quận</b>. Hiện tại ở địa phương chỉ còn 2 cấp ban hành VBQPPL:<br>
+        • <b>Cấp tỉnh:</b> Nghị quyết của HĐND cấp tỉnh; Quyết định của UBND cấp tỉnh.<br>
+        • <b>Cấp xã:</b> Nghị quyết của HĐND cấp xã; Quyết định của UBND cấp xã.
+      </div>
+    `
+  },
+  {
+    id: "k3", cat: "nnpl", icon: "🤝",
+    title: "3. Quan hệ PL, Thực hiện PL & Vi phạm PL",
+    sub: "3 yếu tố QHPL • 4 hình thức thực hiện • 4 dấu hiệu VPPL",
+    keywords: "quan he phap luat chu the khach the noi dung su kien su bien hanh vi tuan thu thi hanh su dung ap dung vi pham trach nhiem",
+    html: `
+      <ul>
+        <li><b>Cấu thành Quan hệ pháp luật (3 yếu tố):</b> <b>Chủ thể</b> (cá nhân, tổ chức có năng lực chủ thể) + <b>Nội dung</b> (quyền và nghĩa vụ pháp lý) + <b>Khách thể</b> (lợi ích vật chất/tinh thần các bên hướng tới).</li>
+        <li><b>Phân biệt Năng lực:</b> <b>Năng lực pháp luật</b> = có quyền/nghĩa vụ do luật định; <b>Năng lực hành vi</b> = tự mình bằng hành vi xác lập, thực hiện quyền/nghĩa vụ.</li>
+        <li><b>Sự kiện pháp lý:</b> Gồm <b>Sự biến pháp lý</b> (khách quan, không phụ thuộc ý chí con người: sinh, tử, thiên tai) và <b>Hành vi pháp lý</b> (có ý chí: ký hợp đồng, đăng ký kết hôn).</li>
+        <li><b>4 hình thức thực hiện pháp luật:</b>
+          <ul>
+            <li><b>Tuân thủ PL:</b> Kiềm chế, <i>không làm</i> điều pháp luật cấm.</li>
+            <li><b>Thi hành PL:</b> Chủ động <i>làm</i> nghĩa vụ pháp luật bắt buộc.</li>
+            <li><b>Sử dụng PL:</b> Thực hiện <i>quyền</i> mà pháp luật cho phép (làm hay không tùy ý).</li>
+            <li><b>Áp dụng PL:</b> Chỉ do <i>cơ quan/người có thẩm quyền</i> thực hiện để ra quyết định pháp lý.</li>
+          </ul>
+        </li>
+        <li><b>4 dấu hiệu Vi phạm PL:</b> (1) Hành vi xác định của con người; (2) Trái pháp luật; (3) Có lỗi (cố ý hoặc vô ý); (4) Do chủ thể có năng lực trách nhiệm pháp lý thực hiện.</li>
+        <li><b>4 loại Trách nhiệm pháp lý:</b> Hình sự (nghiêm khắc nhất), Hành chính, Dân sự, Kỷ luật.</li>
+      </ul>
+    `
+  },
+  {
+    id: "k4", cat: "hienphap", icon: "🇻🇳",
+    title: "4. Hiến pháp 2013 & Bộ máy Nhà nước CHXHCN Việt Nam",
+    sub: "Quyền & Nghĩa vụ công dân • 5 khối cơ quan BMNN",
+    keywords: "hien phap 2013 bo may nha nuoc quoc hoi chu tich nuoc chinh phu thu tuong toa an vien kiem sat hdnd ubnd bau cu ung cu 18 21",
+    html: `
+      <ul>
+        <li><b>Nguyên tắc quyền lực NN (<span class="law-tag">K3 Đ.2 HP 2013</span>):</b> Quyền lực NN là thống nhất, có sự <b>phân công, phối hợp, kiểm soát</b> giữa các cơ quan lập pháp, hành pháp, tư pháp.</li>
+        <li><b>Quyền & Nghĩa vụ cơ bản của công dân (Hiến pháp 2013):</b>
+          <ul>
+            <li><b>Chính trị:</b> Bầu cử từ đủ <b>18 tuổi</b>, ứng cử ĐBQH/HĐND từ đủ <b>21 tuổi</b> (<span class="law-tag">Đ.27</span>); tham gia quản lý NN (<span class="law-tag">Đ.28</span>); biểu quyết trưng cầu ý dân (<span class="law-tag">Đ.29</span>); khiếu nại, tố cáo (<span class="law-tag">Đ.30</span>).</li>
+            <li><b>Dân sự:</b> Quyền sống (<span class="law-tag">Đ.19</span>), bất khả xâm phạm thân thể (<span class="law-tag">Đ.20</span>), bí mật đời tư (<span class="law-tag">Đ.21</span>), chỗ ở (<span class="law-tag">Đ.22</span>), tự do đi lại (<span class="law-tag">Đ.23</span>), tín ngưỡng (<span class="law-tag">Đ.24</span>), tự do ngôn luận (<span class="law-tag">Đ.25</span>).</li>
+            <li><b>KT – VH – XH:</b> Sở hữu (<span class="law-tag">Đ.32</span>), kinh doanh (<span class="law-tag">Đ.33</span>), làm việc (<span class="law-tag">Đ.35</span>), bảo vệ sức khỏe (<span class="law-tag">Đ.38</span>), học tập (<span class="law-tag">Đ.39</span>).</li>
+            <li><b>Nghĩa vụ:</b> Trung thành với Tổ quốc (<span class="law-tag">Đ.44</span>), bảo vệ Tổ quốc (<span class="law-tag">Đ.45</span>), tuân theo HP & PL (<span class="law-tag">Đ.46</span>), nộp thuế (<span class="law-tag">Đ.47</span>).</li>
+          </ul>
+        </li>
+      </ul>
+      <table class="mini-table">
+        <tr><th>Cơ quan</th><th>Vị trí & Thẩm quyền cốt lõi</th></tr>
+        <tr><td><b>Quốc hội</b> (<span class="law-tag">Đ.69</span>)</td><td>Cơ quan quyền lực NN cao nhất, lập hiến, lập pháp; 500 ĐB, nhiệm kỳ 5 năm, họp thường kỳ 2 kỳ/năm.</td></tr>
+        <tr><td><b>Chủ tịch nước</b> (<span class="law-tag">Đ.86</span>)</td><td>Người đứng đầu Nhà nước, thay mặt nước CHXHCN VN về đối nội và đối ngoại; đề nghị QH bầu Thủ tướng (<span class="law-tag">Đ.98</span>).</td></tr>
+        <tr><td><b>Chính phủ</b> (<span class="law-tag">Đ.94</span>)</td><td>Cơ quan hành chính NN cao nhất, thực hiện quyền hành pháp. Họp thường kỳ <b>mỗi tháng 1 phiên</b> (<span class="law-tag">Đ.26 Luật TCCP 2025</span>).</td></tr>
+        <tr><td><b>Tòa án nhân dân</b> (<span class="law-tag">Đ.102</span>)</td><td>Cơ quan xét xử, thực hiện quyền tư pháp, bảo vệ công lý, quyền con người.</td></tr>
+        <tr><td><b>Viện kiểm sát ND</b> (<span class="law-tag">Đ.107</span>)</td><td>Thực hành quyền công tố và kiểm sát hoạt động tư pháp.</td></tr>
+        <tr><td><b>HĐND & UBND</b> (<span class="law-tag">Đ.113–114</span>)</td><td>HĐND do nhân dân địa phương bầu; <b>UBND do HĐND cùng cấp bầu</b>, quản lý hành chính tại địa phương.</td></tr>
+      </table>
+    `
+  },
+  {
+    id: "k5", cat: "hanhchinh", icon: "🏢",
+    title: "5. Luật Hành chính & Phòng, chống tham nhũng",
+    sub: "XPVPHC • Phân biệt Cán bộ – Công chức – Viên chức • PCTN",
+    keywords: "hanh chinh xu phat 14 16 to chuc gap doi thoi hieu 1 nam 2 nam canh cao phat tien can bo cong chuc vien chuc tham nhung vu loi",
+    html: `
+      <ul>
+        <li><b>Độ tuổi bị xử phạt VPHC (<span class="law-tag">Đ.5 Luật XLVPHC</span>):</b>
+          <ul>
+            <li>Từ đủ <b>14 đến dưới 16 tuổi</b>: chỉ xử phạt <b>lỗi cố ý</b> và chỉ áp dụng hình thức <b>Cảnh cáo</b> (không phạt tiền).</li>
+            <li>Từ đủ <b>16 tuổi trở lên</b>: xử phạt mọi vi phạm hành chính.</li>
+          </ul>
+        </li>
+        <li><b>Mức phạt tiền tổ chức:</b> Bằng <b>2 lần</b> mức phạt tiền đối với cá nhân cùng hành vi.</li>
+        <li><b>Thời hiệu XPVPHC (<span class="law-tag">Đ.6 Luật XLVPHC</span>):</b> <b>01 năm</b> (chung); <b>02 năm</b> đối với đất đai, xây dựng, môi trường, thuế, kế toán, chứng khoán, sở hữu trí tuệ...</li>
+        <li><b>Hình thức xử phạt:</b>
+          <ul>
+            <li><b>Phạt chính (chọn 1):</b> Cảnh cáo hoặc Phạt tiền (không bao giờ là phạt bổ sung).</li>
+            <li><b>Phạt bổ sung:</b> Tước giấy phép/chứng chỉ hành nghề có thời hạn, đình chỉ hoạt động, tịch thu tang vật, trục xuất (người nước ngoài).</li>
+          </ul>
+        </li>
+        <li><b>Phân biệt Cán bộ – Công chức – Viên chức:</b>
+          <ul>
+            <li><b>Cán bộ:</b> Được <b>bầu cử, phê chuẩn, bổ nhiệm</b> theo nhiệm kỳ trong cơ quan Đảng, Nhà nước, tổ chức CT-XH.</li>
+            <li><b>Công chức:</b> Được <b>tuyển dụng, bổ nhiệm</b> vào ngạch/chức vụ trong cơ quan Nhà nước, hưởng lương từ ngân sách NN.</li>
+            <li><b>Viên chức:</b> Làm việc tại <b>đơn vị sự nghiệp công lập</b> (trường công, bệnh viện công...) theo <b>hợp đồng làm việc</b>.</li>
+          </ul>
+        </li>
+        <li><b>Phòng, chống tham nhũng (<span class="law-tag">K1 Đ.3 Luật PCTN 2018</span>):</b> Tham nhũng = <b>Người có chức vụ, quyền hạn</b> + <b>Lợi dụng chức vụ, quyền hạn</b> + <b>Vì vụ lợi</b>. Định kỳ chuyển đổi vị trí công tác từ <b>2 đến 5 năm</b>. Tài sản tham nhũng phải trả lại chủ sở hữu hợp pháp, phần còn lại sung ngân sách NN.</li>
+      </ul>
+    `
+  },
+  {
+    id: "k6", cat: "hngd_ld", icon: "💍",
+    title: "6. Luật Hôn nhân & Gia đình 2014",
+    sub: "Kết hôn • Tài sản chung/riêng • Ly hôn & Nuôi con",
+    keywords: "hon nhan gia dinh ket hon 20 18 cam ket hon tai san chung rieng ly hon don phuong 12 thang chia tai san 59 nuoi con 36 thang 7 tuoi",
+    html: `
+      <ul>
+        <li><b>Điều kiện kết hôn (<span class="law-tag">Đ.8</span>):</b> Nam từ đủ <b>20 tuổi</b>, nữ từ đủ <b>18 tuổi</b>; tự nguyện; không mất NLHVDS; không thuộc trường hợp cấm (<span class="law-tag">K2 Đ.5</span>: kết hôn giả tạo, tảo hôn, cưỡng ép, đang có vợ/chồng, cùng dòng máu trực hệ/trong phạm vi 3 đời...). Đăng ký tại <b>UBND cấp xã</b> (<span class="law-tag">Đ.9</span>).</li>
+        <li><b>Tài sản chung vợ chồng (<span class="law-tag">Đ.33</span>):</b> Tài sản do vợ, chồng tạo ra, thu nhập từ lao động, sản xuất kinh doanh, hoa lợi/lợi tức từ tài sản riêng trong thời kỳ hôn nhân; tài sản được thừa kế chung, tặng cho chung.</li>
+        <li><b>Tài sản riêng vợ chồng (<span class="law-tag">Đ.43</span>):</b> Tài sản có <b>trước khi kết hôn</b>; tài sản được <b>thừa kế riêng</b> hoặc <b>tặng cho riêng</b> trong thời kỳ hôn nhân.</li>
+        <li><b>Nghĩa vụ chung về tài sản (<span class="law-tag">Đ.37</span>):</b> Nợ chung để đáp ứng nhu cầu thiết yếu của gia đình → trừ từ khối tài sản chung trước khi chia.</li>
+        <li><b>Ly hôn:</b> Thuận tình (<span class="law-tag">Đ.55</span>) và Đơn phương (<span class="law-tag">Đ.56</span>). <b>Hạn chế quyền ly hôn (<span class="law-tag">K3 Đ.51</span>):</b> Chồng không có quyền yêu cầu ly hôn khi vợ đang có thai, sinh con hoặc đang nuôi con dưới <b>12 tháng tuổi</b>.</li>
+        <li><b>Chia tài sản khi ly hôn (<span class="law-tag">Đ.59</span>):</b> Nguyên tắc <b>chia đôi</b> nhưng có tính đến hoàn cảnh, công sức đóng góp, lỗi của mỗi bên. Tài sản riêng của ai vẫn thuộc về người đó.</li>
+        <li><b>Chia tài sản khi 1 bên chết (<span class="law-tag">K2 Đ.66</span>):</b> Chia đôi tài sản chung vợ chồng → 1/2 thuộc người còn sống, 1/2 là di sản của người chết.</li>
+        <li><b>Quyền nuôi con sau ly hôn (<span class="law-tag">Đ.81</span>):</b> Con dưới <b>36 tháng tuổi</b> giao cho mẹ trực tiếp nuôi (trừ trường hợp mẹ không đủ điều kiện); con từ đủ <b>07 tuổi trở lên</b> phải xem xét nguyện vọng của con.</li>
+      </ul>
+    `
+  },
+  {
+    id: "k7", cat: "hngd_ld", icon: "💼",
+    title: "7. Bộ luật Lao động 2019",
+    sub: "Giờ làm • Lương tăng ca • Thử việc • Báo trước • BHXH",
+    keywords: "lao dong 2019 tuoi 15 18 gio lam 8 48 lam them 50 12 40 200 300 ban dem 22h 6h luong 150 200 300 nghi phep 12 le tet 11 thu viec 85 180 60 30 6 bao truoc 45 30 3 bhxh 10.5 21.5",
+    html: `
+      <ul>
+        <li><b>Độ tuổi:</b> Người lao động từ đủ <b>15 tuổi</b>; Người sử dụng lao động cá nhân từ đủ <b>18 tuổi</b> (<span class="law-tag">Đ.3</span>).</li>
+        <li><b>Thời giờ làm việc bình thường (<span class="law-tag">Đ.105</span>):</b> Không quá <b>08 giờ/ngày</b> và <b>48 giờ/tuần</b> (nếu quy định theo tuần thì không quá 10 giờ/ngày nhưng vẫn ≤ 48 giờ/tuần).</li>
+        <li><b>Làm thêm giờ (<span class="law-tag">Đ.107</span>):</b> Không quá <b>50%</b> số giờ bình thường/ngày; tổng bình thường + làm thêm ≤ <b>12 giờ/ngày</b>; ≤ <b>40 giờ/tháng</b>; ≤ <b>200 giờ/năm</b> (ngành đặc biệt ≤ <b>300 giờ/năm</b>).</li>
+        <li><b>Giờ làm ban đêm (<span class="law-tag">Đ.106</span>):</b> Từ <b>22h đến 06h</b> sáng hôm sau (hưởng thêm ít nhất <b>30%</b> lương).</li>
+        <li><b>Lương làm thêm giờ (<span class="law-tag">Đ.98</span>):</b> Ngày thường ≥ <b>150%</b>; Ngày nghỉ hằng tuần ≥ <b>200%</b>; Ngày lễ, tết, nghỉ có lương ≥ <b>300%</b>.</li>
+        <li><b>Nghỉ ngơi:</b> Nghỉ giữa giờ ≥ <b>30 phút</b> nếu làm từ 06 giờ/ngày (<span class="law-tag">Đ.109</span>). Nghỉ lễ, tết: <b>11 ngày/năm</b> (<span class="law-tag">Đ.112</span>). Nghỉ hằng năm: <b>12 / 14 / 16 ngày</b> tùy điều kiện, cứ 5 năm thâm niên tăng thêm 1 ngày (<span class="law-tag">Đ.113–114</span>).</li>
+        <li><b>Hợp đồng & Thử việc (<span class="law-tag">Đ.20, Đ.25–27</span>):</b> Chỉ có 2 loại HĐLĐ (Không xác định thời hạn & Xác định thời hạn ≤ 36 tháng). Chỉ thử việc <b>01 lần</b>, lương ≥ <b>85%</b>; thời gian tối đa: <b>180 ngày</b> (quản lý DN), <b>60 ngày</b> (cao đẳng trở lên), <b>30 ngày</b> (trung cấp/công nhân kỹ thuật), <b>06 ngày làm việc</b> (khác).</li>
+        <li><b>Báo trước khi đơn phương chấm dứt HĐLĐ (<span class="law-tag">Đ.35–36</span>):</b> <b>45 ngày</b> (HĐ KXĐTH), <b>30 ngày</b> (HĐ XĐTH 12–36 tháng), <b>03 ngày làm việc</b> (HĐ dưới 12 tháng).</li>
+        <li><b>BHXH & Tỷ lệ đóng:</b> BHXH bắt buộc (5 chế độ), tự nguyện (2 chế độ: hưu trí, tử tuất). Mức đóng tổng: NLĐ <b>10,5%</b> (8% BHXH + 1,5% BHYT + 1% BHTN); NSDLĐ <b>21,5%</b> (17,5% + 3% + 1%).</li>
+      </ul>
+    `
+  },
+  {
+    id: "k8", cat: "dansu", icon: "📋",
+    title: "8. Bộ luật Dân sự 2015 (Phần chung)",
+    sub: "NLHVDS • Mất tích/Chết • Giao dịch dân sự • Bồi thường",
+    keywords: "dan su 2015 nang luc hanh vi 6 15 18 mat tich 68 tuyen bo chet 71 giao dich 117 vo hieu 132 dai dien 134 boi thuong 584 588",
+    html: `
+      <ul>
+        <li><b>Các mức Năng lực hành vi dân sự (<span class="law-tag">Đ.20–21</span>):</b> Dưới 6 tuổi (người đại diện thực hiện); từ đủ 6 đến chưa đủ 15 tuổi (phải có người đại diện đồng ý trừ nhu cầu sinh hoạt hằng ngày); từ đủ 15 đến chưa đủ 18 tuổi (tự xác lập trừ BĐS/ĐS phải đăng ký); từ đủ <b>18 tuổi</b> trở lên (đầy đủ NLHVDS).</li>
+        <li><b>Tuyên bố mất tích (<span class="law-tag">Đ.68</span>):</b> Biệt tích <b>02 năm liền</b> trở lên.</li>
+        <li><b>Tuyên bố đã chết (<span class="law-tag">Đ.71</span>):</b> Sau <b>03 năm</b> kể từ ngày quyết định tuyên bố mất tích có hiệu lực; sau <b>05 năm</b> biệt tích không tin tức; sau <b>05 năm</b> kết thúc chiến tranh; sau <b>02 năm</b> kể từ ngày tai nạn/thảm họa/thiên tai chấm dứt.</li>
+        <li><b>3 điều kiện có hiệu lực của Giao dịch dân sự (<span class="law-tag">Đ.117</span>):</b> (1) Chủ thể có NLPL & NLHVDS phù hợp; (2) Hoàn toàn tự nguyện; (3) Mục đích và nội dung không vi phạm điều cấm của luật, không trái đạo đức xã hội.</li>
+        <li><b>Thời hiệu yêu cầu tuyên bố GDDS vô hiệu (<span class="law-tag">Đ.132</span>):</b> <b>02 năm</b> (với GD bị lừa dối, đe dọa, nhầm lẫn, chưa thành niên...); <b>không hạn chế</b> thời hiệu với GD vi phạm điều cấm của luật/trái đạo đức xã hội hoặc giả tạo.</li>
+        <li><b>Bồi thường thiệt hại ngoài hợp đồng (<span class="law-tag">Đ.584–586, Đ.588</span>):</b> Thời hiệu khởi kiện yêu cầu bồi thường là <b>03 năm</b>.</li>
+      </ul>
+    `
+  },
+  {
+    id: "k9", cat: "hinhsu", icon: "⚖️",
+    title: "9. Luật Hình sự 2015 & Cây Quyết Định Phân Biệt Tội Phạm",
+    sub: "4 loại tội • 4 hình thức lỗi • Độ tuổi • Phân biệt 7 tội hay thi",
+    keywords: "hinh su 2015 toi pham it nghiem trong 3 7 15 thoi hieu 27 28 loi co y vo y 10 11 tuoi 12 14 16 giet nguoi 123 thuong tich 134 vo y 128 cuop 168 cuong doat 170 trom cap 173 lua dao 174",
+    html: `
+      <table class="mini-table">
+        <tr><th>Phân loại tội phạm (<span class="law-tag">Đ.9</span>)</th><th>Mức cao nhất khung hình phạt</th><th>Thời hiệu truy cứu (<span class="law-tag">Đ.27</span>)</th></tr>
+        <tr><td><b>Ít nghiêm trọng</b></td><td>Phạt tiền, cải tạo KGG hoặc đến <b>03 năm</b> tù</td><td><b>05 năm</b></td></tr>
+        <tr><td><b>Nghiêm trọng</b></td><td>Trên 03 năm đến <b>07 năm</b> tù</td><td><b>10 năm</b></td></tr>
+        <tr><td><b>Rất nghiêm trọng</b></td><td>Trên 07 năm đến <b>15 năm</b> tù</td><td><b>15 năm</b></td></tr>
+        <tr><td><b>Đặc biệt nghiêm trọng</b></td><td>Trên 15 năm đến 20 năm, chung thân hoặc tử hình</td><td><b>20 năm</b></td></tr>
+      </table>
+      <ul>
+        <li><b>Không áp dụng thời hiệu (<span class="law-tag">Đ.28</span>):</b> Tội xâm phạm an ninh quốc gia, phá hoại hòa bình/chống loài người, tham ô tài sản & nhận hối lộ (K3, K4).</li>
+        <li><b>Độ tuổi chịu TNHS (<span class="law-tag">Đ.12</span>):</b> Từ đủ <b>16 tuổi</b> chịu TNHS về mọi tội phạm; từ đủ <b>14 đến dưới 16 tuổi</b> chịu TNHS về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc danh mục <span class="law-tag">K2 Đ.12</span> (như Giết người Đ.123, Cố ý gây thương tích Đ.134, Cướp Đ.168, Trộm cắp Đ.173...).</li>
+        <li><b>4 hình thức lỗi:</b> Cố ý trực tiếp (<span class="law-tag">K1 Đ.10</span> — thấy trước & mong muốn), Cố ý gián tiếp (<span class="law-tag">K2 Đ.10</span> — thấy trước, không mong muốn nhưng để mặc), Vô ý do quá tự tin (<span class="law-tag">K1 Đ.11</span> — thấy trước nhưng tin không xảy ra), Vô ý do cẩu thả (<span class="law-tag">K2 Đ.11</span> — không thấy trước dù phải thấy).</li>
+      </ul>
+      <div class="callout-warn">
+        <b>🌳 CÂY QUYẾT ĐỊNH PHÂN BIỆT 4 TỘI XÂM PHẠM SỞ HỮU:</b><br>
+        1. <b>Lén lút</b> chiếm đoạt (chủ không biết) → <b>Trộm cắp tài sản</b> (<span class="law-tag">Đ.173</span>). <i>Chú ý:</i> Bị phát hiện dùng vũ lực chỉ để chạy thoát (bỏ lại tài sản) = vẫn Trộm cắp; dùng vũ lực để <b>giữ tài sản tẩu thoát</b> = <b>chuyển hóa sang Cướp (Đ.168)</b>.<br>
+        2. Dùng <b>vũ lực / đe dọa dùng vũ lực ngay tức khắc / thủ đoạn khác làm nạn nhân không thể chống cự</b> (thuốc mê, thuốc ngủ, chuốc say, ném bột tiêu...) → <b>Cướp tài sản</b> (<span class="law-tag">Đ.168</span>). <i>(Không cần định lượng tiền; xâm phạm <b>2 khách thể</b>: tài sản + nhân thân!)</i><br>
+        3. <b>Đe dọa sẽ dùng vũ lực</b> (không tức khắc) hoặc uy hiếp tinh thần → <b>Cưỡng đoạt tài sản</b> (<span class="law-tag">Đ.170</span>). <i>(Cũng xâm phạm <b>2 khách thể</b>!)</i><br>
+        4. Dùng <b>thủ đoạn gian dối</b> trước → nạn nhân tin tưởng <b>tự nguyện giao tài sản</b> → <b>Lừa đảo chiếm đoạt tài sản</b> (<span class="law-tag">Đ.174</span>).
+      </div>
+      <div class="callout-info">
+        <b>🎯 PHÂN BIỆT 3 TỘI XÂM PHẠM TÍNH MẠNG, SỨC KHỎE:</b><br>
+        • <b>Giết người (<span class="law-tag">Đ.123</span>):</b> Lỗi cố ý, đánh vào <b>vùng trọng yếu</b> (đầu, cổ, ngực, bụng), dùng hung khí nguy hiểm, mục đích tước đoạt tính mạng (nạn nhân chưa chết vẫn cấu thành tội Giết người — giai đoạn chưa đạt).<br>
+        • <b>Cố ý gây thương tích (<span class="law-tag">Đ.134</span>):</b> Lỗi cố ý, chỉ có mục đích gây tổn hại sức khỏe (thường đánh vào tay, chân, vai — vùng không nguy hiểm chết người).<br>
+        • <b>Vô ý làm chết người (<span class="law-tag">Đ.128</span>):</b> Lỗi <b>vô ý</b> (quá tự tin hoặc cẩu thả — Đ.11), hoàn toàn không có mục đích tước đoạt tính mạng.
+      </div>
+    `
+  },
+  {
+    id: "k10", cat: "dansu", icon: "🏠",
+    title: "10. Pháp luật Thừa kế (BLDS 2015) — Cốt lõi giải tự luận",
+    sub: "Di chúc Đ.629–630 • 2/3 suất Đ.644 • Pháp luật Đ.650–651 • Thế vị Đ.652",
+    keywords: "thua ke 611 612 613 615 621 623 629 630 643 644 650 651 652 658 di chuc mieng 5 ngay 3 thang 2/3 suat the vi tham quyen 39",
+    html: `
+      <ul>
+        <li><b>Thời điểm & Địa điểm mở thừa kế (<span class="law-tag">Đ.611</span>):</b> Thời điểm người có tài sản chết; nơi cư trú cuối cùng hoặc nơi có toàn bộ/phần lớn di sản.</li>
+        <li><b>Di sản thừa kế (<span class="law-tag">Đ.612</span>):</b> Tài sản riêng của người chết + phần tài sản của người chết trong tài sản chung với người khác (với vợ chồng là 1/2 sau khi trừ nợ chung — <span class="law-tag">K2 Đ.66 Luật HNGĐ</span>).</li>
+        <li><b>Người thừa kế (<span class="law-tag">Đ.613</span>):</b> Cá nhân phải còn sống vào thời điểm mở thừa kế (hoặc đã thành thai trước khi chết và sinh ra còn sống).</li>
+        <li><b>Nghĩa vụ tài sản & Thứ tự thanh toán (<span class="law-tag">Đ.615, Đ.658</span>):</b> Trừ chi phí mai táng hợp lý và nợ riêng của người chết từ di sản trước khi chia.</li>
+        <li><b>Không được quyền hưởng di sản (<span class="law-tag">Đ.621</span>):</b> Người bị kết án vì xâm phạm tính mạng, sức khỏe, ngược đãi, hành hạ nghiêm trọng người để lại di sản; giả mạo/phá hủy di chúc... (trừ khi người lập di chúc vẫn cho hưởng dù biết).</li>
+        <li><b>Thời hiệu khởi kiện thừa kế (<span class="law-tag">Đ.623</span>):</b> <b>30 năm</b> đối với bất động sản; <b>10 năm</b> đối với động sản.</li>
+        <li><b>Di chúc miệng hợp pháp (<span class="law-tag">Đ.629, K5 Đ.630</span>):</b> Phải đủ 4 điều kiện: (1) Tính mạng bị cái chết đe dọa không thể lập văn bản; (2) Có ít nhất <b>02 người làm chứng</b> ghi chép, ký tên/điểm chỉ; (3) Được <b>công chứng/chứng thực trong 05 ngày làm việc</b>; (4) Nếu sau <b>03 tháng</b> người lập vẫn sống, minh mẫn → di chúc miệng mặc nhiên bị <b>hủy bỏ</b>. <i>(Lưu ý: Quay video không phải di chúc miệng hợp pháp!)</i></li>
+        <li><b>Di chúc không có hiệu lực (<span class="law-tag">Đ.643</span>):</b> Người thừa kế theo di chúc chết trước hoặc chết cùng thời điểm với người lập di chúc → phần di chúc cho người đó <b>vô hiệu</b> → đem chia theo pháp luật (<span class="law-tag">Đ.650</span>).</li>
+        <li><b>Người hưởng không phụ thuộc nội dung di chúc (<span class="law-tag">K1 Đ.644</span>):</b> Con chưa thành niên (<18t), cha, mẹ, vợ, chồng; con thành niên không có khả năng lao động → được hưởng tối thiểu <b>2/3 một suất thừa kế theo pháp luật</b>.</li>
+        <li><b>3 Hàng thừa kế theo pháp luật (<span class="law-tag">Đ.651</span>):</b>
+          <ul>
+            <li><b>Hàng 1:</b> Vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi. <i>(Con dâu, con rể KHÔNG thuộc hàng 1!)</i></li>
+            <li><b>Hàng 2:</b> Ông bà nội/ngoại, anh chị em ruột, cháu ruột (gọi người chết là ông bà).</li>
+            <li><b>Hàng 3:</b> Cụ nội/ngoại, bác chú cậu cô dì ruột, cháu/chắt ruột.</li>
+          </ul>
+        </li>
+        <li><b>Thừa kế thế vị (<span class="law-tag">Đ.652</span>):</b> Con chết trước hoặc chết cùng thời điểm với cha/mẹ → cháu hưởng phần của cha/mẹ.</li>
+        <li><b>Thẩm quyền Tòa án (<span class="law-tag">Điểm c K1 Đ.39 BLTTDS 2015</span>):</b> Tòa án nơi có <b>bất động sản</b> tọa lạc (cấp huyện trước đây / TAND khu vực theo tổ chức mới).</li>
+      </ul>
+      <div class="callout-warn">
+        <b>🚨 BẪY KINH ĐIỂN HAY MẤT ĐIỂM NHẤT:</b><br>
+        <b>Thừa kế thế vị (<span class="law-tag">Đ.652</span>) CHỈ ÁP DỤNG khi chia theo PHÁP LUẬT — TUYỆT ĐỐI KHÔNG áp dụng khi chia theo DI CHÚC!</b> Nếu người được hưởng trong di chúc chết trước/cùng lúc với người lập di chúc, phần đó bị vô hiệu (<span class="law-tag">Đ.643</span>) và phải chuyển sang chia theo pháp luật (<span class="law-tag">Đ.650</span>), lúc đó con của họ mới được thế vị trong phần chia theo pháp luật!
+      </div>
+    `
+  },
+  {
+    id: "k11", cat: "conso", icon: "🔢",
+    title: "11. Bảng Tổng Hợp Các Con Số Vàng Hay Ra Thi Nhất",
+    sub: "Quét nhanh 1 phút trước khi vào phòng thi",
+    keywords: "con so vang 18 21 20 14 16 15 8 48 12 40 200 300 150 30 10 5 3 2/3 36 7",
+    html: `
+      <table class="mini-table">
+        <tr><th>Nội dung</th><th>Con số chuẩn luật</th><th>Căn cứ</th></tr>
+        <tr><td>Bầu cử / Ứng cử ĐBQH, HĐND</td><td><b>18 tuổi</b> / <b>21 tuổi</b></td><td>Đ.27 HP 2013</td></tr>
+        <tr><td>Chính phủ họp thường kỳ</td><td><b>01 phiên / tháng</b></td><td>Đ.26 Luật TCCP 2025</td></tr>
+        <tr><td>Xử phạt VPHC cá nhân</td><td><b>14–&lt;16t</b> (chỉ cảnh cáo cố ý); <b>≥16t</b> (mọi VP)</td><td>Đ.5 Luật XLVPHC</td></tr>
+        <tr><td>Kết hôn (Nam / Nữ)</td><td>Nam <b>≥20 tuổi</b> / Nữ <b>≥18 tuổi</b></td><td>Đ.8 Luật HNGĐ 2014</td></tr>
+        <tr><td>Nuôi con khi ly hôn</td><td><b>&lt;36 tháng</b> (giao mẹ); <b>≥7 tuổi</b> (hỏi con)</td><td>Đ.81 Luật HNGĐ 2014</td></tr>
+        <tr><td>Giờ làm bình thường</td><td><b>≤8h/ngày</b> và <b>≤48h/tuần</b></td><td>Đ.105 BLLĐ 2019</td></tr>
+        <tr><td>Lương làm thêm giờ</td><td><b>150%</b> (thường) • <b>200%</b> (cuối tuần) • <b>300%</b> (lễ)</td><td>Đ.98 BLLĐ 2019</td></tr>
+        <tr><td>Thử việc (tối đa & lương)</td><td><b>180 / 60 / 30 / 6 ngày</b> • Lương <b>≥85%</b></td><td>Đ.25–27 BLLĐ 2019</td></tr>
+        <tr><td>Đóng BHXH (NLĐ / NSDLĐ)</td><td><b>10,5%</b> / <b>21,5%</b></td><td>Luật BHXH</td></tr>
+        <tr><td>Tuyên bố mất tích / chết</td><td><b>2 năm</b> / <b>3–5–2–5 năm</b></td><td>Đ.68, Đ.71 BLDS 2015</td></tr>
+        <tr><td>Thời hiệu chia thừa kế</td><td><b>30 năm</b> (BĐS) / <b>10 năm</b> (ĐS)</td><td>Đ.623 BLDS 2015</td></tr>
+        <tr><td>Di chúc miệng</td><td><b>≥2</b> làm chứng • <b>5 ngày LV</b> công chứng • <b>3 tháng</b> hủy</td><td>Đ.629, Đ.630 BLDS</td></tr>
+        <tr><td>Hưởng không phụ thuộc di chúc</td><td><b>2/3 một suất</b> theo pháp luật</td><td>K1 Đ.644 BLDS 2015</td></tr>
+        <tr><td>Phân loại tội & Thời hiệu HS</td><td>≤3 (<b>5n</b>) • 3–7 (<b>10n</b>) • 7–15 (<b>15n</b>) • &gt;15 (<b>20n</b>)</td><td>Đ.9, Đ.27 BLHS 2015</td></tr>
+        <tr><td>Tuổi chịu TNHS</td><td><b>≥16t</b> (mọi tội) • <b>14–&lt;16t</b> (rất NT/ĐBNT K2 Đ.12)</td><td>Đ.12 BLHS 2015</td></tr>
+      </table>
+    `
+  }
+];
+
+// =========================================================================
+// 2. DỮ LIỆU TỰ LUẬN HÌNH SỰ: 7 BÀI CẤU THÀNH TỘI PHẠM (CÓ ĐỦ ĐIỀU, KHOẢN)
+// =========================================================================
+const CRIMINAL_CASES = [
+  {
+    id: "hs1",
+    tab: "Bài 1: Giết người (Mẫu Thầy)",
+    badge: "⭐ BÀI MẪU CỦA THẦY ĐỨC NGUYỄN TRÍ",
+    title: "Vụ án Nguyễn Sơn đánh anh Nguyễn Tuấn tại quán cà phê Tình Cảm",
+    scenario: "Ngày 10/7/2023, tại quán cà phê Tình Cảm, anh Nguyễn Sơn (33 tuổi) xảy ra mâu thuẫn với anh Nguyễn Tuấn (28 tuổi). Trong lúc nóng giận, Sơn đã dùng tay đánh đấm, dùng chân đá liên tiếp nhiều lần vào đầu và ngực anh Tuấn, sau đó đẩy mạnh làm đầu anh Tuấn đập vào cạnh bàn sắt. Hậu quả: anh Tuấn bị chấn thương sọ não nặng và tử vong sau 02 ngày cấp cứu.<br><br><b>Yêu cầu:</b> Xác định tội danh của Nguyễn Sơn và phân tích 04 yếu tố cấu thành tội phạm theo Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017).",
+    checkQ: "Theo Gia Hân, hành vi của Nguyễn Sơn cấu thành tội danh nào?",
+    checkOpts: [
+      "Tội Giết người (Điều 123 BLHS 2015)",
+      "Tội Cố ý gây thương tích dẫn đến chết người (Khoản 4 Điều 134 BLHS 2015)",
+      "Tội Vô ý làm chết người (Điều 128 BLHS 2015)",
+      "Tội Gây rối trật tự công cộng (Điều 318 BLHS 2015)"
+    ],
+    checkAns: 0,
+    checkExp: "Sơn đánh đấm, đá liên tiếp vào vùng trọng yếu (đầu, ngực) và đẩy đập đầu vào cạnh bàn sắt — tính chất quyết liệt hướng tới tước đoạt tính mạng → Tội Giết người (Điều 123 BLHS 2015).",
+    steps: [
+      {
+        h: "1. Mặt khách quan của tội phạm",
+        t: "• <b>Hành vi nguy hiểm cho xã hội:</b> Dùng tay đánh đấm, dùng chân đá liên tiếp vào vùng trọng yếu trên cơ thể nạn nhân (đầu, ngực) và đẩy mạnh làm đầu anh Tuấn đập vào cạnh bàn sắt.<br>• <b>Hậu quả:</b> Anh Nguyễn Tuấn bị chấn thương sọ não nặng và tử vong sau 02 ngày.<br>• <b>Mối quan hệ nhân quả:</b> Hành vi tấn công quyết liệt vào vùng trọng yếu của Sơn là nguyên nhân trực tiếp dẫn đến cái chết của anh Tuấn.<br>• <b>Thời gian, địa điểm:</b> Ngày 10/7/2023, tại quán cà phê Tình Cảm."
+      },
+      {
+        h: "2. Mặt chủ quan của tội phạm",
+        t: "• <b>Lỗi:</b> <b>Lỗi cố ý trực tiếp</b> (<span class="law-tag">Khoản 1 Điều 10 BLHS 2015</span>). Sơn nhận thức rõ hành vi đánh, đá liên tiếp vào đầu, ngực và đẩy đập đầu vào cạnh bàn sắt có khả năng cao tước đoạt tính mạng người khác, thấy trước hậu quả chết người tất yếu hoặc có thể xảy ra và mong muốn/chấp nhận hậu quả đó.<br>• <b>Động cơ:</b> Do mâu thuẫn cá nhân, nóng giận nhất thời."
+      },
+      {
+        h: "3. Khách thể của tội phạm",
+        t: "Hành vi của Nguyễn Sơn trực tiếp xâm phạm đến <b>quyền được sống, quyền bất khả xâm phạm về tính mạng</b> của con người (anh Nguyễn Tuấn) được pháp luật bảo vệ (<span class="law-tag">Điều 19 Hiến pháp 2013</span>)."
+      },
+      {
+        h: "4. Chủ thể của tội phạm",
+        t: "Nguyễn Sơn (33 tuổi) là <b>chủ thể thường</b>: đã đủ tuổi chịu trách nhiệm hình sự (từ đủ 16 tuổi trở lên theo <span class="law-tag">Khoản 1 Điều 12 BLHS 2015</span>) và có đầy đủ năng lực trách nhiệm hình sự (không thuộc trường hợp mất khả năng nhận thức/điều khiển hành vi theo <span class="law-tag">Điều 21 BLHS 2015</span>)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN: Hành vi của Nguyễn Sơn đủ yếu tố cấu thành <b>Tội Giết người</b> quy định tại <span class="law-tag">Điều 123 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)</span>.",
+    trap: "Nhiều bạn dễ nhầm sang Cố ý gây thương tích (Đ.134). Hãy nhớ tiêu chí quyết định: Sơn đánh liên tiếp vào <b>vùng trọng yếu (đầu, ngực)</b> và đẩy đập đầu vào <b>cạnh bàn sắt</b> — đây là dấu hiệu đặc trưng của Tội Giết người (Đ.123)."
+  },
+  {
+    id: "hs2",
+    tab: "Bài 2: Cướp tài sản (Mẫu Thầy)",
+    badge: "⭐ BÀI MẪU CỦA THẦY ĐỨC NGUYỄN TRÍ",
+    title: "Vụ án Nguyễn Thị Tiên trộn thuốc an thần cho bà Mai tại Bến xe Miền Đông",
+    scenario: "Ngày 20/01/2021, tại bến xe Miền Đông, Nguyễn Thị Tiên (sinh năm 1987) làm quen với bà Mai (sinh năm 1965). Lợi dụng lúc bà Mai không để ý, Tiên lén trộn 10 viên thuốc an thần vào cơm và nước mía đưa cho bà Mai ăn uống. Chờ bà Mai ngấm thuốc ngủ mê man, Tiên lấy 01 điện thoại di động trị giá 05 triệu đồng và 15 triệu đồng tiền mặt trong túi xách của bà Mai rồi bỏ đi thì bị bảo vệ bến xe phát hiện bắt giữ.<br><br><b>Yêu cầu:</b> Hành vi của Tiên cấu thành tội Trộm cắp (Đ.173), Cướp tài sản (Đ.168) hay Lừa đảo (Đ.174)? Phân tích 04 yếu tố cấu thành tội phạm.",
+    checkQ: "Hành vi trộn 10 viên thuốc an thần làm bà Mai ngủ mê man rồi lấy tài sản cấu thành tội gì?",
+    checkOpts: [
+      "Tội Trộm cắp tài sản (Điều 173 BLHS 2015)",
+      "Tội Cướp tài sản (Khoản 1 Điều 168 BLHS 2015)",
+      "Tội Lừa đảo chiếm đoạt tài sản (Điều 174 BLHS 2015)",
+      "Tội Công nhiên chiếm đoạt tài sản (Điều 172 BLHS 2015)"
+    ],
+    checkAns: 1,
+    checkExp: "Trộn thuốc an thần làm nạn nhân ngủ mê man là 'hành vi khác làm cho người bị tấn công lâm vào tình trạng không thể chống cự được' → Tội Cướp tài sản (Khoản 1 Điều 168 BLHS 2015)!",
+    steps: [
+      {
+        h: "1. Mặt khách quan của tội phạm",
+        t: "• <b>Hành vi nguy hiểm cho xã hội:</b> Tiên sử dụng <b>thủ đoạn khác</b> (trộn 10 viên thuốc an thần vào cơm và nước mía) làm cho bà Mai ngủ mê man, <b>lâm vào tình trạng không thể chống cự được</b> nhằm chiếm đoạt tài sản (01 điện thoại 5 triệu đồng + 15 triệu đồng tiền mặt, tổng 20 triệu đồng).<br>• <b>Thời điểm hoàn thành:</b> Tội Cướp tài sản có <b>cấu thành hình thức</b>, tội phạm hoàn thành ngay từ khi Tiên thực hiện hành vi làm nạn nhân mất khả năng chống cự nhằm chiếm đoạt tài sản (dù sau đó bị bảo vệ bắt giữ).<br>• <b>Thời gian, địa điểm:</b> Ngày 20/01/2021, tại bến xe Miền Đông."
+      },
+      {
+        h: "2. Mặt chủ quan của tội phạm",
+        t: "• <b>Lỗi:</b> <b>Lỗi cố ý trực tiếp</b> (<span class="law-tag">Khoản 1 Điều 10 BLHS 2015</span>). Tiên hoàn toàn nhận thức được việc trộn 10 viên thuốc an thần sẽ làm bà Mai mê man, nguy hiểm đến sức khỏe/tính mạng nhưng vẫn cố tình thực hiện.<br>• <b>Mục đích (dấu hiệu bắt buộc):</b> Nhằm <b>chiếm đoạt tài sản</b> của bà Mai (20 triệu đồng)."
+      },
+      {
+        h: "3. Khách thể của tội phạm (LƯU Ý: 2 KHÁCH THỂ!)",
+        t: "Hành vi của Tiên xâm phạm đồng thời <b>02 khách thể</b> được pháp luật hình sự bảo vệ:<br>1. <b>Quan hệ sở hữu</b> (quyền sở hữu tài sản hợp pháp của bà Mai);<br>2. <b>Quan hệ nhân thân</b> (quyền bất khả xâm phạm về sức khỏe, tính mạng của bà Mai khi bị cho uống 10 viên thuốc an thần)."
+      },
+      {
+        h: "4. Chủ thể của tội phạm",
+        t: "Nguyễn Thị Tiên (sinh năm 1987 — 34 tuổi tại thời điểm phạm tội) là <b>chủ thể thường</b>: đủ tuổi chịu trách nhiệm hình sự (<span class="law-tag">Khoản 1 Điều 12 BLHS 2015</span>) và có đầy đủ năng lực trách nhiệm hình sự (<span class="law-tag">Điều 21 BLHS 2015</span>)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN: Hành vi của Nguyễn Thị Tiên cấu thành <b>Tội Cướp tài sản</b> theo <span class="law-tag">Khoản 1 Điều 168 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)</span>.",
+    trap: "Bẫy siêu hay gặp: Nhiều bạn thấy Tiên 'lén trộn thuốc' rồi lấy tài sản nên chọn nhầm Trộm cắp (Đ.173) hoặc Lừa đảo (Đ.174). Nhớ kỹ <span class=\"law-tag\">K1 Đ.168 BLHS</span>: Bất kỳ hành vi nào làm nạn nhân <b>không thể chống cự được</b> (thuốc mê, thuốc ngủ, thuốc an thần, chuốc say, xịt hơi cay...) để chiếm đoạt tài sản đều là <b>Cướp tài sản</b>!"
+  },
+  {
+    id: "hs3",
+    tab: "Bài 3: Chuyển hóa Trộm → Cướp",
+    badge: "🔥 DẠNG BẪY HAY RA THI",
+    title: "Bẻ khóa trộm xe máy, bị phát hiện liền đánh chủ nhà để giữ xe tẩu thoát",
+    scenario: "Đêm 15/4/2024, Trần Văn Nam (22 tuổi) đột nhập vào sân nhà ông Hùng, dùng đoản bẻ khóa định dắt chiếc xe máy trị giá 30 triệu đồng ra ngoài. Khi Nam vừa dắt xe ra đến cổng thì ông Hùng phát hiện hô hoán và chạy ra nắm chặt đuôi xe giữ lại. Nam lập tức rút tuýp sắt mang theo đánh mạnh vào vai ông Hùng làm ông ngã khuỵu (tỷ lệ thương tật 8%), rồi nổ máy phóng xe đi mất.<br><br><b>Yêu cầu:</b> Xác định tội danh của Nam và phân tích 04 yếu tố cấu thành tội phạm.",
+    checkQ: "Nam ban đầu chỉ định trộm xe, sau đó đánh ông Hùng để giữ bằng được xe tẩu thoát. Tội danh là gì?",
+    checkOpts: [
+      "Tội Trộm cắp tài sản (Đ.173) với tình tiết 'hành hung để tẩu thoát'",
+      "Chuyển hóa thành Tội Cướp tài sản (Khoản 1 hoặc điểm d Khoản 2 Điều 168 BLHS 2015)",
+      "Tội Cố ý gây thương tích (Đ.134)",
+      "Tội Cưỡng đoạt tài sản (Đ.170)"
+    ],
+    checkAns: 1,
+    checkExp: "Dùng vũ lực đánh chủ nhà để GIỮ BẰNG ĐƯỢC tài sản mang đi → hành vi đã chuyển hóa từ Trộm cắp sang Tội Cướp tài sản (Điều 168 BLHS 2015, có tình tiết dùng hung khí nguy hiểm theo điểm d Khoản 2 Đ.168)!",
+    steps: [
+      {
+        h: "1. Mặt khách quan của tội phạm",
+        t: "• Ban đầu Nam thực hiện hành vi lén lút chiếm đoạt xe máy (dấu hiệu Trộm cắp — Đ.173). Tuy nhiên, khi bị ông Hùng phát hiện giữ xe lại, Nam đã <b>dùng vũ lực ngay tức khắc</b> (dùng tuýp sắt đánh ông Hùng ngã khuỵu) nhằm <b>chiếm đoạt và giữ bằng được chiếc xe máy 30 triệu đồng</b>.<br>• Hành vi dùng vũ lực làm tê liệt sự kháng cự để chiếm đoạt tài sản đã làm <b>chuyển hóa tội phạm</b> từ Trộm cắp sang Cướp tài sản.<br>• Lưu ý: Nam dùng tuýp sắt là <b>hung khí nguy hiểm</b> (thuộc điểm d Khoản 2 Điều 168 BLHS 2015)."
+      },
+      {
+        h: "2. Mặt chủ quan của tội phạm",
+        t: "• <b>Lỗi:</b> <b>Lỗi cố ý trực tiếp</b> (<span class="law-tag">Khoản 1 Điều 10 BLHS 2015</span>).<br>• <b>Mục đích:</b> Chiếm đoạt chiếc xe máy trị giá 30 triệu đồng của ông Hùng."
+      },
+      {
+        h: "3. Khách thể của tội phạm (2 khách thể)",
+        t: "Xâm phạm đồng thời <b>02 khách thể</b>: (1) Quyền sở hữu tài sản của ông Hùng; (2) Quyền bất khả xâm phạm về sức khỏe, thân thể của ông Hùng (gây thương tật 8%)."
+      },
+      {
+        h: "4. Chủ thể của tội phạm",
+        t: "Trần Văn Nam (22 tuổi) đủ tuổi chịu trách nhiệm hình sự (<span class="law-tag">Khoản 1 Điều 12 BLHS 2015</span>) và có đầy đủ năng lực trách nhiệm hình sự (<span class="law-tag">Điều 21 BLHS 2015</span>)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN: Hành vi của Trần Văn Nam cấu thành <b>Tội Cướp tài sản</b> (có tình tiết định khung sử dụng hung khí nguy hiểm) theo <span class="law-tag">Điểm d Khoản 2 Điều 168 BLHS 2015 (sửa đổi, bổ sung 2017)</span>.",
+    trap: "Phân biệt rạch ròi 2 tình huống:<br>• Nếu Nam <b>vứt lại xe</b> và đánh ông Hùng <b>chỉ để chạy thoát thân</b> → vẫn là <b>Trộm cắp tài sản</b> với tình tiết tăng nặng 'hành hung để tẩu thoát' (<span class=\"law-tag\">Điểm đ Khoản 2 Đ.173</span>).<br>• Nếu Nam đánh ông Hùng để <b>giữ lấy xe mang đi</b> → chuyển hóa sang <b>Cướp tài sản</b> (<span class=\"law-tag\">Đ.168</span>)!"
+  },
+  {
+    id: "hs4",
+    tab: "Bài 4: Trộm cắp tài sản",
+    badge: "📘 TRỌNG TÂM ĐỀ CƯƠNG",
+    title: "Lén lút trộm laptop 18 triệu trong phòng trọ sinh viên",
+    scenario: "Chiều ngày 05/9/2024, lợi dụng lúc sinh viên phòng bên cạnh đi học quên khóa cửa, Lê Văn Tùng (19 tuổi) lén lút lẻn vào phòng lấy 01 máy tính xách tay trị giá 18 triệu đồng rồi mang đi bán lấy tiền tiêu xài.<br><br><b>Yêu cầu:</b> Xác định tội danh của Tùng và phân tích 04 yếu tố cấu thành tội phạm.",
+    checkQ: "Hành vi của Lê Văn Tùng cấu thành tội danh nào?",
+    checkOpts: [
+      "Tội Trộm cắp tài sản (Khoản 1 Điều 173 BLHS 2015)",
+      "Tội Công nhiên chiếm đoạt tài sản (Điều 172 BLHS 2015)",
+      "Tội Cướp giật tài sản (Điều 171 BLHS 2015)",
+      "Chỉ vi phạm hành chính vì dưới 50 triệu"
+    ],
+    checkAns: 0,
+    checkExp: "Hành vi lén lút chiếm đoạt tài sản trị giá từ đủ 02 triệu đồng trở lên (18 triệu ≥ 2 triệu) cấu thành Tội Trộm cắp tài sản (Khoản 1 Điều 173 BLHS 2015).",
+    steps: [
+      {
+        h: "1. Mặt khách quan của tội phạm",
+        t: "• <b>Hành vi:</b> Lén lút, bí mật lẻn vào phòng trọ chiếm đoạt 01 laptop của người khác khi chủ sở hữu không hay biết.<br>• <b>Hậu quả / Định lượng:</b> Giá trị tài sản chiếm đoạt là <b>18 triệu đồng</b> (đạt mức từ 02 triệu đồng đến dưới 50 triệu đồng theo <span class="law-tag">Khoản 1 Điều 173 BLHS 2015</span>).<br>• <b>Mối quan hệ nhân quả:</b> Hành vi lén lút lấy trộm của Tùng trực tiếp làm chủ tài sản mất quyền kiểm soát laptop."
+      },
+      {
+        h: "2. Mặt chủ quan của tội phạm",
+        t: "• <b>Lỗi:</b> <b>Lỗi cố ý trực tiếp</b> (<span class="law-tag">Khoản 1 Điều 10 BLHS 2015</span>).<br>• <b>Mục đích:</b> Nhằm chiếm đoạt tài sản để bán lấy tiền tiêu xài."
+      },
+      {
+        h: "3. Khách thể của tội phạm",
+        t: "Xâm phạm trực tiếp đến <b>quan hệ sở hữu tài sản hợp pháp</b> của công dân (chủ chiếc laptop)."
+      },
+      {
+        h: "4. Chủ thể của tội phạm",
+        t: "Lê Văn Tùng (19 tuổi) đủ tuổi chịu trách nhiệm hình sự (<span class="law-tag">Khoản 1 Điều 12 BLHS 2015</span>) và có đầy đủ năng lực trách nhiệm hình sự (<span class="law-tag">Điều 21 BLHS 2015</span>)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN: Hành vi của Lê Văn Tùng cấu thành <b>Tội Trộm cắp tài sản</b> theo <span class="law-tag">Khoản 1 Điều 173 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)</span>.",
+    trap: "Nhớ mốc định lượng của Trộm cắp (<span class=\"law-tag\">K1 Đ.173</span>) và Lừa đảo (<span class=\"law-tag\">K1 Đ.174</span>) đều là từ đủ <b>02 triệu đồng</b> trở lên (hoặc dưới 2 triệu nhưng có tình tiết đặc biệt như đã bị xử phạt VPHC, có tiền án chưa xóa án tích...)."
+  },
+  {
+    id: "hs5",
+    tab: "Bài 5: Lừa đảo chiếm đoạt",
+    badge: "📘 TRỌNG TÂM ĐỀ CƯƠNG",
+    title: "Giả danh cán bộ chạy suất biên chế chiếm đoạt 80 triệu đồng",
+    scenario: "Không có nghề nghiệp ổn định, Phạm Minh Hải (29 tuổi) tự giới thiệu với chị Lan rằng mình là cán bộ Sở Nội vụ, có khả năng lo suất vào biên chế công chức với chi phí 80 triệu đồng. Tin lời Hải nói thật, chị Lan đã tự nguyện chuyển khoản 80 triệu đồng cho Hải. Nhận tiền xong, Hải cắt đứt liên lạc và dùng toàn bộ số tiền trả nợ cá nhân.<br><br><b>Yêu cầu:</b> Xác định tội danh của Hải và phân tích 04 yếu tố cấu thành tội phạm.",
+    checkQ: "Hải dùng thông tin giả để chị Lan tin tưởng tự nguyện chuyển 80 triệu đồng. Đây là tội gì?",
+    checkOpts: [
+      "Tội Lừa đảo chiếm đoạt tài sản (Điểm c Khoản 2 Điều 174 BLHS 2015)",
+      "Tội Lạm dụng tín nhiệm chiếm đoạt tài sản (Điều 175 BLHS 2015)",
+      "Tội Cưỡng đoạt tài sản (Điều 170 BLHS 2015)",
+      "Tranh chấp hợp đồng dân sự thông thường"
+    ],
+    checkAns: 0,
+    checkExp: "Hải có thủ đoạn gian dối TRƯỚC khi nhận tiền (giả danh cán bộ) khiến nạn nhân tin tưởng tự nguyện giao 80 triệu (từ 50 triệu đến dưới 200 triệu → Điểm c Khoản 2 Điều 174 BLHS 2015).",
+    steps: [
+      {
+        h: "1. Mặt khách quan của tội phạm",
+        t: "• <b>Hành vi gian dối (có trước):</b> Hải đưa ra thông tin gian dối (giả danh cán bộ Sở Nội vụ, hứa chạy biên chế) khiến chị Lan tin là thật.<br>• <b>Hành vi chiếm đoạt:</b> Dựa trên sự nhầm lẫn đó, chị Lan đã tự nguyện chuyển khoản <b>80 triệu đồng</b>; Hải chiếm đoạt toàn bộ số tiền và cắt liên lạc.<br>• <b>Định lượng:</b> 80 triệu đồng thuộc khung từ 50 triệu đến dưới 200 triệu đồng (<span class="law-tag">Điểm c Khoản 2 Điều 174 BLHS 2015</span>)."
+      },
+      {
+        h: "2. Mặt chủ quan của tội phạm",
+        t: "• <b>Lỗi:</b> <b>Lỗi cố ý trực tiếp</b> (<span class="law-tag">Khoản 1 Điều 10 BLHS 2015</span>). Ý định chiếm đoạt có ngay từ đầu trước khi nhận tiền.<br>• <b>Mục đích:</b> Chiếm đoạt 80 triệu đồng của chị Lan để trả nợ cá nhân."
+      },
+      {
+        h: "3. Khách thể của tội phạm",
+        t: "Xâm phạm trực tiếp đến <b>quyền sở hữu tài sản</b> hợp pháp của chị Lan."
+      },
+      {
+        h: "4. Chủ thể của tội phạm",
+        t: "Phạm Minh Hải (29 tuổi) đủ tuổi chịu trách nhiệm hình sự (<span class="law-tag">Khoản 1 Điều 12 BLHS 2015</span>) và có đầy đủ năng lực trách nhiệm hình sự (<span class="law-tag">Điều 21 BLHS 2015</span>)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN: Hành vi của Phạm Minh Hải cấu thành <b>Tội Lừa đảo chiếm đoạt tài sản</b> theo <span class="law-tag">Điểm c Khoản 2 Điều 174 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)</span>.",
+    trap: "Phân biệt nhanh: <b>Lừa đảo (Đ.174)</b> = Gian dối CÓ TRƯỚC rồi mới nhận tài sản. <b>Lạm dụng tín nhiệm (Đ.175)</b> = Nhận tài sản hợp pháp trước (vay, mượn, thuê) rồi sau đó mới nảy sinh ý định bỏ trốn/gian dối chiếm đoạt."
+  },
+  {
+    id: "hs6",
+    tab: "Bài 6: Cố ý gây thương tích",
+    badge: "📘 TRỌNG TÂM ĐỀ CƯƠNG",
+    title: "Dùng thanh gỗ đánh vào cánh tay hàng xóm gây thương tật 18%",
+    scenario: "Do mâu thuẫn tranh chấp lối đi, Nguyễn Văn Bình (30 tuổi) bực tức cầm 01 thanh gỗ dài 60cm đánh 02 cái vào cánh tay và bả vai ông Hòa với ý định 'dạy cho một bài học', sau đó tự dừng lại bỏ về. Kết quả giám định: ông Hòa bị gãy xương cẳng tay, tỷ lệ tổn thương cơ thể là 18%.<br><br><b>Yêu cầu:</b> Xác định tội danh của Bình và phân tích 04 yếu tố cấu thành tội phạm.",
+    checkQ: "Bình đánh vào cánh tay, bả vai (vùng không trọng yếu) với mục đích 'dạy bài học', gây thương tật 18%. Tội danh là gì?",
+    checkOpts: [
+      "Tội Giết người chưa đạt (Điều 123 BLHS 2015)",
+      "Tội Cố ý gây thương tích (Khoản 1 hoặc điểm đ Khoản 2 Điều 134 BLHS 2015)",
+      "Tội Vô ý gây thương tích (Điều 138 BLHS 2015)",
+      "Chỉ xử phạt hành chính"
+    ],
+    checkAns: 1,
+    checkExp: "Bình chỉ nhắm vào vùng không trọng yếu (cánh tay, vai), chủ động dừng lại, mục đích gây thương tích (18% ≥ 11% và dùng hung khí nguy hiểm là thanh gỗ → Điểm đ Khoản 2 Điều 134 BLHS 2015).",
+    steps: [
+      {
+        h: "1. Mặt khách quan của tội phạm",
+        t: "• <b>Hành vi:</b> Dùng thanh gỗ (hung khí nguy hiểm) đánh 02 cái vào cánh tay và bả vai ông Hòa (vùng không trọng yếu), sau đó chủ động dừng lại.<br>• <b>Hậu quả:</b> Gây gãy xương cẳng tay, tỷ lệ tổn thương cơ thể <b>18%</b> (từ 11% đến 30%, kèm tình tiết dùng hung khí nguy hiểm theo <span class="law-tag">Điểm a Khoản 1 & Điểm đ Khoản 2 Điều 134 BLHS 2015</span>).<br>• <b>Mối quan hệ nhân quả:</b> Hành vi dùng thanh gỗ đánh của Bình trực tiếp gây thương tật 18% cho ông Hòa."
+      },
+      {
+        h: "2. Mặt chủ quan của tội phạm",
+        t: "• <b>Lỗi:</b> <b>Lỗi cố ý trực tiếp</b> (<span class="law-tag">Khoản 1 Điều 10 BLHS 2015</span>) đối với việc gây tổn hại sức khỏe.<br>• <b>Mục đích:</b> Chỉ nhằm gây đau đớn, thương tích ('dạy bài học'), KHÔNG có mục đích tước đoạt tính mạng."
+      },
+      {
+        h: "3. Khách thể của tội phạm",
+        t: "Xâm phạm đến <b>quyền bất khả xâm phạm về sức khỏe</b> của con người (ông Hòa) được pháp luật bảo vệ (<span class="law-tag">Điều 20 Hiến pháp 2013</span>)."
+      },
+      {
+        h: "4. Chủ thể của tội phạm",
+        t: "Nguyễn Văn Bình (30 tuổi) đủ tuổi chịu trách nhiệm hình sự (<span class="law-tag">Khoản 1 Điều 12 BLHS 2015</span>) và có đầy đủ năng lực trách nhiệm hình sự (<span class="law-tag">Điều 21 BLHS 2015</span>)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN: Hành vi của Nguyễn Văn Bình cấu thành <b>Tội Cố ý gây thương tích</b> theo <span class="law-tag">Điểm đ Khoản 2 Điều 134 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)</span> (gây thương tật từ 11% đến 30% thuộc trường hợp dùng hung khí nguy hiểm tại điểm a Khoản 1).",
+    trap: "Nhớ mốc cơ bản của <span class=\"law-tag\">K1 Đ.134</span>: Tỷ lệ tổn thương từ <b>11% đến 30%</b> (hoặc dưới 11% nhưng có tình tiết như dùng hung khí nguy hiểm, tính chất côn đồ...). Nếu từ 11%–30% MÀ lại có dùng hung khí nguy hiểm → nhảy lên khung <b>Điểm đ Khoản 2 Đ.134</b>!"
+  },
+  {
+    id: "hs7",
+    tab: "Bài 7: Vô ý làm chết người",
+    badge: "📘 PHÂN BIỆT LỖI VÔ Ý",
+    title: "Chủ quan tin máy cưa đã ngắt điện, vô tình làm đồng nghiệp tử vong",
+    scenario: "Tại một xưởng mộc tư nhân, anh Đạt (26 tuổi) sửa lưỡi cưa máy. Tuy chưa rút hẳn cầu dao tổng nhưng Đạt chủ quan tin rằng công tắc phụ đã gạt tắt an toàn nên gọi anh Quang (24 tuổi) giữ giúp đầu gỗ để chỉnh lưỡi. Bất ngờ máy cưa khởi động do chạm nút nguồn, lưỡi cưa văng ra trúng cổ làm anh Quang tử vong tại chỗ.<br><br><b>Yêu cầu:</b> Xác định tội danh của Đạt và phân tích 04 yếu tố cấu thành tội phạm.",
+    checkQ: "Đạt thấy trước nguy hiểm nếu máy chạy nhưng chủ quan tin đã tắt an toàn → làm Quang chết. Tội danh là gì?",
+    checkOpts: [
+      "Tội Giết người với lỗi cố ý gián tiếp (Điều 123 BLHS 2015)",
+      "Tội Vô ý làm chết người (Khoản 1 Điều 128 BLHS 2015)",
+      "Tội Cố ý gây thương tích (Điều 134 BLHS 2015)",
+      "Sự kiện bất ngờ — không cấu thành tội phạm"
+    ],
+    checkAns: 1,
+    checkExp: "Đạt không có mục đích giết người, thấy trước nguy hiểm nhưng quá tự tin cho rằng hậu quả sẽ không xảy ra (Lỗi vô ý do quá tự tin — K1 Đ.11) → Tội Vô ý làm chết người (Khoản 1 Điều 128 BLHS 2015).",
+    steps: [
+      {
+        h: "1. Mặt khách quan của tội phạm",
+        t: "• <b>Hành vi:</b> Không rút cầu dao tổng trước khi sửa lưỡi cưa và yêu cầu đồng nghiệp giữ gỗ sát lưỡi cưa, vi phạm quy tắc an toàn thông thường.<br>• <b>Hậu quả:</b> Anh Quang tử vong tại chỗ (hậu quả chết người là dấu hiệu bắt buộc của cấu thành vật chất).<br>• <b>Mối quan hệ nhân quả:</b> Sự chủ quan không ngắt nguồn điện của Đạt là nguyên nhân trực tiếp dẫn đến tai nạn làm anh Quang tử vong."
+      },
+      {
+        h: "2. Mặt chủ quan của tội phạm",
+        t: "• <b>Lỗi:</b> <b>Lỗi vô ý do quá tự tin</b> (<span class="law-tag">Khoản 1 Điều 11 BLHS 2015</span>). Đạt tuy thấy trước khả năng nguy hiểm nếu chưa rút cầu dao, nhưng tin tưởng chủ quan rằng công tắc phụ đã an toàn và hậu quả chết người sẽ không xảy ra.<br>• Hoàn toàn <b>không có mục đích</b> tước đoạt tính mạng nạn nhân."
+      },
+      {
+        h: "3. Khách thể của tội phạm",
+        t: "Xâm phạm đến <b>quyền được sống, quyền bất khả xâm phạm về tính mạng</b> của con người (anh Quang)."
+      },
+      {
+        h: "4. Chủ thể của tội phạm",
+        t: "Anh Đạt (26 tuổi) đủ tuổi chịu trách nhiệm hình sự (<span class="law-tag">Khoản 1 Điều 12 BLHS 2015</span>) và có đầy đủ năng lực trách nhiệm hình sự (<span class="law-tag">Điều 21 BLHS 2015</span>)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN: Hành vi của anh Đạt cấu thành <b>Tội Vô ý làm chết người</b> theo <span class="law-tag">Khoản 1 Điều 128 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)</span>.",
+    trap: "Đừng nhầm với <b>Sự kiện bất ngờ (<span class=\"law-tag\">Đ.20 BLHS</span>)</b>: Sự kiện bất ngờ là người thực hiện KHÔNG THỂ thấy trước hoặc không buộc phải thấy trước hậu quả. Còn ở đây Đạt buộc phải biết nguyên tắc rút cầu dao tổng nhưng vẫn chủ quan → là <b>Lỗi vô ý (Đ.11)</b>!"
+  }
+];
+
+// =========================================================================
+// 3. DỮ LIỆU TỰ LUẬN CHIA TÀI SẢN & CHIA THỪA KẾ: 6 BÀI (ĐỦ ĐIỀU, KHOẢN)
+// =========================================================================
+const INHERITANCE_CASES = [
+  {
+    id: "tk1",
+    tab: "Bài 1: Ông Tần – Bà Tảo (Mẫu Thầy)",
+    badge: "⭐ BÀI MẪU CỦA THẦY ĐỨC NGUYỄN TRÍ",
+    title: "Di chúc quay video vô hiệu + Chết cùng lúc + Thừa kế thế vị",
+    scenario: "Ông Tần và bà Tảo kết hôn và sinh ra 2 người con là anh Siêng (sinh 1990, bị câm điếc từ nhỏ nên ở cùng cha mẹ) và anh Năng (sinh 1992). Anh Năng lập gia đình với chị Chắc, có 2 con sinh đôi là Thành và Công (cùng sinh 2010).<br>Hai vợ chồng ông Tần – bà Tảo có mảnh đất ở quận 10 trị giá <b>16,4 tỷ đồng</b>, nợ chung ngân hàng <b>400 triệu đồng (0,4 tỷ)</b>, và ông Tần được thừa kế riêng <b>4 tỷ đồng</b>.<br>Năm 2017, ông Tần nhờ anh Năng quay 1 đoạn video nói để lại toàn bộ di sản cho bà Tảo và anh Năng (trong video có lời xác nhận của ông Mẫn và chị Tình là 2 em họ ông Tần). Năm 2018, anh Năng và ông Tần bị tai nạn giao thông chết cùng lúc. Chị Chắc đòi nhận phần của anh Năng theo di chúc; bà Tảo phản đối, cho rằng phần đó thuộc về bà và anh Siêng.<br><br><b>Yêu cầu (BLDS 2015):</b><br>a) Bà Tảo và chị Chắc nói vậy có đúng không? Vì sao?<br>b) Cơ quan nào có thẩm quyền giải quyết tranh chấp?<br>c) Hãy chia thừa kế di sản của ông Tần.",
+    checkQ: "Di sản của ông Tần là bao nhiêu tỷ đồng? (Mẹo: Nhớ đổi 400 triệu = 0,4 tỷ nhé!)",
+    checkOpts: [
+      "12 tỷ đồng",
+      "10,2 tỷ đồng",
+      "16 tỷ đồng",
+      "12,2 tỷ đồng"
+    ],
+    checkAns: 0,
+    checkExp: "Chính xác! Tài sản chung ròng = 16,4 − 0,4 = 16 tỷ → chia đôi vợ chồng: phần ông Tần = 8 tỷ + tài sản riêng 4 tỷ = 12 tỷ đồng!",
+    steps: [
+      {
+        h: "a) Đánh giá ý kiến của chị Chắc và bà Tảo",
+        t: "• <b>Cả chị Chắc và bà Tảo đều nói SAI.</b><br>• <b>Chị Chắc nói sai vì:</b> Đoạn video năm 2017 của ông Tần <b>không phải là di chúc hợp pháp</b> (vi phạm điều kiện hình thức của di chúc miệng theo <span class="law-tag">Điều 629</span> và <span class="law-tag">Khoản 5 Điều 630 BLDS 2015</span>: khi quay ông không ở tình trạng tính mạng bị cái chết đe dọa; không ghi chép công chứng/chứng thực trong 05 ngày làm việc; và sau 03 tháng ông vẫn sống, minh mẫn đến năm 2018 nên mặc nhiên bị hủy bỏ). Ngoài ra, chị Chắc (con dâu) không phải hàng thừa kế thứ nhất của ông Tần.<br>• <b>Bà Tảo nói sai vì:</b> Di chúc vô hiệu nên di sản chia theo pháp luật (<span class="law-tag">Điểm b Khoản 1 Điều 650 BLDS 2015</span>). Do anh Năng chết cùng lúc với ông Tần nên phần của anh Năng KHÔNG thuộc về bà Tảo và anh Siêng mà 2 con của anh Năng (Thành, Công) được hưởng <b>thừa kế thế vị</b> (<span class="law-tag">Điều 652 BLDS 2015</span>)."
+      },
+      {
+        h: "b) Cơ quan có thẩm quyền giải quyết tranh chấp thừa kế",
+        t: "Tranh chấp liên quan đến bất động sản là mảnh đất tại quận 10 → Căn cứ <span class="law-tag">Điểm c Khoản 1 Điều 39 BLTTDS 2015</span>, thẩm quyền thuộc về <b>Tòa án nhân dân nơi có bất động sản tọa lạc</b> (TAND quận 10; lưu ý theo mô hình tổ chức mới từ 2025 là TAND khu vực nơi có mảnh đất tọa lạc)."
+      },
+      {
+        h: "c) Bước 1 — Xác định di sản của ông Tần",
+        t: "• Khối tài sản chung vợ chồng ông Tần – bà Tảo: 16,4 tỷ đồng (<span class="law-tag">Khoản 1 Điều 33 Luật HNGĐ 2014</span>).<br>• Trừ nghĩa vụ nợ chung ngân hàng: 400 triệu = 0,4 tỷ đồng (<span class="law-tag">Điều 37 Luật HNGĐ 2014</span>; <span class="law-tag">Điều 615 BLDS 2015</span>) → Tài sản chung còn lại: <b>16,4 − 0,4 = 16 tỷ đồng</b>.<br>• Chia đôi tài sản chung vợ chồng (<span class="law-tag">Khoản 2 Điều 66 Luật HNGĐ 2014</span>): Phần của ông Tần = <b>16 ÷ 2 = 8 tỷ đồng</b> (bà Tảo giữ 8 tỷ của riêng bà).<br>• Cộng tài sản riêng của ông Tần (được thừa kế riêng): <b>4 tỷ đồng</b> (<span class="law-tag">Khoản 1 Điều 43 Luật HNGĐ 2014</span>).<br>→ <b>Tổng di sản của ông Tần (<span class="law-tag">Điều 612 BLDS 2015</span>): 8 + 4 = 12 tỷ đồng.</b>"
+      },
+      {
+        h: "c) Bước 2 — Chia di sản theo pháp luật & Thừa kế thế vị",
+        t: "• Vì di chúc video vô hiệu → Toàn bộ 12 tỷ chia theo pháp luật (<span class="law-tag">Điểm b Khoản 1 Điều 650 BLDS 2015</span>).<br>• Hàng thừa kế thứ nhất của ông Tần (<span class="law-tag">Điểm a Khoản 1 Điều 651 BLDS 2015</span>) gồm <b>03 người</b>: Bà Tảo (vợ), Anh Siêng (con), Anh Năng (con).<br>• Chia đều (<span class="law-tag">Khoản 2 Điều 651 BLDS 2015</span>): Mỗi suất = <b>12 ÷ 3 = 4 tỷ đồng</b>.<br>• Vì anh Năng chết cùng thời điểm với ông Tần → 2 con của anh Năng là <b>Thành</b> và <b>Công</b> hưởng <b>thừa kế thế vị</b> suất của anh Năng (<span class="law-tag">Điều 652 BLDS 2015</span>): Mỗi cháu = <b>4 ÷ 2 = 2 tỷ đồng</b>."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN CHIA DI SẢN (12 TỶ): Bà Tảo = <b>4 tỷ</b> (chưa tính 8 tỷ phần tài sản chung của bà) • Anh Siêng = <b>4 tỷ</b> • Cháu Thành = <b>2 tỷ</b> • Cháu Công = <b>2 tỷ</b>. (Tổng: 4 + 4 + 2 + 2 = 12 tỷ ✓).",
+    trap: "Cẩn thận khi đọc đề có <b>triệu</b> và <b>tỷ</b> lẫn nhau: 400 triệu = <b>0,4 tỷ</b> (không phải 4 tỷ!). Và nhớ: Anh Siêng dù bị câm điếc từ nhỏ vẫn hưởng trọn 1 suất bình đẳng (4 tỷ) theo K2 Đ.651."
+  },
+  {
+    id: "tk2",
+    tab: "Bài 2: Hưởng 2/3 suất (Đ.644)",
+    badge: "🔥 DẠNG KINH ĐIỂN ĐIỀU 644",
+    title: "Di chúc cho em ruột toàn bộ di sản — Tính 2/3 suất bắt buộc",
+    scenario: "Ông An và bà Bình kết hôn hợp pháp, có 02 người con là anh Minh (25 tuổi, khỏe mạnh, đi làm ổn định) và bé Lan (15 tuổi, học sinh). Cha ông An là cụ Khang (78 tuổi) vẫn còn sống, mẹ ông An đã mất. Khối tài sản chung vợ chồng ông An – bà Bình là <b>12 tỷ đồng</b> (không có nợ, không có tài sản riêng).<br>Trước khi mất, ông An lập di chúc hợp pháp để lại <b>toàn bộ di sản của mình cho em ruột là chú Cường</b>. Sau đó ông An qua đời.<br><br><b>Yêu cầu:</b> Hãy chia thừa kế di sản của ông An theo Bộ luật Dân sự 2015.",
+    checkQ: "Trong gia đình ông An, có bao nhiêu người được hưởng 2/3 suất không phụ thuộc nội dung di chúc (Điều 644)?",
+    checkOpts: [
+      "3 người: Bà Bình (vợ), cụ Khang (cha), bé Lan (con chưa thành niên)",
+      "4 người: Bà Bình, cụ Khang, anh Minh, bé Lan",
+      "2 người: Bà Bình và bé Lan",
+      "Không ai vì di chúc đã hợp pháp"
+    ],
+    checkAns: 0,
+    checkExp: "Chuẩn 100%! Theo Khoản 1 Điều 644 BLDS 2015: Vợ (bà Bình), cha (cụ Khang), con chưa thành niên (bé Lan 15t) được hưởng 2/3 suất. Anh Minh đã thành niên (25t) và có khả năng lao động nên KHÔNG thuộc Điều 644.",
+    steps: [
+      {
+        h: "Bước 1 — Xác định di sản của ông An",
+        t: "Tài sản chung vợ chồng là 12 tỷ đồng (<span class="law-tag">Khoản 1 Điều 33 Luật HNGĐ 2014</span>). Chia đôi khi ông An chết (<span class="law-tag">Khoản 2 Điều 66 Luật HNGĐ 2014</span>):<br>→ <b>Di sản của ông An (<span class="law-tag">Điều 612 BLDS 2015</span>) = 12 ÷ 2 = 6 tỷ đồng.</b> (Bà Bình giữ 6 tỷ phần của bà)."
+      },
+      {
+        h: "Bước 2 — Xác định người hưởng không phụ thuộc nội dung di chúc (Đ.644)",
+        t: "• Di chúc ông An hợp pháp (<span class="law-tag">Điều 630 BLDS 2015</span>), nhưng ông không để lại tài sản cho những người thuộc diện bắt buộc.<br>• Căn cứ <span class="law-tag">Khoản 1 Điều 644 BLDS 2015</span>, những người được hưởng tối thiểu bằng <b>2/3 một suất thừa kế theo pháp luật</b> gồm <b>03 người</b>: <b>Bà Bình</b> (vợ), <b>Cụ Khang</b> (cha đẻ), <b>Bé Lan</b> (con chưa thành niên 15 tuổi).<br>• <i>Anh Minh (25 tuổi, có khả năng lao động) KHÔNG thuộc Điều 644 nên không được hưởng.</i>"
+      },
+      {
+        h: "Bước 3 — Tính 1 suất theo pháp luật & Mức 2/3 suất",
+        t: "• Nếu chia toàn bộ 6 tỷ theo pháp luật, hàng thừa kế thứ nhất (<span class="law-tag">Điểm a Khoản 1 Điều 651 BLDS 2015</span>) gồm <b>04 người</b>: Bà Bình, Cụ Khang, Anh Minh, Bé Lan.<br>• Giá trị 01 suất theo pháp luật = <b>6 ÷ 4 = 1,5 tỷ đồng</b>.<br>• Mức tối thiểu 2/3 suất (<span class="law-tag">Khoản 1 Điều 644</span>) = <b>(2/3) × 1,5 tỷ = 1 tỷ đồng/người</b>.<br>• Tổng phần trích cho 3 người thuộc Đ.644: Bà Bình <b>1 tỷ</b> + Cụ Khang <b>1 tỷ</b> + Bé Lan <b>1 tỷ</b> = <b>3 tỷ đồng</b>."
+      },
+      {
+        h: "Bước 4 — Phần còn lại cho chú Cường theo di chúc",
+        t: "Chú Cường nhận phần di sản còn lại theo di chúc: <b>6 − 3 = 3 tỷ đồng</b>."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN CHIA DI SẢN (6 TỶ): Chú Cường = <b>3 tỷ</b> • Bà Bình = <b>1 tỷ</b> • Cụ Khang = <b>1 tỷ</b> • Bé Lan = <b>1 tỷ</b> • Anh Minh = <b>0 đồng</b>. (Tổng: 3 + 1 + 1 + 1 = 6 tỷ ✓).",
+    trap: "Bẫy siêu nhiều bạn mắc: Khi tính <b>1 suất thừa kế theo pháp luật</b> để nhân với 2/3, vẫn PHẢI chia cho <b>tất cả nhân suất hàng 1 (4 người, gồm cả anh Minh)</b>! Chỉ loại khỏi mẫu số những người từ chối hưởng (Đ.620) hoặc không được quyền hưởng (Đ.621)."
+  },
+  {
+    id: "tk3",
+    tab: "Bài 3: Di chúc vô hiệu 1 phần (Đ.643)",
+    badge: "🚨 BẪY THẾ VỊ TRONG DI CHÚC",
+    title: "Người hưởng theo di chúc chết trước → Vô hiệu 1 phần & Chia hỗn hợp",
+    scenario: "Ông Hùng (vợ và cha mẹ đã mất từ lâu) có tài sản riêng là <b>9 tỷ đồng</b>. Ông có 03 người con đều đã thành niên, khỏe mạnh là: anh Tuấn (đã kết hôn, có 2 con là Vy và Nam), chị Hoa và anh Dũng.<br>Năm 2019, ông Hùng lập di chúc hợp pháp chia đều 9 tỷ cho 3 con (mỗi người 3 tỷ). Năm 2020, anh Tuấn mất do bệnh nặng. Năm 2022, ông Hùng qua đời.<br><br><b>Yêu cầu:</b> Hai cháu Vy và Nam có được hưởng trọn 3 tỷ của cha theo di chúc không? Hãy chia di sản của ông Hùng theo BLDS 2015.",
+    checkQ: "Anh Tuấn chết trước ông Hùng. Phần di chúc 3 tỷ cho anh Tuấn được xử lý thế nào?",
+    checkOpts: [
+      "Vy và Nam thế vị hưởng trọn 3 tỷ (mỗi cháu 1,5 tỷ)",
+      "Phần 3 tỷ đó vô hiệu (Đ.643) → đem chia theo pháp luật cho 3 suất (Hoa, Dũng, và Vy-Nam thế vị suất của Tuấn)",
+      "Toàn bộ di chúc 9 tỷ bị vô hiệu hết",
+      "Chia đôi 3 tỷ cho chị Hoa và anh Dũng"
+    ],
+    checkAns: 1,
+    checkExp: "Tuyệt vời! Thừa kế thế vị (Đ.652) KHÔNG áp dụng cho di chúc! Phần 3 tỷ cho anh Tuấn vô hiệu (Điểm a K2 Đ.643) → chia theo pháp luật (Điểm c K2 Đ.650) cho 3 suất (1 tỷ/suất), khi đó Vy & Nam thế vị nhận 1 tỷ (mỗi cháu 0,5 tỷ)!",
+    steps: [
+      {
+        h: "Bước 1 — Xác định di sản & Hiệu lực của di chúc",
+        t: "• Di sản của ông Hùng = <b>9 tỷ đồng</b> (<span class="law-tag">Điều 612 BLDS 2015</span>).<br>• Anh Tuấn chết trước ông Hùng (năm 2020 < 2022) → Phần di chúc để lại cho anh Tuấn (3 tỷ) <b>không có hiệu lực pháp luật</b> (<span class="law-tag">Điểm a Khoản 2 Điều 643 BLDS 2015</span>).<br>• Phần di chúc còn lại (6 tỷ) vẫn có hiệu lực (<span class="law-tag">Khoản 4 Điều 643 BLDS 2015</span>).<br>• <b>Trả lời câu hỏi phụ:</b> Vy và Nam <b>KHÔNG</b> được hưởng trọn 3 tỷ theo di chúc vì thừa kế thế vị (<span class="law-tag">Đ.652</span>) chỉ áp dụng khi chia theo pháp luật."
+      },
+      {
+        h: "Bước 2 — Chia phần di chúc có hiệu lực (6 tỷ)",
+        t: "Theo di chúc hợp pháp: Chị Hoa = <b>3 tỷ đồng</b>; Anh Dũng = <b>3 tỷ đồng</b>."
+      },
+      {
+        h: "Bước 3 — Chia phần di chúc vô hiệu (3 tỷ) theo pháp luật",
+        t: "• Căn cứ <span class="law-tag">Điểm c Khoản 2 Điều 650 BLDS 2015</span>, phần 3 tỷ vô hiệu được chia theo pháp luật.<br>• Hàng thừa kế thứ nhất (<span class="law-tag">Điểm a Khoản 1 Điều 651 BLDS 2015</span>) gồm <b>03 suất</b>: Chị Hoa, Anh Dũng, Anh Tuấn.<br>• Mỗi suất = <b>3 ÷ 3 = 1 tỷ đồng</b> (<span class="law-tag">Khoản 2 Điều 651</span>).<br>• Vì anh Tuấn chết trước ông Hùng nên trong phần chia theo pháp luật này, 2 con là Vy và Nam hưởng <b>thừa kế thế vị</b> (<span class="law-tag">Điều 652 BLDS 2015</span>): Mỗi cháu = <b>1 ÷ 2 = 0,5 tỷ đồng</b>."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN CHIA DI SẢN (9 TỶ): Chị Hoa = 3 + 1 = <b>4 tỷ</b> • Anh Dũng = 3 + 1 = <b>4 tỷ</b> • Cháu Vy = <b>0,5 tỷ</b> • Cháu Nam = <b>0,5 tỷ</b>. (Tổng: 4 + 4 + 0,5 + 0,5 = 9 tỷ ✓).",
+    trap: "Đây là bẫy số 1 trong đề thi PLĐC! Luôn nhớ câu thần chú: <b>'Chết trước di chúc → Vô hiệu (Đ.643) → Chia theo pháp luật (Đ.650) → Lúc đó mới Thế vị (Đ.652)!'</b>"
+  },
+  {
+    id: "tk4",
+    tab: "Bài 4: Chia tài sản Ly hôn (HNGĐ)",
+    badge: "💍 LUẬT HNGĐ 2014",
+    title: "Phân định tài sản chung, tài sản riêng & nợ chung khi vợ chồng ly hôn",
+    scenario: "Anh Khoa và chị Mai kết hôn năm 2018. Trước khi kết hôn, anh Khoa đã mua 01 căn hộ đứng tên riêng trị giá <b>3 tỷ đồng</b>. Trong thời kỳ hôn nhân, hai vợ chồng làm ăn tích góp mua được 01 mảnh đất trị giá <b>8 tỷ đồng</b>; đồng thời chị Mai được bố mẹ đẻ tặng cho riêng 01 sổ tiết kiệm <b>2 tỷ đồng</b> (có văn bản tặng cho riêng). Ngoài ra, hai vợ chồng đang vay chung ngân hàng <b>1 tỷ đồng</b> để sửa nhà.<br>Năm 2025, hai vợ chồng thuận tình ly hôn, công sức đóng góp ngang nhau, không ai có lỗi.<br><br><b>Yêu cầu:</b> Hãy chia tài sản cho anh Khoa và chị Mai theo Luật Hôn nhân và gia đình 2014.",
+    checkQ: "Tổng giá trị tài sản anh Khoa nhận được sau khi ly hôn (gồm cả tài sản riêng + phần tài sản chung) là bao nhiêu?",
+    checkOpts: [
+      "6,5 tỷ đồng",
+      "6 tỷ đồng",
+      "7 tỷ đồng",
+      "5,5 tỷ đồng"
+    ],
+    checkAns: 0,
+    checkExp: "Chuẩn xác! TS chung ròng = 8 − 1 (nợ chung) = 7 tỷ → chia đôi mỗi người 3,5 tỷ. Anh Khoa có TS riêng 3 tỷ + 3,5 tỷ = 6,5 tỷ đồng!",
+    steps: [
+      {
+        h: "Bước 1 — Xác định Tài sản riêng của mỗi bên (<span class=\"law-tag\">Khoản 1 Điều 43 Luật HNGĐ 2014</span>)",
+        t: "• <b>Tài sản riêng anh Khoa:</b> Căn hộ mua trước khi kết hôn trị giá <b>3 tỷ đồng</b> → vẫn thuộc sở hữu riêng của anh Khoa (<span class="law-tag">Khoản 4 Điều 59 Luật HNGĐ 2014</span>).<br>• <b>Tài sản riêng chị Mai:</b> Sổ tiết kiệm <b>2 tỷ đồng</b> được cha mẹ đẻ tặng cho riêng trong thời kỳ hôn nhân → vẫn thuộc sở hữu riêng của chị Mai (<span class="law-tag">Khoản 1 Điều 43 & Khoản 4 Điều 59</span>)."
+      },
+      {
+        h: "Bước 2 — Xác định Tài sản chung & Trừ nợ chung",
+        t: "• <b>Tài sản chung vợ chồng (<span class="law-tag">Khoản 1 Điều 33 Luật HNGĐ 2014</span>):</b> Mảnh đất tạo lập trong thời kỳ hôn nhân trị giá <b>8 tỷ đồng</b>.<br>• <b>Nghĩa vụ chung về tài sản (<span class="law-tag">Điều 37 Luật HNGĐ 2014</span>):</b> Khoản vay ngân hàng sửa nhà <b>1 tỷ đồng</b> phải thanh toán từ tài sản chung.<br>→ Tài sản chung còn lại để chia: <b>8 − 1 = 7 tỷ đồng</b>."
+      },
+      {
+        h: "Bước 3 — Chia tài sản chung khi ly hôn (<span class=\"law-tag\">Khoản 2 Điều 59 Luật HNGĐ 2014</span>)",
+        t: "Nguyên tắc tài sản chung của vợ chồng được <b>chia đôi</b> (vì công sức đóng góp ngang nhau và không bên nào có lỗi):<br>• Phần của anh Khoa = <b>7 ÷ 2 = 3,5 tỷ đồng</b>.<br>• Phần của chị Mai = <b>7 ÷ 2 = 3,5 tỷ đồng</b>."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN CHIA TÀI SẢN LY HÔN: Anh Khoa nhận tổng 3 + 3,5 = <b>6,5 tỷ đồng</b> • Chị Mai nhận tổng 2 + 3,5 = <b>5,5 tỷ đồng</b>. (Tổng ròng = 12 tỷ ✓).",
+    trap: "Đừng quên: Tài sản được <b>tặng cho riêng</b> hoặc <b>thừa kế riêng</b> dù phát sinh TRONG thời kỳ hôn nhân vẫn là <b>tài sản riêng</b> theo <span class=\"law-tag\">Khoản 1 Điều 43 Luật HNGĐ 2014</span>!"
+  },
+  {
+    id: "tk5",
+    tab: "Bài 5: Không được hưởng (Đ.621) + Bù Đ.644",
+    badge: "🔥 NÂNG CAO — Đ.621 & Đ.644",
+    title: "Con ngược đãi cha bị tước quyền thừa kế + Bù thiếu 2/3 suất cho con khuyết tật",
+    scenario: "Ông Lâm (vợ và cha mẹ đã mất) có tài sản riêng là <b>12 tỷ đồng</b>. Ông có 03 người con đã thành niên: anh Phát (khỏe mạnh), anh Đạt (bị khuyết tật nặng, không có khả năng lao động), và anh Tài (đã bị Tòa án kết án bằng bản án có hiệu lực về hành vi ngược đãi nghiêm trọng ông Lâm).<br>Ông Lâm lập di chúc hợp pháp để lại <b>10 tỷ đồng cho anh Phát</b>, còn lại 2 tỷ không định đoạt trong di chúc. Sau đó ông Lâm qua đời.<br><br><b>Yêu cầu:</b> Chia thừa kế di sản của ông Lâm theo BLDS 2015.",
+    checkQ: "Anh Đạt (con thành niên không có khả năng lao động) cuối cùng được nhận bao nhiêu tỷ đồng?",
+    checkOpts: [
+      "4 tỷ đồng (1 tỷ từ phần chia theo PL + trích bù 3 tỷ từ phần di chúc của anh Phát)",
+      "1 tỷ đồng (chỉ chia đều 2 tỷ không định đoạt)",
+      "2 tỷ đồng",
+      "6 tỷ đồng"
+    ],
+    checkAns: 0,
+    checkExp: "Quá đỉnh! Anh Tài bị loại theo Điểm a K1 Đ.621 → chỉ còn 2 nhân suất (Phát, Đạt). 1 suất PL = 12/2 = 6 tỷ → 2/3 suất Đ.644 = 4 tỷ. Đạt mới có 1 tỷ từ phần chia PL nên được trích bù thêm 3 tỷ từ phần di chúc của Phát!",
+    steps: [
+      {
+        h: "Bước 1 — Xác định người không được quyền hưởng di sản (<span class=\"law-tag\">Đ.621</span>)",
+        t: "Anh Tài đã bị kết án về hành vi ngược đãi nghiêm trọng ông Lâm và ông Lâm không cho hưởng trong di chúc → <b>Anh Tài không được quyền hưởng di sản</b> (<span class="law-tag">Điểm a Khoản 1 Điều 621 BLDS 2015</span>) và <b>không tính vào số nhân suất</b> khi chia theo pháp luật."
+      },
+      {
+        h: "Bước 2 — Chia phần di chúc & phần không định đoạt (2 tỷ)",
+        t: "• Theo di chúc hợp pháp: Anh Phát tạm hưởng <b>10 tỷ đồng</b>.<br>• Phần di sản không định đoạt trong di chúc = <b>12 − 10 = 2 tỷ đồng</b> → chia theo pháp luật (<span class="law-tag">Điểm a Khoản 2 Điều 650 BLDS 2015</span>).<br>• Hàng thừa kế thứ nhất được hưởng (<span class="law-tag">Điểm a K1 Đ.651</span>, trừ anh Tài theo Đ.621) gồm <b>02 người</b>: Anh Phát và Anh Đạt → mỗi người nhận <b>2 ÷ 2 = 1 tỷ đồng</b>."
+      },
+      {
+        h: "Bước 3 — Kiểm tra & trích bù 2/3 suất cho anh Đạt (<span class=\"law-tag\">K1 Đ.644</span>)",
+        t: "• Anh Đạt là <b>con thành niên nhưng không có khả năng lao động</b> → thuộc đối tượng hưởng không phụ thuộc nội dung di chúc (<span class="law-tag">Điểm b Khoản 1 Điều 644 BLDS 2015</span>).<br>• 01 suất theo pháp luật (nếu chia toàn bộ 12 tỷ cho 2 người Phát & Đạt) = <b>12 ÷ 2 = 6 tỷ đồng</b>.<br>• Mức tối thiểu 2/3 suất = <b>(2/3) × 6 = 4 tỷ đồng</b>.<br>• Anh Đạt mới nhận 1 tỷ từ phần chia theo pháp luật → <b>còn thiếu 4 − 1 = 3 tỷ đồng</b> → trích bù 3 tỷ từ phần di chúc của anh Phát sang cho anh Đạt."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN CHIA DI SẢN (12 TỶ): Anh Đạt = 1 + 3 = <b>4 tỷ</b> • Anh Phát = (10 − 3) + 1 = <b>8 tỷ</b> • Anh Tài = <b>0 đồng</b> (Đ.621). (Tổng: 4 + 8 + 0 = 12 tỷ ✓).",
+    trap: "Nhớ kỹ 2 điểm tinh tế: (1) Người bị loại theo <span class=\"law-tag\">Đ.621</span> KHÔNG được tính vào mẫu số khi tính 1 suất Đ.644. (2) Người thuộc Đ.644 đã nhận 1 phần từ di sản chia theo pháp luật nhưng <b>chưa đủ 2/3 suất</b> thì vẫn được trích bù cho đủ!"
+  },
+  {
+    id: "tk6",
+    tab: "Bài 6: Trừ mai táng & Nợ riêng (Đ.658)",
+    badge: "📘 NGHĨA VỤ TÀI SẢN Đ.615 & Đ.658",
+    title: "Trừ chi phí mai táng và nợ riêng trước khi chia thừa kế theo pháp luật",
+    scenario: "Ông Toàn và bà Liên có khối tài sản chung là <b>6,6 tỷ đồng</b>. Trong quá trình làm ăn riêng, ông Toàn có khoản <b>nợ riêng 200 triệu đồng (0,2 tỷ)</b>. Năm 2024, ông Toàn đột ngột qua đời không để lại di chúc; chi phí mai táng hợp lý hết <b>100 triệu đồng (0,1 tỷ)</b>.<br>Người thân của ông Toàn gồm: mẹ ruột (bà Cúc), vợ (bà Liên), và 01 con gái (chị Vy).<br><br><b>Yêu cầu:</b> Chia thừa kế di sản của ông Toàn theo BLDS 2015.",
+    checkQ: "Di sản ròng còn lại của ông Toàn để chia cho những người thừa kế là bao nhiêu?",
+    checkOpts: [
+      "3 tỷ đồng",
+      "3,3 tỷ đồng",
+      "3,15 tỷ đồng",
+      "6,3 tỷ đồng"
+    ],
+    checkAns: 0,
+    checkExp: "Chính xác! Chia đôi TS chung trước: 6,6 / 2 = 3,3 tỷ (phần ông Toàn). Sau đó trừ chi phí mai táng (0,1 tỷ) và nợ riêng (0,2 tỷ) từ phần của ông Toàn → còn 3 tỷ đồng!",
+    steps: [
+      {
+        h: "Bước 1 — Chia đôi tài sản chung vợ chồng trước (<span class=\"law-tag\">K2 Đ.66 Luật HNGĐ 2014</span>)",
+        t: "Vì khoản nợ 0,2 tỷ là <b>nợ riêng</b> của ông Toàn (không phải nợ chung vợ chồng), ta phải chia đôi tài sản chung 6,6 tỷ trước:<br>• Phần tài sản của bà Liên = <b>3,3 tỷ đồng</b>.<br>• Phần tài sản của ông Toàn = <b>3,3 tỷ đồng</b>."
+      },
+      {
+        h: "Bước 2 — Thanh toán chi phí mai táng & nợ riêng từ di sản ông Toàn (<span class=\"law-tag\">Đ.615, Đ.658 BLDS 2015</span>)",
+        t: "Theo thứ tự ưu tiên thanh toán tại <span class="law-tag">Khoản 1 & Khoản 4 Điều 658 BLDS 2015</span>:<br>• Trừ chi phí mai táng hợp lý: <b>0,1 tỷ đồng</b>.<br>• Trừ khoản nợ riêng của ông Toàn: <b>0,2 tỷ đồng</b>.<br>→ <b>Di sản ròng còn lại để chia = 3,3 − 0,1 − 0,2 = 3 tỷ đồng.</b>"
+      },
+      {
+        h: "Bước 3 — Chia thừa kế theo pháp luật (<span class=\"law-tag\">Đ.650, Đ.651 BLDS 2015</span>)",
+        t: "• Ông Toàn không để lại di chúc → chia theo pháp luật (<span class="law-tag">Điểm a Khoản 1 Điều 650 BLDS 2015</span>).<br>• Hàng thừa kế thứ nhất (<span class="law-tag">Điểm a Khoản 1 Điều 651</span>) gồm <b>03 người</b>: Bà Cúc (mẹ ruột), Bà Liên (vợ), Chị Vy (con gái).<br>• Chia đều (<span class="law-tag">Khoản 2 Điều 651</span>): Mỗi người nhận <b>3 ÷ 3 = 1 tỷ đồng</b>."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN CHIA DI SẢN (3 TỶ RÒNG): Bà Cúc = <b>1 tỷ</b> • Bà Liên = <b>1 tỷ</b> (chưa tính 3,3 tỷ phần tài sản chung của bà) • Chị Vy = <b>1 tỷ</b>. (Tổng = 3 tỷ ✓).",
+    trap: "Phân biệt cực kỳ quan trọng: <b>Nợ chung vợ chồng</b> → trừ vào khối tài sản chung TRƯỚC KHI chia đôi (như Bài 1). <b>Nợ riêng & Chi phí mai táng</b> → chia đôi tài sản chung xong rồi mới trừ vào <b>phần di sản của người chết</b>!"
+  }
+];
+
+// =========================================================================
+// 4. NGÂN HÀNG 55 CÂU TRẮC NGHIỆM (40 CÂU ĐỀ 19.12 + 15 CÂU HÌNH SỰ & THỪA KẾ)
+// =========================================================================
 const TOPICS = [
   { id: 1, title: "1. Lý luận chung về Nhà nước", emoji: "🏛️" },
   { id: 2, title: "2. Bộ máy NN & Hiến pháp 2013", emoji: "🇻🇳" },
   { id: 3, title: "3. Pháp luật & Quy phạm pháp luật", emoji: "📜" },
   { id: 4, title: "4. Quan hệ PL & Thực hiện PL", emoji: "🤝" },
-  { id: 5, title: "5. Các ngành luật cơ bản", emoji: "⚖️" }
+  { id: 5, title: "5. Hành chính, HNGĐ, Lao động, PCTN", emoji: "💼" },
+  { id: 6, title: "6. Hình sự & Thừa kế (Mới — 15 câu)", emoji: "⚖️" }
 ];
 
-// Đủ 40 câu từ file 19.12.2026. Trắc nghiệm.pptx — đã đối chiếu 100% căn cứ pháp lý
-// keepLast: true với các câu có phương án "Tất cả A, B và C..." hoặc "Cả B và C..." để không xáo trộn vị trí cuối
 const QUESTION_BANK = [
   {
     id: 1, topic: 1, keepLast: true,
@@ -868,12 +1948,7 @@ const QUESTION_BANK = [
   {
     id: 2, topic: 2,
     q: "Theo Hiến pháp năm 2013, công dân Việt Nam có quyền ứng cử đại biểu Quốc hội khi từ đủ:",
-    options: [
-      "16 tuổi trở lên",
-      "18 tuổi trở lên",
-      "20 tuổi trở lên",
-      "21 tuổi trở lên"
-    ],
+    options: ["16 tuổi trở lên", "18 tuổi trở lên", "20 tuổi trở lên", "21 tuổi trở lên"],
     answer: 3,
     exp: "Điều 27 Hiến pháp năm 2013: Công dân đủ 18 tuổi trở lên có quyền bầu cử và đủ 21 tuổi trở lên có quyền ứng cử vào Quốc hội, Hội đồng nhân dân."
   },
@@ -887,7 +1962,7 @@ const QUESTION_BANK = [
       "Tất cả A, B và C đều đúng"
     ],
     answer: 2,
-    exp: "Nghĩa vụ pháp lý là cách xử sự bắt buộc mà chủ thể phải thực hiện theo quy định của pháp luật nhằm đáp ứng quyền của chủ thể bên kia (A và B là trách nhiệm pháp lý/chế tài)."
+    exp: "Nghĩa vụ pháp lý là cách xử sự bắt buộc mà chủ thể phải thực hiện theo quy định của pháp luật nhằm đáp ứng quyền của chủ thể bên kia."
   },
   {
     id: 4, topic: 4,
@@ -911,7 +1986,7 @@ const QUESTION_BANK = [
       "Sự xuất hiện trực tiếp từ việc thị tộc này dùng bạo lực để chinh phục thị tộc khác"
     ],
     answer: 1,
-    exp: "Học thuyết Mác - Lênin chỉ rõ 2 nguyên nhân: Nguyên nhân kinh tế (xuất hiện chế độ tư hữu) và Nguyên nhân xã hội (xã hội phân chia thành các giai cấp đối kháng không thể điều hòa)."
+    exp: "Học thuyết Mác - Lênin chỉ rõ 2 nguyên nhân: Kinh tế (chế độ tư hữu) và Xã hội (xã hội phân chia thành các giai cấp đối kháng không thể điều hòa)."
   },
   {
     id: 6, topic: 1,
@@ -923,7 +1998,7 @@ const QUESTION_BANK = [
       "Có một chủ quyền quốc gia, một hệ thống cơ quan nhà nước và một hệ thống pháp luật thống nhất trong phạm vi cả nước"
     ],
     answer: 3,
-    exp: "Nhà nước đơn nhất có chủ quyền chung duy nhất, một hệ thống cơ quan nhà nước và một hệ thống pháp luật thống nhất trên toàn lãnh thổ (khác với nhà nước liên bang)."
+    exp: "Nhà nước đơn nhất có chủ quyền chung duy nhất, một hệ thống cơ quan nhà nước và một hệ thống pháp luật thống nhất trên toàn lãnh thổ."
   },
   {
     id: 7, topic: 3,
@@ -947,7 +2022,7 @@ const QUESTION_BANK = [
       "Quyền lực nhà nước thuộc về nhân dân và được thực hiện thông qua nghị viện"
     ],
     answer: 2,
-    exp: "Trong quân chủ nhị nguyên, quyền lực tối cao được chia giữa nhà vua (nắm hành pháp) và nghị viện (nắm lập pháp). (A là quân chủ tuyệt đối; B là quân chủ đại nghị)."
+    exp: "Trong quân chủ nhị nguyên, quyền lực tối cao được chia giữa nhà vua (nắm hành pháp) và nghị viện (nắm lập pháp)."
   },
   {
     id: 9, topic: 3,
@@ -959,19 +2034,14 @@ const QUESTION_BANK = [
       "Thời gian, không gian, đối tượng tác động và cơ quan ban hành"
     ],
     answer: 1,
-    exp: "Hiệu lực của văn bản quy phạm pháp luật gồm 3 phương diện cơ bản: hiệu lực theo thời gian, hiệu lực theo không gian và hiệu lực theo đối tượng tác động."
+    exp: "Hiệu lực của văn bản quy phạm pháp luật gồm 3 phương diện: thời gian, không gian và đối tượng tác động."
   },
   {
     id: 10, topic: 1, keepLast: true,
     q: "Nhà nước phân chia và quản lý dân cư theo:",
-    options: [
-      "Nghề nghiệp",
-      "Chính kiến",
-      "Đơn vị hành chính - lãnh thổ",
-      "Tất cả A, B và C đều đúng"
-    ],
+    options: ["Nghề nghiệp", "Chính kiến", "Đơn vị hành chính - lãnh thổ", "Tất cả A, B và C đều đúng"],
     answer: 2,
-    exp: "Một đặc trưng cơ bản của nhà nước là phân chia và quản lý dân cư theo các đơn vị hành chính - lãnh thổ, không phụ thuộc vào huyết thống, nghề nghiệp hay chính kiến."
+    exp: "Nhà nước phân chia và quản lý dân cư theo đơn vị hành chính - lãnh thổ, không phụ thuộc huyết thống, nghề nghiệp hay chính kiến."
   },
   {
     id: 11, topic: 4, keepLast: true,
@@ -983,7 +2053,7 @@ const QUESTION_BANK = [
       "Tất cả A, B và C đều đúng"
     ],
     answer: 3,
-    exp: "Cả 3 đều là sự kiện pháp lý làm phát sinh, thay đổi hoặc chấm dứt quan hệ pháp luật (A là sự biến pháp lý; B và C là hành vi pháp lý)."
+    exp: "Cả 3 đều là sự kiện pháp lý (A là sự biến pháp lý; B và C là hành vi pháp lý)."
   },
   {
     id: 12, topic: 2, keepLast: true,
@@ -995,19 +2065,14 @@ const QUESTION_BANK = [
       "Tất cả A, B và C đều đúng"
     ],
     answer: 3,
-    exp: "Theo Điều 102 Hiến pháp 2013, Tòa án nhân dân là cơ quan xét xử, thực hiện quyền tư pháp, có nhiệm vụ bảo vệ công lý, quyền con người, quyền công dân."
+    exp: "Điều 102 Hiến pháp 2013: Tòa án nhân dân là cơ quan xét xử, thực hiện quyền tư pháp, có nhiệm vụ bảo vệ công lý, quyền con người, quyền công dân."
   },
   {
     id: 13, topic: 2,
     q: "Ủy ban nhân dân các cấp do cơ quan nào sau đây bầu ra?",
-    options: [
-      "Hội đồng nhân dân cùng cấp",
-      "Ủy ban Thường vụ Quốc hội",
-      "Chính phủ",
-      "Hội đồng bầu cử quốc gia"
-    ],
+    options: ["Hội đồng nhân dân cùng cấp", "Ủy ban Thường vụ Quốc hội", "Chính phủ", "Hội đồng bầu cử quốc gia"],
     answer: 0,
-    exp: "Điều 114 Hiến pháp năm 2013: Ủy ban nhân dân ở cấp chính quyền địa phương do Hội đồng nhân dân cùng cấp bầu là cơ quan chấp hành của Hội đồng nhân dân."
+    exp: "Điều 114 Hiến pháp năm 2013: Ủy ban nhân dân ở cấp chính quyền địa phương do Hội đồng nhân dân cùng cấp bầu."
   },
   {
     id: 14, topic: 3, keepLast: true,
@@ -1024,14 +2089,9 @@ const QUESTION_BANK = [
   {
     id: 15, topic: 1,
     q: "Hình thức chính thể mà Tổng thống vừa là nguyên thủ quốc gia, vừa là người đứng đầu Chính phủ là:",
-    options: [
-      "Cộng hòa dân chủ",
-      "Cộng hòa tổng thống",
-      "Cộng hòa đại nghị",
-      "Cộng hòa hỗn hợp"
-    ],
+    options: ["Cộng hòa dân chủ", "Cộng hòa tổng thống", "Cộng hòa đại nghị", "Cộng hòa hỗn hợp"],
     answer: 1,
-    exp: "Trong chính thể Cộng hòa tổng thống (như Hoa Kỳ), Tổng thống do cử tri bầu ra, vừa là nguyên thủ quốc gia vừa trực tiếp đứng đầu Chính phủ (không có Thủ tướng)."
+    exp: "Trong chính thể Cộng hòa tổng thống (như Hoa Kỳ), Tổng thống vừa là nguyên thủ quốc gia vừa đứng đầu Chính phủ."
   },
   {
     id: 16, topic: 3,
@@ -1043,7 +2103,7 @@ const QUESTION_BANK = [
       "“Nhờ luật sư hoặc người khác bào chữa”"
     ],
     answer: 1,
-    exp: "Phần A là bộ phận Giả định (nêu đối tượng, hoàn cảnh); phần B là bộ phận Quy định (nêu quyền được phép thực hiện)."
+    exp: "Phần A là Giả định; phần B (“Có quyền tự bào chữa, nhờ luật sư hoặc người khác bào chữa”) là Quy định."
   },
   {
     id: 17, topic: 2,
@@ -1067,19 +2127,14 @@ const QUESTION_BANK = [
       "Cơ quan của Đảng ở địa phương, Hội đồng nhân dân và Ủy ban nhân dân"
     ],
     answer: 0,
-    exp: "Điều 111 Hiến pháp 2013: Cấp chính quyền địa phương gồm có Hội đồng nhân dân và Ủy ban nhân dân được tổ chức phù hợp với đặc điểm nông thôn, đô thị, hải đảo, đơn vị hành chính - kinh tế đặc biệt."
+    exp: "Điều 111 Hiến pháp 2013: Cấp chính quyền địa phương gồm có Hội đồng nhân dân và Ủy ban nhân dân."
   },
   {
     id: 19, topic: 2, keepLast: true,
     q: "Cơ quan nào sau đây có chức năng quản lý hành chính nhà nước?",
-    options: [
-      "Quốc hội",
-      "Chính phủ",
-      "Ủy ban nhân dân các cấp",
-      "Cả B và C đều đúng"
-    ],
+    options: ["Quốc hội", "Chính phủ", "Ủy ban nhân dân các cấp", "Cả B và C đều đúng"],
     answer: 3,
-    exp: "Chính phủ là cơ quan hành chính nhà nước cao nhất; Ủy ban nhân dân các cấp là cơ quan hành chính nhà nước ở địa phương. (Quốc hội là cơ quan lập pháp)."
+    exp: "Chính phủ (Đ.94 HP 2013) và Ủy ban nhân dân các cấp (Đ.114 HP 2013) thực hiện chức năng quản lý hành chính nhà nước."
   },
   {
     id: 20, topic: 3,
@@ -1103,7 +2158,7 @@ const QUESTION_BANK = [
       "Cơ quan quyền lực nhà nước, cơ quan quản lý nhà nước, cơ quan xét xử, cơ quan kiểm sát và các tổ chức chính trị - xã hội"
     ],
     answer: 0,
-    exp: "Bộ máy nhà nước CHXHCN Việt Nam gồm 5 khối: Cơ quan quyền lực NN (QH, HĐND), Chủ tịch nước, Cơ quan quản lý NN (Chính phủ, UBND), Cơ quan xét xử (TAND), Cơ quan kiểm sát (VKSND). Tổ chức chính trị - xã hội thuộc hệ thống chính trị, không phải cơ quan nhà nước."
+    exp: "BMNN CHXHCN Việt Nam gồm 5 khối: Cơ quan quyền lực NN (QH, HĐND), Chủ tịch nước, Cơ quan quản lý NN (Chính phủ, UBND), Cơ quan xét xử (TAND), Cơ quan kiểm sát (VKSND)."
   },
   {
     id: 22, topic: 1,
@@ -1115,7 +2170,7 @@ const QUESTION_BANK = [
       "Chính thể cộng hòa tổng thống và chính thể cộng hòa đại nghị"
     ],
     answer: 1,
-    exp: "Có 2 hình thức chính thể cơ bản: Chính thể quân chủ (quyền lực tập trung toàn bộ hoặc một phần vào người đứng đầu theo nguyên tắc kế vị) và Chính thể cộng hòa (quyền lực tối cao thuộc về cơ quan được bầu trong thời hạn nhất định)."
+    exp: "Có 2 hình thức chính thể cơ bản: Chính thể quân chủ và Chính thể cộng hòa."
   },
   {
     id: 23, topic: 4,
@@ -1127,7 +2182,7 @@ const QUESTION_BANK = [
       "Những lợi ích mà các chủ thể mong muốn đạt được khi tham gia quan hệ pháp luật"
     ],
     answer: 1,
-    exp: "Cấu thành quan hệ pháp luật gồm 3 yếu tố: Chủ thể (các bên tham gia), Khách thể (lợi ích/đối tượng hướng tới) và Nội dung (quyền và nghĩa vụ pháp lý của các chủ thể)."
+    exp: "Cấu thành QHPL gồm: Chủ thể, Khách thể và Nội dung (quyền và nghĩa vụ pháp lý của các chủ thể)."
   },
   {
     id: 24, topic: 3,
@@ -1139,7 +2194,7 @@ const QUESTION_BANK = [
       "Tính được nhà nước bảo đảm thực hiện; tính khách quan; tính quy phạm phổ biến; tính xác định chặt chẽ về mặt hình thức"
     ],
     answer: 2,
-    exp: "Pháp luật có 3 đặc trưng (thuộc tính) cơ bản: (1) Tính quy phạm phổ biến, bắt buộc chung; (2) Tính xác định chặt chẽ về mặt hình thức; (3) Tính được nhà nước bảo đảm thực hiện."
+    exp: "Pháp luật có 3 đặc trưng: (1) Tính quy phạm phổ biến, bắt buộc chung; (2) Tính xác định chặt chẽ về mặt hình thức; (3) Tính được nhà nước bảo đảm thực hiện."
   },
   {
     id: 25, topic: 4,
@@ -1151,31 +2206,21 @@ const QUESTION_BANK = [
       "Quan hệ pháp luật hành chính"
     ],
     answer: 2,
-    exp: "Việc mượn tài sản giữa các cá nhân là Hợp đồng mượn tài sản (Điều 494 Bộ luật Dân sự 2015), phát sinh quyền và nghĩa vụ giữ gìn, hoàn trả tài sản → Quan hệ pháp luật dân sự."
+    exp: "Hợp đồng mượn tài sản (Điều 494 BLDS 2015) → Quan hệ pháp luật dân sự."
   },
   {
     id: 26, topic: 3, keepLast: true,
     q: "Hình thức pháp luật nào sau đây là hình thức nhà nước thừa nhận các quyết định, bản án có hiệu lực của cơ quan tư pháp làm khuôn mẫu để giải quyết các vụ việc tương tự về sau?",
-    options: [
-      "Tập quán pháp",
-      "Tiền lệ pháp",
-      "Văn bản quy phạm pháp luật",
-      "Tất cả A, B và C đều đúng"
-    ],
+    options: ["Tập quán pháp", "Tiền lệ pháp", "Văn bản quy phạm pháp luật", "Tất cả A, B và C đều đúng"],
     answer: 1,
-    exp: "Tiền lệ pháp (Án lệ) là hình thức nhà nước thừa nhận các bản án, quyết định đã có hiệu lực của tòa án/cơ quan tư pháp làm khuôn mẫu giải quyết vụ việc tương tự."
+    exp: "Tiền lệ pháp (Án lệ) là hình thức nhà nước thừa nhận các bản án, quyết định đã có hiệu lực của tòa án làm khuôn mẫu giải quyết vụ việc tương tự."
   },
   {
     id: 27, topic: 2,
     q: "Hình thức chính thể và hình thức cấu trúc nhà nước của Việt Nam hiện nay lần lượt là:",
-    options: [
-      "Cộng hòa - đơn nhất",
-      "Quân chủ - đơn nhất",
-      "Cộng hòa - liên bang",
-      "Quân chủ - liên bang"
-    ],
+    options: ["Cộng hòa - đơn nhất", "Quân chủ - đơn nhất", "Cộng hòa - liên bang", "Quân chủ - liên bang"],
     answer: 0,
-    exp: "Nước Cộng hòa xã hội chủ nghĩa Việt Nam có hình thức chính thể là Cộng hòa (Cộng hòa dân chủ nhân dân) và hình thức cấu trúc là Nhà nước đơn nhất."
+    exp: "Nước CHXHCN Việt Nam có hình thức chính thể Cộng hòa (Cộng hòa dân chủ XHCN) và cấu trúc Nhà nước đơn nhất."
   },
   {
     id: 28, topic: 5,
@@ -1199,7 +2244,7 @@ const QUESTION_BANK = [
       "Khả năng của cá nhân bằng hành vi của mình xác lập và thực hiện quyền, nghĩa vụ pháp lý"
     ],
     answer: 3,
-    exp: "Năng lực hành vi là khả năng cá nhân bằng chính hành vi của mình xác lập, thực hiện quyền và nghĩa vụ pháp lý. (Lưu ý: phương án B là định nghĩa của Năng lực pháp luật)."
+    exp: "Điều 19 BLDS 2015: Năng lực hành vi dân sự là khả năng của cá nhân bằng hành vi của mình xác lập, thực hiện quyền và nghĩa vụ dân sự."
   },
   {
     id: 30, topic: 2,
@@ -1211,7 +2256,7 @@ const QUESTION_BANK = [
       "Họp thường xuyên mỗi tuần hoặc mỗi ngày theo quyết định của Thủ tướng Chính phủ"
     ],
     answer: 0,
-    exp: "Điều 26 Luật Tổ chức Chính phủ năm 2025 (Luật số 63/2025/QH15): Chính phủ họp thường kỳ mỗi tháng một phiên; họp chuyên đề hoặc giải quyết công việc phát sinh đột xuất theo quyết định của Thủ tướng Chính phủ..."
+    exp: "Điều 26 Luật Tổ chức Chính phủ năm 2025: Chính phủ họp thường kỳ mỗi tháng một phiên hoặc họp chuyên đề/đột xuất theo quyết định của Thủ tướng Chính phủ."
   },
   {
     id: 31, topic: 2,
@@ -1235,11 +2280,11 @@ const QUESTION_BANK = [
       "Chức năng quốc phòng và chức năng quản lý chung"
     ],
     answer: 2,
-    exp: "Xét theo phạm vi hoạt động (lãnh thổ), chức năng của nhà nước được chia thành 2 chức năng cơ bản: chức năng đối nội và chức năng đối ngoại."
+    exp: "Xét theo phạm vi hoạt động, chức năng của nhà nước gồm chức năng đối nội và chức năng đối ngoại."
   },
   {
-    id: 33, topic: 5,
-    q: "Theo Bộ luật hình sự, tội phạm mà mức cao nhất của khung hình phạt do Bộ luật này quy định là đến 07 năm tù được phân loại là:",
+    id: 33, topic: 6,
+    q: "Theo Bộ luật Hình sự 2015, tội phạm mà mức cao nhất của khung hình phạt do Bộ luật này quy định là đến 07 năm tù được phân loại là:",
     options: [
       "Tội phạm ít nghiêm trọng",
       "Tội phạm nghiêm trọng",
@@ -1247,7 +2292,7 @@ const QUESTION_BANK = [
       "Tội phạm đặc biệt nghiêm trọng"
     ],
     answer: 1,
-    exp: "Điều 9 Bộ luật Hình sự 2015: Ít nghiêm trọng (≤ 3 năm); Nghiêm trọng (> 3 đến 7 năm); Rất nghiêm trọng (> 7 đến 15 năm); Đặc biệt nghiêm trọng (> 15 năm, chung thân, tử hình)."
+    exp: "Điểm b Khoản 1 Điều 9 BLHS 2015: Ít NT (≤3 năm); Nghiêm trọng (>3–7 năm); Rất NT (>7–15 năm); Đặc biệt NT (>15 năm, chung thân, tử hình)."
   },
   {
     id: 34, topic: 5,
@@ -1259,7 +2304,7 @@ const QUESTION_BANK = [
       "12 giờ trong 01 ngày và 72 giờ trong 01 tuần"
     ],
     answer: 1,
-    exp: "Khoản 1 Điều 105 Bộ luật Lao động năm 2019: Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần."
+    exp: "Khoản 1 Điều 105 Bộ luật Lao động 2019: Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần."
   },
   {
     id: 35, topic: 5,
@@ -1271,7 +2316,7 @@ const QUESTION_BANK = [
       "Cán bộ địa chính nhận 20 triệu đồng của người dân để cấp giấy chứng nhận quyền sử dụng đất trái quy định"
     ],
     answer: 3,
-    exp: "Nhận 20 triệu đồng để cấp sổ đỏ trái quy định là hành vi nhận hối lộ — lợi dụng chức vụ, quyền hạn vì vụ lợi (Điều 2 Luật Phòng, chống tham nhũng 2018)."
+    exp: "Điểm b Khoản 1 Điều 2 Luật Phòng, chống tham nhũng 2018: Nhận hối lộ — lợi dụng chức vụ, quyền hạn vì vụ lợi."
   },
   {
     id: 36, topic: 2,
@@ -1283,19 +2328,19 @@ const QUESTION_BANK = [
       "Quyền bầu cử và quyền ứng cử vào Quốc hội, Hội đồng nhân dân"
     ],
     answer: 3,
-    exp: "Quyền bầu cử và ứng cử thuộc nhóm quyền chính trị của công dân. (A, C thuộc nhóm quyền kinh tế; B thuộc nhóm quyền văn hóa - xã hội)."
+    exp: "Điều 27 Hiến pháp 2013: Quyền bầu cử và ứng cử thuộc nhóm quyền chính trị của công dân."
   },
   {
     id: 37, topic: 3,
     q: "Bộ phận chế tài trong quy phạm pháp luật là bộ phận:",
     options: [
-      "Nêu lên những điều kiện, hoàn cảnh có thể xảy ra trong thực tế mà khi gặp phải thì quy phạm pháp luật được áp dụng",
+      "Nêu lên những điều kiện, hoàn cảnh (tình huống) có thể xảy ra trong thực tế mà khi gặp phải thì quy phạm pháp luật được áp dụng",
       "Nêu cách xử sự mà chủ thể được phép hoặc buộc phải thực hiện trong điều kiện, hoàn cảnh đã nêu",
       "Nêu các biện pháp tác động mà nhà nước dự kiến áp dụng đối với chủ thể không thực hiện đúng quy định của pháp luật",
       "Nêu định nghĩa, giải thích các khái niệm được sử dụng trong quy phạm pháp luật"
     ],
     answer: 2,
-    exp: "Chế tài là bộ phận nêu các biện pháp tác động (hậu quả pháp lý bất lợi) mà nhà nước dự kiến áp dụng khi chủ thể không thực hiện đúng quy định."
+    exp: "Chế tài nêu các biện pháp tác động (hậu quả pháp lý bất lợi) khi chủ thể không thực hiện đúng quy định pháp luật."
   },
   {
     id: 38, topic: 5,
@@ -1307,7 +2352,7 @@ const QUESTION_BANK = [
       "Các quan hệ xã hội phát sinh trong quá trình quản lý hành chính nhà nước"
     ],
     answer: 3,
-    exp: "Luật Hành chính điều chỉnh các quan hệ xã hội phát sinh trong quá trình quản lý hành chính nhà nước. (A là Dân sự; B là Hình sự; C là Lao động)."
+    exp: "Luật Hành chính điều chỉnh các quan hệ xã hội phát sinh trong quá trình quản lý hành chính nhà nước."
   },
   {
     id: 39, topic: 5,
@@ -1319,7 +2364,7 @@ const QUESTION_BANK = [
       "Chủ thể từ đủ 18 tuổi trở lên, giao dịch được xác lập trực tiếp và có người làm chứng"
     ],
     answer: 2,
-    exp: "Điều 117 Bộ luật Dân sự 2015 quy định 3 điều kiện có hiệu lực của giao dịch dân sự: (1) Chủ thể có năng lực PL và năng lực HVDS phù hợp; (2) Hoàn toàn tự nguyện; (3) Mục đích và nội dung không vi phạm điều cấm của luật, không trái đạo đức xã hội."
+    exp: "Khoản 1 Điều 117 Bộ luật Dân sự 2015 quy định đủ 3 điều kiện có hiệu lực của giao dịch dân sự."
   },
   {
     id: 40, topic: 5,
@@ -1331,12 +2376,185 @@ const QUESTION_BANK = [
       "Chỉ cần đủ 18 tuổi là được kết hôn, không phân biệt nam nữ"
     ],
     answer: 1,
-    exp: "Điểm a Khoản 1 Điều 8 Luật Hôn nhân và gia đình năm 2014: Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên."
+    exp: "Điểm a Khoản 1 Điều 8 Luật Hôn nhân và gia đình 2014: Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên."
+  },
+  // ===== 15 CÂU MỚI VỀ HÌNH SỰ, THỪA KẾ & HNGĐ (CÓ ĐỦ ĐIỀU, KHOẢN) =====
+  {
+    id: 41, topic: 6,
+    q: "Theo BLHS 2015, hành vi lén lút trộn thuốc ngủ vào nước uống làm nạn nhân mê man rồi lấy tài sản cấu thành tội nào?",
+    options: [
+      "Tội Trộm cắp tài sản (Điều 173)",
+      "Tội Cướp tài sản (Điều 168)",
+      "Tội Lừa đảo chiếm đoạt tài sản (Điều 174)",
+      "Tội Cưỡng đoạt tài sản (Điều 170)"
+    ],
+    answer: 1,
+    exp: "Khoản 1 Điều 168 BLHS 2015: Hành vi dùng thủ đoạn khác (thuốc mê, thuốc ngủ, thuốc an thần...) làm nạn nhân lâm vào tình trạng không thể chống cự được để chiếm đoạt tài sản là Tội Cướp tài sản."
+  },
+  {
+    id: 42, topic: 6,
+    q: "Tội phạm nào sau đây xâm phạm đồng thời 02 khách thể (quyền sở hữu tài sản và quyền nhân thân)?",
+    options: [
+      "Tội Trộm cắp tài sản (Điều 173)",
+      "Tội Lừa đảo chiếm đoạt tài sản (Điều 174)",
+      "Tội Cướp tài sản (Điều 168) và Tội Cưỡng đoạt tài sản (Điều 170)",
+      "Tội Hủy hoại tài sản (Điều 178)"
+    ],
+    answer: 2,
+    exp: "Tội Cướp tài sản (Điều 168) và Tội Cưỡng đoạt tài sản (Điều 170 BLHS 2015) đều xâm phạm 2 khách thể: quan hệ sở hữu và quan hệ nhân thân (sức khỏe, tính mạng, tinh thần)."
+  },
+  {
+    id: 43, topic: 6,
+    q: "Theo Điều 12 BLHS 2015, người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự trong trường hợp nào?",
+    options: [
+      "Về mọi loại tội phạm",
+      "Về tội phạm nghiêm trọng trở lên",
+      "Về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng thuộc danh mục các tội cố ý quy định tại Khoản 2 Điều 12",
+      "Không phải chịu trách nhiệm hình sự, chỉ xử phạt hành chính"
+    ],
+    answer: 2,
+    exp: "Khoản 2 Điều 12 BLHS 2015: Người từ đủ 14 đến dưới 16 tuổi chỉ chịu TNHS về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc danh mục quy định (như Đ.123, Đ.134, Đ.168, Đ.173...)."
+  },
+  {
+    id: 44, topic: 6,
+    q: "Theo Điều 27 BLHS 2015, thời hiệu truy cứu trách nhiệm hình sự đối với tội phạm rất nghiêm trọng là:",
+    options: ["05 năm", "10 năm", "15 năm", "20 năm"],
+    answer: 2,
+    exp: "Điểm c Khoản 2 Điều 27 BLHS 2015: Thời hiệu truy cứu TNHS là 5 năm (ít NT), 10 năm (nghiêm trọng), 15 năm (rất nghiêm trọng), 20 năm (đặc biệt nghiêm trọng)."
+  },
+  {
+    id: 45, topic: 6,
+    q: "Người phạm tội thấy trước hành vi của mình có thể gây ra hậu quả nguy hại cho xã hội nhưng cho rằng hậu quả đó sẽ không xảy ra hoặc có thể ngăn ngừa được là hình thức lỗi nào?",
+    options: [
+      "Cố ý trực tiếp (Khoản 1 Điều 10)",
+      "Cố ý gián tiếp (Khoản 2 Điều 10)",
+      "Vô ý vì quá tự tin (Khoản 1 Điều 11)",
+      "Vô ý do cẩu thả (Khoản 2 Điều 11)"
+    ],
+    answer: 2,
+    exp: "Khoản 1 Điều 11 BLHS 2015: Vô ý vì quá tự tin là thấy trước khả năng gây hậu quả nhưng chủ quan tin rằng không xảy ra hoặc ngăn ngừa được."
+  },
+  {
+    id: 46, topic: 6,
+    q: "Khi đang trộm xe máy thì bị chủ nhà phát hiện giữ xe lại, kẻ trộm dùng gậy đánh chủ nhà để giữ bằng được chiếc xe tẩu thoát. Hành vi này:",
+    options: [
+      "Vẫn là Tội Trộm cắp tài sản với tình tiết 'hành hung để tẩu thoát'",
+      "Chuyển hóa thành Tội Cướp tài sản (Điều 168 BLHS 2015)",
+      "Cấu thành Tội Cưỡng đoạt tài sản (Điều 170 BLHS 2015)",
+      "Chỉ cấu thành Tội Cố ý gây thương tích (Điều 134 BLHS 2015)"
+    ],
+    answer: 1,
+    exp: "Dùng vũ lực để GIỮ TÀI SẢN mang đi làm chuyển hóa từ Trộm cắp (Đ.173) sang Cướp tài sản (Điều 168 BLHS 2015). Nếu bỏ lại tài sản và đánh chỉ để chạy thoát mới là Trộm cắp."
+  },
+  {
+    id: 47, topic: 6,
+    q: "Theo Điều 623 BLDS 2015, thời hiệu để người thừa kế yêu cầu chia di sản đối với bất động sản và động sản lần lượt là:",
+    options: [
+      "10 năm đối với bất động sản và 05 năm đối với động sản",
+      "20 năm đối với bất động sản và 10 năm đối với động sản",
+      "30 năm đối với bất động sản và 10 năm đối với động sản",
+      "Không áp dụng thời hiệu khởi kiện"
+    ],
+    answer: 2,
+    exp: "Khoản 1 Điều 623 BLDS 2015: Thời hiệu yêu cầu chia di sản là 30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế."
+  },
+  {
+    id: 48, topic: 6,
+    q: "Theo Điều 629 và Khoản 5 Điều 630 BLDS 2015, di chúc miệng hợp pháp phải được công chứng hoặc chứng thực trong thời hạn bao lâu kể từ ngày người lập thể hiện ý chí?",
+    options: [
+      "Trong thời hạn 03 ngày làm việc",
+      "Trong thời hạn 05 ngày làm việc",
+      "Trong thời hạn 15 ngày",
+      "Trong thời hạn 03 tháng"
+    ],
+    answer: 1,
+    exp: "Khoản 5 Điều 630 BLDS 2015: Trong thời hạn 05 ngày làm việc kể từ ngày người di chúc miệng thể hiện ý chí cuối cùng thì di chúc phải được công chứng viên hoặc cơ quan có thẩm quyền chứng thực xác nhận chữ ký/điểm chỉ của người làm chứng."
+  },
+  {
+    id: 49, topic: 6,
+    q: "Sau bao lâu kể từ thời điểm di chúc miệng mà người lập di chúc còn sống, minh mẫn, sáng suốt thì di chúc miệng mặc nhiên bị hủy bỏ?",
+    options: ["01 tháng", "03 tháng", "06 tháng", "01 năm"],
+    answer: 1,
+    exp: "Khoản 2 Điều 629 BLDS 2015: Sau 03 tháng, kể từ thời điểm di chúc miệng mà người lập di chúc còn sống, minh mẫn, sáng suốt thì di chúc miệng mặc nhiên bị hủy bỏ."
+  },
+  {
+    id: 50, topic: 6,
+    q: "Nhận định nào sau đây ĐÚNG về Thừa kế thế vị theo Điều 652 BLDS 2015?",
+    options: [
+      "Áp dụng cho cả thừa kế theo di chúc và thừa kế theo pháp luật",
+      "Chỉ áp dụng khi chia thừa kế theo pháp luật, KHÔNG áp dụng khi chia theo di chúc",
+      "Vợ/chồng của người con đã chết trước được hưởng thừa kế thế vị",
+      "Chỉ áp dụng khi người con chết trước, không áp dụng khi chết cùng thời điểm"
+    ],
+    answer: 1,
+    exp: "Điều 652 BLDS 2015: Thừa kế thế vị chỉ áp dụng cho thừa kế theo pháp luật khi con của người để lại di sản chết trước hoặc chết cùng thời điểm; cháu (không phải con dâu/rể) mới được thế vị."
+  },
+  {
+    id: 51, topic: 6,
+    q: "Theo Khoản 1 Điều 644 BLDS 2015, người thừa kế không phụ thuộc vào nội dung của di chúc được hưởng phần di sản tối thiểu bằng:",
+    options: [
+      "1/2 một suất thừa kế theo pháp luật",
+      "2/3 một suất thừa kế theo pháp luật",
+      "3/4 một suất thừa kế theo pháp luật",
+      "Trọn vẹn 01 suất thừa kế theo pháp luật"
+    ],
+    answer: 1,
+    exp: "Khoản 1 Điều 644 BLDS 2015: Con chưa thành niên, cha, mẹ, vợ, chồng; con thành niên không có khả năng lao động được hưởng phần di sản bằng 2/3 suất của một người thừa kế theo pháp luật."
+  },
+  {
+    id: 52, topic: 6,
+    q: "Đối tượng nào sau đây KHÔNG thuộc diện người thừa kế không phụ thuộc vào nội dung di chúc (Điều 644 BLDS 2015)?",
+    options: [
+      "Con chưa thành niên (dưới 18 tuổi)",
+      "Cha, mẹ, vợ, chồng của người lập di chúc",
+      "Con đã thành niên nhưng bị khuyết tật nặng không có khả năng lao động",
+      "Con đã thành niên (25 tuổi) khỏe mạnh, có khả năng lao động"
+    ],
+    answer: 3,
+    exp: "Khoản 1 Điều 644 BLDS 2015 không bảo vệ con đã thành niên có đầy đủ khả năng lao động khi người lập di chúc không cho hưởng."
+  },
+  {
+    id: 53, topic: 6,
+    q: "Theo Điểm a Khoản 1 Điều 651 BLDS 2015, người nào sau đây KHÔNG thuộc hàng thừa kế thứ nhất?",
+    options: [
+      "Vợ, chồng của người chết",
+      "Cha nuôi, mẹ nuôi và con nuôi hợp pháp của người chết",
+      "Con dâu, con rể của người chết",
+      "Cha đẻ, mẹ đẻ, con đẻ của người chết"
+    ],
+    answer: 2,
+    exp: "Điểm a Khoản 1 Điều 651 BLDS 2015: Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi. Con dâu, con rể không thuộc hàng thừa kế nào của cha mẹ chồng/vợ."
+  },
+  {
+    id: 54, topic: 6,
+    q: "Người thừa kế theo di chúc chết trước hoặc chết cùng thời điểm với người lập di chúc thì phần di chúc liên quan đến người đó:",
+    options: [
+      "Tự động chuyển cho vợ/chồng của người đó hưởng theo di chúc",
+      "Không có hiệu lực pháp luật và được đem chia theo pháp luật",
+      "Làm cho toàn bộ bản di chúc bị vô hiệu hoàn toàn",
+      "Chuyển cho Nhà nước quản lý"
+    ],
+    answer: 1,
+    exp: "Điểm a Khoản 2 Điều 643 và Điểm c Khoản 2 Điều 650 BLDS 2015: Phần di chúc cho người chết trước/cùng lúc không có hiệu lực pháp luật và được chia theo pháp luật."
+  },
+  {
+    id: 55, topic: 6,
+    q: "Theo Điểm c Khoản 1 Điều 39 BLTTDS 2015, thẩm quyền giải quyết tranh chấp thừa kế có đối tượng là bất động sản thuộc về:",
+    options: [
+      "Ủy ban nhân dân cấp xã nơi có bất động sản",
+      "Tòa án nơi bị đơn cư trú (không phụ thuộc vị trí bất động sản)",
+      "Tòa án nơi có bất động sản tọa lạc",
+      "Viện kiểm sát nhân dân nơi nguyên đơn cư trú"
+    ],
+    answer: 2,
+    exp: "Điểm c Khoản 1 Điều 39 Bộ luật Tố tụng dân sự 2015: Đối tượng tranh chấp là bất động sản thì chỉ Tòa án nơi có bất động sản có thẩm quyền giải quyết."
   }
 ];
 
-// ===== STATE =====
-const STORAGE_KEY = "ussh_nnpl_giahan_v1";
+// =========================================================================
+// 5. STATE & LOGIC
+// =========================================================================
+const STORAGE_KEY = "ussh_pldc_giahan_v2";
 let state = {
   dark: false,
   mode: "practice",
@@ -1345,20 +2563,24 @@ let state = {
   currentIndex: 0,
   correctCount: 0,
   answered: false,
-  userAnswers: {},   // for exam mode: idx -> chosenOptIdx
-  flagged: {},       // for exam mode: idx -> bool
+  userAnswers: {},
+  flagged: {},
   timerSec: 1800,
   timerId: null,
   wrongInSession: [],
   fcList: [],
   fcIndex: 0,
   fcFlipped: false,
+  kCat: "all",
+  kOpenIds: { k1: true },
+  crimIdx: 0,
+  inhIdx: 0,
   history: { testsDone: 0, bestScore: null, wrongIds: [], starredIds: [] }
 };
 
 function loadHistory() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("ussh_nnpl_giahan_v1");
     if (raw) {
       const p = JSON.parse(raw);
       state.history = {
@@ -1398,19 +2620,12 @@ function shuffle(arr) {
   return c;
 }
 
-// Xáo trộn đáp án thông minh: giữ nguyên vị trí D nếu có "Tất cả A, B và C..." hoặc "Cả B và C..."
 function prepareQuestion(rawQ) {
   const indexed = rawQ.options.map((text, idx) => ({
     text,
     isCorrect: idx === rawQ.answer
   }));
-  let finalOpts;
-  if (rawQ.keepLast) {
-    // Giữ nguyên thứ tự A, B, C, D để tránh lệch chữ cái tham chiếu ("Cả B và C")
-    finalOpts = indexed;
-  } else {
-    finalOpts = shuffle(indexed);
-  }
+  const finalOpts = rawQ.keepLast ? indexed : shuffle(indexed);
   return { ...rawQ, options: finalOpts };
 }
 
@@ -1421,8 +2636,18 @@ function stopTimer() {
   }
 }
 
+const ALL_SCREENS = [
+  "screenHome",
+  "screenKnowledge",
+  "screenCriminal",
+  "screenInheritance",
+  "screenQuiz",
+  "screenFlashcard",
+  "screenResult"
+];
+
 function showScreen(id) {
-  ["screenHome", "screenCheat", "screenQuiz", "screenFlashcard", "screenResult"].forEach(s => {
+  ALL_SCREENS.forEach(s => {
     document.getElementById(s).classList.toggle("hidden", s !== id);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1432,10 +2657,6 @@ function goHome() {
   stopTimer();
   renderHome();
   showScreen("screenHome");
-}
-
-function openCheatSheet() {
-  showScreen("screenCheat");
 }
 
 function confirmQuit() {
@@ -1475,6 +2696,195 @@ function renderHome() {
   });
 }
 
+// ===== KNOWLEDGE SYSTEM =====
+function openKnowledge(focusCat = null) {
+  if (focusCat === "hinhsu") {
+    state.kCat = "hinhsu";
+    state.kOpenIds = { k9: true };
+  } else if (focusCat === "thuake") {
+    state.kCat = "dansu";
+    state.kOpenIds = { k10: true };
+  } else {
+    state.kCat = "all";
+  }
+  document.getElementById("knowledgeSearch").value = "";
+  renderKnowledgeChips();
+  renderKnowledgeList();
+  showScreen("screenKnowledge");
+}
+
+function renderKnowledgeChips() {
+  const wrap = document.getElementById("knowledgeChips");
+  wrap.innerHTML = "";
+  KNOWLEDGE_CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip" + (state.kCat === c.id ? " active" : "");
+    b.textContent = c.label;
+    b.onclick = () => {
+      state.kCat = c.id;
+      if (c.id !== "all") {
+        KNOWLEDGE_DATA.filter(k => k.cat === c.id).forEach(k => state.kOpenIds[k.id] = true);
+      }
+      renderKnowledgeChips();
+      renderKnowledgeList();
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function toggleKnowledgeItem(id) {
+  state.kOpenIds[id] = !state.kOpenIds[id];
+  renderKnowledgeList();
+}
+
+function toggleAllKnowledge(open) {
+  KNOWLEDGE_DATA.forEach(k => state.kOpenIds[k.id] = open);
+  renderKnowledgeList();
+}
+
+function normalizeVN(str) {
+  return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function renderKnowledgeList() {
+  const q = normalizeVN(document.getElementById("knowledgeSearch").value.trim());
+  const wrap = document.getElementById("knowledgeList");
+  wrap.innerHTML = "";
+
+  const filtered = KNOWLEDGE_DATA.filter(item => {
+    const matchCat = state.kCat === "all" || item.cat === state.kCat;
+    if (!matchCat) return false;
+    if (!q) return true;
+    const hay = normalizeVN(item.title + " " + item.sub + " " + item.keywords + " " + item.html.replace(/<[^>]+>/g, " "));
+    return hay.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    wrap.innerHTML = `<div class="callout-warn">Không tìm thấy mục nào khớp với từ khóa "<b>${document.getElementById("knowledgeSearch").value}</b>". Gia Hân thử từ khóa ngắn hơn (VD: 644, 168, thế vị, thử việc) nhé!</div>`;
+    return;
+  }
+
+  filtered.forEach(item => {
+    const isOpen = !!state.kOpenIds[item.id] || q.length > 0;
+    const div = document.createElement("div");
+    div.className = "acc-item" + (isOpen ? " open" : "");
+    div.innerHTML = `
+      <button class="acc-head" onclick="toggleKnowledgeItem('${item.id}')">
+        <div class="acc-title-wrap">
+          <span style="font-size:22px">${item.icon}</span>
+          <div>
+            <div class="acc-title">${item.title}</div>
+            <div class="acc-sub">${item.sub}</div>
+          </div>
+        </div>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">${item.html}</div>
+    `;
+    wrap.appendChild(div);
+  });
+}
+
+// ===== CASE STUDY RENDERER (SHARED FOR CRIMINAL & INHERITANCE) =====
+function openCriminal() {
+  renderCaseTabs("criminalTabs", CRIMINAL_CASES, state.crimIdx, idx => {
+    state.crimIdx = idx;
+    openCriminal();
+  });
+  renderCaseBody("criminalBody", CRIMINAL_CASES[state.crimIdx], "crim");
+  showScreen("screenCriminal");
+}
+
+function openInheritance() {
+  renderCaseTabs("inheritanceTabs", INHERITANCE_CASES, state.inhIdx, idx => {
+    state.inhIdx = idx;
+    openInheritance();
+  });
+  renderCaseBody("inheritanceBody", INHERITANCE_CASES[state.inhIdx], "inh");
+  showScreen("screenInheritance");
+}
+
+function renderCaseTabs(containerId, list, activeIdx, onSelect) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = "";
+  list.forEach((c, idx) => {
+    const b = document.createElement("button");
+    b.className = "case-tab-btn" + (idx === activeIdx ? " active" : "");
+    b.textContent = c.tab;
+    b.onclick = () => onSelect(idx);
+    wrap.appendChild(b);
+  });
+}
+
+function renderCaseBody(containerId, c, prefix) {
+  const wrap = document.getElementById(containerId);
+  const stepsHtml = c.steps.map(s => `
+    <div class="sol-step">
+      <h4>${s.h}</h4>
+      <div>${s.t}</div>
+    </div>
+  `).join("");
+
+  const optsHtml = c.checkOpts.map((opt, idx) => `
+    <button class="qc-btn" id="${prefix}_opt_${idx}" onclick="checkCaseAnswer('${prefix}', ${idx}, ${c.checkAns})">
+      <b>${String.fromCharCode(65 + idx)}.</b> ${opt}
+    </button>
+  `).join("");
+
+  wrap.innerHTML = `
+    <div class="case-box">
+      <div class="case-badge-row">
+        <span class="case-source">${c.badge}</span>
+      </div>
+      <h3 style="margin:0 0 8px; font-size:17.5px; color:var(--navy);">${c.title}</h3>
+      <div class="case-scenario">${c.scenario}</div>
+
+      <div class="quick-check-box">
+        <div class="quick-check-title">🧠 Tự kiểm tra nhanh trước khi mở bài giải: ${c.checkQ}</div>
+        <div class="qc-opts">${optsHtml}</div>
+        <div id="${prefix}_fb" class="qc-fb hidden"></div>
+      </div>
+
+      <button class="btn btn-primary" id="${prefix}_toggleSol" style="width:100%;" onclick="toggleCaseSolution('${prefix}')">
+        📖 Xem bài giải chuẩn chi tiết (có đủ Điều, Khoản)
+      </button>
+
+      <div id="${prefix}_sol" class="solution-wrap hidden">
+        ${stepsHtml}
+        <div class="sol-conclusion">${c.conclusion}</div>
+        <div class="callout-warn" style="margin-top:12px;"><b>⚠️ Lưu ý tránh bẫy mất điểm:</b> ${c.trap}</div>
+      </div>
+    </div>
+  `;
+  wrap.dataset.exp = c.checkExp;
+}
+
+function checkCaseAnswer(prefix, chosen, correct) {
+  const containerId = prefix === "crim" ? "criminalBody" : "inheritanceBody";
+  const exp = document.getElementById(containerId).dataset.exp;
+  const list = prefix === "crim" ? CRIMINAL_CASES[state.crimIdx].checkOpts : INHERITANCE_CASES[state.inhIdx].checkOpts;
+
+  list.forEach((_, idx) => {
+    const b = document.getElementById(`${prefix}_opt_${idx}`);
+    b.disabled = true;
+    if (idx === correct) b.classList.add("correct");
+    else if (idx === chosen) b.classList.add("wrong");
+  });
+
+  const fb = document.getElementById(`${prefix}_fb`);
+  fb.className = "qc-fb " + (chosen === correct ? "ok" : "no");
+  fb.innerHTML = (chosen === correct ? "<b>✓ Chính xác!</b> " : "<b>✕ Chưa đúng!</b> ") + exp;
+}
+
+function toggleCaseSolution(prefix) {
+  const sol = document.getElementById(`${prefix}_sol`);
+  const btn = document.getElementById(`${prefix}_toggleSol`);
+  const isHidden = sol.classList.toggle("hidden");
+  btn.textContent = isHidden
+    ? "📖 Xem bài giải chuẩn chi tiết (có đủ Điều, Khoản)"
+    : "🔽 Ẩn bài giải để tự nhẩm lại";
+}
+
 // ===== START QUIZ / EXAM =====
 function startQuiz(mode, topicId = null) {
   stopTimer();
@@ -1482,8 +2892,10 @@ function startQuiz(mode, topicId = null) {
   state.topicFilter = topicId;
 
   let pool = [];
-  if (mode === "practice" || mode === "exam") {
+  if (mode === "practice") {
     pool = shuffle(QUESTION_BANK);
+  } else if (mode === "exam") {
+    pool = shuffle(QUESTION_BANK).slice(0, 40);
   } else if (mode === "topic") {
     pool = shuffle(QUESTION_BANK.filter(q => q.topic === topicId));
   } else if (mode === "wrong") {
@@ -1545,7 +2957,6 @@ function restartSameMode() {
   startQuiz(state.mode, state.topicFilter);
 }
 
-// ===== RENDER QUESTION =====
 const LETTERS = ["A", "B", "C", "D"];
 
 function renderQuestion() {
@@ -1563,7 +2974,7 @@ function renderQuestion() {
   document.getElementById("progressBar").style.width = `${progressPct}%`;
 
   const tInfo = TOPICS.find(t => t.id === qObj.topic);
-  document.getElementById("questionTopic").textContent = `${tInfo.emoji} ${tInfo.title} (Câu gốc #${qObj.id})`;
+  document.getElementById("questionTopic").textContent = `${tInfo.emoji} ${tInfo.title} (Câu #${qObj.id})`;
   document.getElementById("questionText").textContent = qObj.q;
 
   const isStarred = state.history.starredIds.includes(qObj.id);
@@ -1587,10 +2998,7 @@ function renderQuestion() {
     btn.className = "option-btn";
     if (isExam && chosenExamIdx === idx) btn.classList.add("selected");
     btn.onclick = () => selectOption(idx);
-    btn.innerHTML = `
-      <span class="opt-letter">${LETTERS[idx]}</span>
-      <span>${opt.text}</span>
-    `;
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${opt.text}</span>`;
     list.appendChild(btn);
   });
 
@@ -1724,9 +3132,7 @@ function confirmSubmitExam() {
   const msg = answeredCount < total
     ? `Gia Hân mới làm ${answeredCount}/${total} câu. Vẫn muốn nộp bài ngay?`
     : `Đã hoàn thành đủ ${total}/${total} câu. Nộp bài để chấm điểm nhé?`;
-  if (confirm(msg)) {
-    finishExam();
-  }
+  if (confirm(msg)) finishExam();
 }
 
 function finishExam() {
@@ -1772,7 +3178,7 @@ function showResult() {
   } else if (score10 >= 7.0 && score10 < 8.5) {
     emoji = "👍"; msg = "Khá tốt (mức B)! Ôn lại danh sách câu sai bên dưới để lên A nhé!";
   } else if (score10 < 7.0) {
-    emoji = "📚"; msg = "Cố lên Gia Hân! Lướt qua Bảng Mốc Luật & Flashcard rồi thi lại nha!";
+    emoji = "📚"; msg = "Cố lên Gia Hân! Lướt qua Bảng Hệ Thống Kiến Thức & Flashcard rồi thi lại nha!";
   }
 
   document.getElementById("resEmoji").textContent = emoji;
@@ -1854,7 +3260,7 @@ function fcPrev() {
   renderFlashcard();
 }
 
-// INIT
+// ===== INIT =====
 loadHistory();
 renderHome();
 </script>
