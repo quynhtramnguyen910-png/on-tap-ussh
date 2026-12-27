@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nhà Nước & Pháp Luật — Ôn Tập USSH • Gia Hân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --bg-grad: linear-gradient(160deg, #f6f3ec 0%, #eef2f7 100%);
+    --card: #ffffff;
+    --navy: #1b2a41;
+    --navy-soft: #2c4163;
+    --gold: #c6922d;
+    --gold-light: #fef6e4;
+    --text: #1b2a41;
+    --muted: #5c6b80;
+    --border: #e2dfd6;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --radius: 18px;
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --bg-grad: linear-gradient(160deg, #0f172a 0%, #172033 100%);
+    --card: #1e293b;
+    --navy: #e3b866;
+    --navy-soft: #f5d48e;
+    --gold: #e3b866;
+    --gold-light: #2d2618;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --success: #4ade80;
+    --success-bg: #143322;
+    --danger: #f87171;
+    --danger-bg: #3b191c;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg-grad);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 880px;
+    padding: 18px 16px 48px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1b2a41, #2c4163);
+    border: 2px solid #e3b866;
+    color: #e3b866;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .icon-btn {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 8px 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+
+  .icon-btn:hover { border-color: var(--gold); }
+  .icon-btn:active { transform: scale(0.96); }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    border: 1.5px solid var(--border);
+  }
+
+  .hidden { display: none !important; }
+
+  /* HERO */
+  .hero-banner {
+    background: linear-gradient(135deg, #1b2a41 0%, #273c5e 100%);
+    color: #f6f3ec;
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    border-left: 5px solid #e3b866;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .hero-banner .eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #e3b866;
+    margin-bottom: 4px;
+  }
+
+  .hero-banner h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 800;
+  }
+
+  .hero-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: #cbd5e1;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(227, 184, 102, 0.35);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f6f3ec;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 20px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .mode-btn {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    border-radius: 15px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text);
+  }
+
+  .mode-btn:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(27, 42, 65, 0.08);
+  }
+
+  .mode-btn.primary-mode {
+    background: var(--gold-light);
+    border-color: var(--gold);
+  }
+
+  .mode-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--border);
+    color: var(--text);
+  }
+
+  .primary-mode .mode-badge {
+    background: #1b2a41;
+    color: #e3b866;
+  }
+
+  .mode-title { font-size: 16px; font-weight: 800; }
+  .mode-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+  }
+
+  .topic-btn {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    border-radius: 13px;
+    padding: 13px 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+
+  .topic-btn:hover { border-color: var(--gold); background: var(--gold-light); }
+  .topic-emoji { font-size: 22px; flex-shrink: 0; }
+  .topic-info strong { display: block; font-size: 14px; font-weight: 700; }
+  .topic-info span { font-size: 12px; color: var(--muted); }
+
+  /* QUIZ SCREEN */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    background: var(--gold-light);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 99px;
+  }
+
+  .timer-pill {
+    background: #1b2a41;
+    color: #e3b866;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 99px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #1b2a41, #c6922d);
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+
+  body.dark .progress-bar {
+    background: linear-gradient(90deg, #e3b866, #38bdf8);
+  }
+
+  .q-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .bookmark-btn {
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .bookmark-btn.active {
+    border-color: var(--gold);
+    background: var(--gold-light);
+    color: var(--gold);
+  }
+
+  .question-text {
+    font-size: 18.5px;
+    font-weight: 700;
+    line-height: 1.55;
+    margin: 0 0 18px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    min-height: 54px;
+    border: 1.8px solid var(--border);
+    background: var(--card);
+    border-radius: 14px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    text-align: left;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.14s;
+    line-height: 1.48;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #1b2a41;
+    color: #f6f3ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13.5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-btn.selected {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    font-weight: 700;
+  }
+
+  .option-btn.correct .opt-letter { background: var(--success); color: #fff; }
+
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  .option-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 15px 17px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .feedback-box.ok { background: var(--success-bg); border: 1.5px solid var(--success); }
+  .feedback-box.no { background: var(--danger-bg); border: 1.5px solid var(--danger); }
+  .feedback-title { font-weight: 800; font-size: 15.5px; margin-bottom: 4px; }
+
+  .quiz-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: #1b2a41; color: #e3b866; }
+  body.dark .btn-primary { background: #e3b866; color: #0f172a; }
+  .btn-secondary { background: var(--border); color: var(--text); }
+  .btn-gold { background: #c6922d; color: #fff; }
+
+  /* EXAM NAVIGATOR GRID */
+  .exam-nav {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .exam-nav-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .nav-dots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 6px;
+  }
+
+  .nav-dot {
+    height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nav-dot.current { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(198, 146, 45, 0.35); }
+  .nav-dot.answered { background: #1b2a41; color: #e3b866; border-color: #1b2a41; }
+  body.dark .nav-dot.answered { background: #e3b866; color: #0f172a; border-color: #e3b866; }
+  .nav-dot.flagged { border-color: #f59e0b; background: #fef3c7; color: #92400e; }
+
+  /* FLASHCARD SCREEN */
+  .flashcard-wrap {
+    perspective: 1000px;
+    margin: 14px 0 18px;
+  }
+
+  .flashcard {
+    min-height: 290px;
+    border-radius: 18px;
+    border: 2px solid var(--gold);
+    background: var(--card);
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(27, 42, 65, 0.08);
+    transition: transform 0.2s;
+  }
+
+  .flashcard:active { transform: scale(0.99); }
+  .fc-side-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .fc-q { font-size: 19px; font-weight: 700; line-height: 1.55; margin-bottom: 14px; }
+  .fc-ans {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--success);
+    background: var(--success-bg);
+    padding: 13px 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .fc-exp { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+  .fc-hint { font-size: 13px; color: var(--muted); text-align: center; margin-top: 14px; }
+
+  /* CHEAT SHEET */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+
+  .cheat-box {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: var(--card);
+  }
+
+  .cheat-box h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+
+  .cheat-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.8px;
+    line-height: 1.58;
+    color: var(--text);
+  }
+
+  .cheat-box li { margin-bottom: 5px; }
+
+  /* RESULT */
+  .result-hero { text-align: center; padding: 12px 10px 20px; }
+  .result-score { font-size: 44px; font-weight: 900; color: var(--navy); margin: 6px 0; }
+  .result-msg { font-size: 17px; font-weight: 700; margin: 4px 0; }
+  .result-sub { font-size: 14px; color: var(--muted); margin: 0; }
+  .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 22px; }
+
+  .review-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  .review-item {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--danger);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .review-item .rv-q { font-weight: 700; margin-bottom: 6px; }
+  .review-item .rv-wrong { color: var(--danger); margin-bottom: 4px; }
+  .review-item .rv-right { color: var(--success); font-weight: 700; margin-bottom: 4px; }
+  .review-item .rv-exp { color: var(--muted); font-size: 13.5px; }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 15px; }
+    .question-text { font-size: 16.5px; }
+    .option-btn { font-size: 14.5px; padding: 11px 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⚖️</div>
+      <div>
+        <h1>Nhà Nước & Pháp Luật</h1>
+        <p>USSH Năm 1 • Bộ Ôn Tập Cá Nhân — Gia Hân</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnTheme" onclick="toggleTheme()">🌙 Tối</button>
+      <button class="icon-btn" onclick="goHome()">🏠 Trang chủ</button>
+    </div>
+  </header>
+
+  <!-- HOME SCREEN -->
+  <main id="screenHome" class="card">
+    <div class="hero-banner">
+      <div>
+        <div class="eyebrow">USSH • ĐỀ CƯƠNG 19.12.2026</div>
+        <h2>Chào Gia Hân! Chinh phục điểm A+ nhé ⚖️✨</h2>
+        <p>40 câu trắc nghiệm chuẩn luật + giải thích điều luật + Flashcard lật thẻ + Thi thử 30 phút.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill" id="statTests">📝 Đã thi: 0 lượt</div>
+        <div class="stat-pill" id="statBest">🏆 Cao nhất: --</div>
+      </div>
+    </div>
+
+    <div class="section-title">🚀 Chọn chế độ ôn tập</div>
+    <div class="mode-grid">
+      <button class="mode-btn primary-mode" onclick="startQuiz('practice')">
+        <span class="mode-badge">HỌC SÂU</span>
+        <span class="mode-title">📖 Luyện Tập (40 câu)</span>
+        <span class="mode-desc">Xáo trộn câu hỏi & đáp án, hiện ngay giải thích căn cứ pháp lý sau mỗi câu.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startQuiz('exam')">
+        <span class="mode-badge">GIỐNG THI THẬT</span>
+        <span class="mode-title">⏱️ Thi Thử 30 Phút (40 câu)</span>
+        <span class="mode-desc">Tính giờ, đánh dấu câu phân vân, nộp bài chấm thang 10 & xem chi tiết câu sai.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startFlashcards()">
+        <span class="mode-badge">NHỚ NHANH</span>
+        <span class="mode-title">🃏 Flashcard Lật Thẻ</span>
+        <span class="mode-desc">Ôn nhanh trên điện thoại mọi lúc mọi nơi — chạm để lật xem đáp án & điều luật.</span>
+      </button>
+
+      <button class="mode-btn" id="btnWrongMode" onclick="startQuiz('wrong')">
+        <span class="mode-badge" id="badgeWrongCount">0 câu</span>
+        <span class="mode-title">🔁 Ôn Câu Từng Làm Sai</span>
+        <span class="mode-desc">Tự động gom các câu hay nhầm để luyện đến khi thuộc 100%.</span>
+      </button>
+
+      <button class="mode-btn" id="btnStarMode" onclick="startQuiz('starred')">
+        <span class="mode-badge" id="badgeStarCount">0 câu</span>
+        <span class="mode-title">⭐ Câu Đã Đánh Dấu</span>
+        <span class="mode-desc">Xem lại các câu Gia Hân bấm sao lưu riêng để ôn kỹ trước giờ thi.</span>
+      </button>
+
+      <button class="mode-btn" onclick="openCheatSheet()">
+        <span class="mode-badge">TÓM TẮT</span>
+        <span class="mode-title">📌 Bảng Mốc Luật Cốt Lõi</span>
+        <span class="mode-desc">Tổng hợp các con số & quy tắc dễ nhầm nhất trong đề 40 câu.</span>
+      </button>
+    </div>
+
+    <div class="section-title">📚 Hoặc luyện riêng theo từng chuyên đề</div>
+    <div class="topic-grid" id="topicGrid"></div>
+  </main>
+
+  <!-- CHEAT SHEET SCREEN -->
+  <section id="screenCheat" class="card hidden">
+    <div class="quiz-header">
+      <span class="pill">📌 Bảng Tóm Tắt Kiến Thức & Con Số Cốt Lõi</span>
+      <button class="btn btn-primary" style="padding:9px 15px; font-size:14px;" onclick="startQuiz('practice')">📖 Vào luyện ngay</button>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-box">
+        <h3>1. Mốc Tuổi & Thời Gian Hay Ra Thi</h3>
+        <ul>
+          <li><b>Ứng cử Đại biểu Quốc hội:</b> từ đủ <b>21 tuổi</b> trở lên (bầu cử là 18 tuổi — Điều 27 Hiến pháp 2013).</li>
+          <li><b>Kết hôn (Luật HNGĐ 2014):</b> Nam từ đủ <b>20 tuổi</b>, Nữ từ đủ <b>18 tuổi</b> trở lên.</li>
+          <li><b>Giờ làm việc bình thường (BLLĐ 2019):</b> không quá <b>08 giờ/ngày</b> và <b>48 giờ/tuần</b>.</li>
+          <li><b>Chính phủ họp thường kỳ (Luật TCCP 2025):</b> <b>mỗi tháng 1 phiên</b> (hoặc họp bất thường theo quyết định Thủ tướng).</li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h3>2. Phân Loại Tội Phạm (BLHS 2015)</h3>
+        <ul>
+          <li><b>Ít nghiêm trọng:</b> mức cao nhất đến <b>03 năm</b> tù.</li>
+          <li><b>Nghiêm trọng:</b> trên 03 năm đến <b>07 năm</b> tù.</li>
+          <li><b>Rất nghiêm trọng:</b> trên 07 năm đến <b>15 năm</b> tù.</li>
+          <li><b>Đặc biệt nghiêm trọng:</b> trên 15 năm, chung thân hoặc tử hình.</li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h3>3. 3 Bộ Phận Quy Phạm Pháp Luật</h3>
+        <ul>
+          <li><b>Giả định:</b> Ai? Điều kiện, hoàn cảnh nào?</li>
+          <li><b>Quy định:</b> Được làm gì? Phải làm gì? Không được làm gì?</li>
+          <li><b>Chế tài:</b> Biện pháp tác động của nhà nước nếu vi phạm.</li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h3>4. 4 Hình Thức Thực Hiện Pháp Luật</h3>
+        <ul>
+          <li><b>Tuân thủ PL:</b> Kiềm chế, <i>không làm</i> điều PL cấm.</li>
+          <li><b>Thi hành PL:</b> Chủ động <i>làm</i> nghĩa vụ PL bắt buộc.</li>
+          <li><b>Sử dụng PL:</b> Thực hiện <i>quyền</i> mà PL cho phép.</li>
+          <li><b>Áp dụng PL:</b> <i>Cơ quan có thẩm quyền</i> ra quyết định pháp lý.</li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h3>5. Bộ Máy Nhà Nước & Chính Thể</h3>
+        <ul>
+          <li><b>Việt Nam hiện nay:</b> Chính thể <b>Cộng hòa</b> – Cấu trúc <b>Đơn nhất</b>.</li>
+          <li><b>Quyền lực NN VN:</b> Thống nhất, có <i>phân công, phối hợp, kiểm soát</i> giữa lập pháp, hành pháp, tư pháp.</li>
+          <li><b>Thủ tướng Chính phủ:</b> Do <b>Quốc hội</b> bầu theo đề nghị của <b>Chủ tịch nước</b>.</li>
+          <li><b>UBND các cấp:</b> Do <b>HĐND cùng cấp</b> bầu ra; cùng Chính phủ thực hiện quản lý hành chính nhà nước.</li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h3>6. Phân Biệt Dễ Nhầm</h3>
+        <ul>
+          <li><b>Nguyên nhân ra đời NN (Mác-Lênin):</b> Kinh tế → tư hữu; <b>Xã hội</b> → giai cấp đối kháng không thể điều hòa.</li>
+          <li><b>Năng lực pháp luật</b> (có quyền/nghĩa vụ do NN quy định) ≠ <b>Năng lực hành vi</b> (tự mình bằng hành vi xác lập, thực hiện quyền/nghĩa vụ).</li>
+          <li><b>Quân chủ nhị nguyên:</b> Chia quyền giữa Vua và Nghị viện. <b>Cộng hòa tổng thống:</b> Tổng thống vừa là nguyên thủ vừa đứng đầu Chính phủ.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
+  </section>
+
+  <!-- QUIZ / EXAM SCREEN -->
+  <section id="screenQuiz" class="card hidden">
+    <div class="quiz-header">
+      <span class="pill" id="quizCounter">Câu 1 / 40</span>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="timer-pill hidden" id="examTimer">⏱️ 30:00</span>
+        <span class="pill" id="quizStreak">✓ Đúng: 0</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="q-meta-row">
+      <span class="topic-tag" id="questionTopic">Chuyên đề</span>
+      <div style="display:flex; gap:6px;">
+        <button class="bookmark-btn hidden" id="btnFlag" onclick="toggleFlag()">🚩 Phân vân</button>
+        <button class="bookmark-btn" id="btnStar" onclick="toggleStar()">☆ Lưu câu</button>
+      </div>
+    </div>
+
+    <h2 class="question-text" id="questionText">...</h2>
+    <div class="options-list" id="optionsList"></div>
+
+    <div id="feedbackBox" class="feedback-box hidden">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div id="feedbackExp"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary" onclick="confirmQuit()">Thoát</button>
+        <button class="btn btn-secondary hidden" id="btnPrev" onclick="prevQuestion()">← Trước</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-gold hidden" id="btnSubmitExam" onclick="confirmSubmitExam()">Nộp bài ✓</button>
+        <button class="btn btn-primary hidden" id="btnNext" onclick="nextQuestion()">Câu tiếp theo ➜</button>
+      </div>
+    </div>
+
+    <div id="examNav" class="exam-nav hidden">
+      <div class="exam-nav-title">Bản đồ câu hỏi (chạm số để chuyển nhanh):</div>
+      <div class="nav-dots" id="navDots"></div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD SCREEN -->
+  <section id="screenFlashcard" class="card hidden">
+    <div class="quiz-header">
+      <span class="pill" id="fcCounter">Thẻ 1 / 40</span>
+      <button class="btn btn-secondary" style="padding:7px 13px; font-size:13px;" onclick="shuffleFlashcards()">🔀 Xáo trộn thẻ</button>
+    </div>
+    <div class="flashcard-wrap">
+      <div class="flashcard" onclick="flipCard()">
+        <div class="fc-side-tag" id="fcTag">CÂU HỎI • BẤM ĐỂ LẬT XEM ĐÁP ÁN</div>
+        <div class="fc-q" id="fcQuestion">...</div>
+        <div id="fcBack" class="hidden">
+          <div class="fc-ans" id="fcAnswer">...</div>
+          <div class="fc-exp" id="fcExp">...</div>
+        </div>
+        <div class="fc-hint" id="fcHint">👆 Chạm vào thẻ để lật xem đáp án & giải thích</div>
+      </div>
+    </div>
+    <div class="quiz-footer">
+      <button class="btn btn-secondary" onclick="fcPrev()">← Thẻ trước</button>
+      <button class="btn btn-secondary" onclick="goHome()">🏠 Trang chủ</button>
+      <button class="btn btn-primary" onclick="fcNext()">Thẻ tiếp ➜</button>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screenResult" class="card hidden">
+    <div class="result-hero">
+      <div style="font-size:52px" id="resEmoji">🏆</div>
+      <div class="result-score" id="resScore">10 / 10</div>
+      <p class="result-msg" id="resMsg">Xuất sắc!</p>
+      <p class="result-sub" id="resSub">Đúng 40 / 40 câu.</p>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="restartSameMode()">🔄 Làm lại (xáo trộn mới)</button>
+      <button class="btn btn-gold hidden" id="btnRetryWrong" onclick="startQuiz('wrong')">🔁 Ôn ngay các câu sai</button>
+      <button class="btn btn-secondary" onclick="goHome()">🏠 Về trang chủ</button>
+    </div>
+
+    <div id="reviewWrap" class="hidden">
+      <div class="section-title">📌 Chi tiết các câu trả lời chưa đúng:</div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const TOPICS = [
+  { id: 1, title: "1. Lý luận chung về Nhà nước", emoji: "🏛️" },
+  { id: 2, title: "2. Bộ máy NN & Hiến pháp 2013", emoji: "🇻🇳" },
+  { id: 3, title: "3. Pháp luật & Quy phạm pháp luật", emoji: "📜" },
+  { id: 4, title: "4. Quan hệ PL & Thực hiện PL", emoji: "🤝" },
+  { id: 5, title: "5. Các ngành luật cơ bản", emoji: "⚖️" }
+];
+
+// Đủ 40 câu từ file 19.12.2026. Trắc nghiệm.pptx — đã đối chiếu 100% căn cứ pháp lý
+// keepLast: true với các câu có phương án "Tất cả A, B và C..." hoặc "Cả B và C..." để không xáo trộn vị trí cuối
+const QUESTION_BANK = [
+  {
+    id: 1, topic: 1, keepLast: true,
+    q: "Đặc trưng cơ bản của nhà nước là:",
+    options: [
+      "Có chủ quyền quốc gia",
+      "Ban hành pháp luật và quản lý xã hội bằng pháp luật",
+      "Ban hành các loại thuế và thực hiện việc thu thuế dưới hình thức bắt buộc",
+      "Tất cả A, B và C đều đúng"
+    ],
+    answer: 3,
+    exp: "Nhà nước có 5 đặc trưng cơ bản: thiết lập quyền lực công cộng đặc biệt; phân chia dân cư theo lãnh thổ; có chủ quyền quốc gia; ban hành pháp luật; quy định và thu các loại thuế bắt buộc."
+  },
+  {
+    id: 2, topic: 2,
+    q: "Theo Hiến pháp năm 2013, công dân Việt Nam có quyền ứng cử đại biểu Quốc hội khi từ đủ:",
+    options: [
+      "16 tuổi trở lên",
+      "18 tuổi trở lên",
+      "20 tuổi trở lên",
+      "21 tuổi trở lên"
+    ],
+    answer: 3,
+    exp: "Điều 27 Hiến pháp năm 2013: Công dân đủ 18 tuổi trở lên có quyền bầu cử và đủ 21 tuổi trở lên có quyền ứng cử vào Quốc hội, Hội đồng nhân dân."
+  },
+  {
+    id: 3, topic: 4, keepLast: true,
+    q: "Nghĩa vụ pháp lý của chủ thể trong quan hệ pháp luật là:",
+    options: [
+      "Trách nhiệm bồi thường thiệt hại khi chủ thể không thực hiện nghĩa vụ của mình",
+      "Hậu quả bất lợi mà chủ thể phải gánh chịu khi không thực hiện nghĩa vụ của mình",
+      "Cách xử sự bắt buộc mà một bên chủ thể phải thực hiện nhằm đáp ứng việc thực hiện quyền chủ thể của bên kia",
+      "Tất cả A, B và C đều đúng"
+    ],
+    answer: 2,
+    exp: "Nghĩa vụ pháp lý là cách xử sự bắt buộc mà chủ thể phải thực hiện theo quy định của pháp luật nhằm đáp ứng quyền của chủ thể bên kia (A và B là trách nhiệm pháp lý/chế tài)."
+  },
+  {
+    id: 4, topic: 4,
+    q: "Hình thức thực hiện pháp luật nào sau đây là tuân thủ pháp luật?",
+    options: [
+      "Chủ thể kiềm chế, không thực hiện những hành vi mà pháp luật cấm",
+      "Chủ thể thực hiện các quyền mà pháp luật cho phép",
+      "Chủ thể thực hiện nghĩa vụ pháp lý của mình bằng những hành động tích cực",
+      "Chủ thể mang quyền lực nhà nước căn cứ vào quy định của pháp luật để ra quyết định làm phát sinh, thay đổi hoặc chấm dứt một quan hệ pháp luật cụ thể"
+    ],
+    answer: 0,
+    exp: "Tuân thủ PL = không làm điều PL cấm. (B là sử dụng PL; C là thi hành PL; D là áp dụng PL)."
+  },
+  {
+    id: 5, topic: 1,
+    q: "Theo học thuyết Mác - Lênin, nguyên nhân xã hội dẫn đến sự ra đời của nhà nước là:",
+    options: [
+      "Sự phát triển của xã hội dẫn đến phân hóa tài sản và xuất hiện chế độ tư hữu",
+      "Sự phát triển của xã hội dẫn đến sự phân chia xã hội thành các giai cấp có lợi ích đối kháng nhau không thể điều hòa",
+      "Sự tích tụ tài sản làm xuất hiện chế độ tư hữu, dẫn đến sự phân hóa thành nhiều tầng lớp xã hội",
+      "Sự xuất hiện trực tiếp từ việc thị tộc này dùng bạo lực để chinh phục thị tộc khác"
+    ],
+    answer: 1,
+    exp: "Học thuyết Mác - Lênin chỉ rõ 2 nguyên nhân: Nguyên nhân kinh tế (xuất hiện chế độ tư hữu) và Nguyên nhân xã hội (xã hội phân chia thành các giai cấp đối kháng không thể điều hòa)."
+  },
+  {
+    id: 6, topic: 1,
+    q: "Đặc điểm của nhà nước đơn nhất là:",
+    options: [
+      "Chỉ có một đảng chính trị được phép hoạt động",
+      "Chủ tịch nước là người đứng đầu bộ máy nhà nước",
+      "Tổng thống là người đứng đầu bộ máy nhà nước",
+      "Có một chủ quyền quốc gia, một hệ thống cơ quan nhà nước và một hệ thống pháp luật thống nhất trong phạm vi cả nước"
+    ],
+    answer: 3,
+    exp: "Nhà nước đơn nhất có chủ quyền chung duy nhất, một hệ thống cơ quan nhà nước và một hệ thống pháp luật thống nhất trên toàn lãnh thổ (khác với nhà nước liên bang)."
+  },
+  {
+    id: 7, topic: 3,
+    q: "Điều 47 Hiến pháp năm 2013 quy định: “Mọi người có nghĩa vụ nộp thuế theo luật định”. Bộ phận quy định của quy phạm pháp luật này là:",
+    options: [
+      "“Mọi người”",
+      "“Mọi người có nghĩa vụ nộp thuế”",
+      "“Có nghĩa vụ nộp thuế theo luật định”",
+      "Quy phạm pháp luật này không có bộ phận quy định"
+    ],
+    answer: 2,
+    exp: "“Mọi người” là bộ phận Giả định (chủ thể); “Có nghĩa vụ nộp thuế theo luật định” là bộ phận Quy định (cách xử sự bắt buộc)."
+  },
+  {
+    id: 8, topic: 1,
+    q: "Quân chủ nhị nguyên là hình thức chính thể mà trong đó:",
+    options: [
+      "Quyền lực nhà nước tập trung hoàn toàn vào tay nhà vua",
+      "Nhà vua là nguyên thủ quốc gia nhưng không có quyền lực thực tế",
+      "Quyền lực tối cao của nhà nước được phân chia giữa nhà vua và nghị viện",
+      "Quyền lực nhà nước thuộc về nhân dân và được thực hiện thông qua nghị viện"
+    ],
+    answer: 2,
+    exp: "Trong quân chủ nhị nguyên, quyền lực tối cao được chia giữa nhà vua (nắm hành pháp) và nghị viện (nắm lập pháp). (A là quân chủ tuyệt đối; B là quân chủ đại nghị)."
+  },
+  {
+    id: 9, topic: 3,
+    q: "Hiệu lực của văn bản quy phạm pháp luật được xác định theo:",
+    options: [
+      "Thời gian và không gian",
+      "Thời gian, không gian và đối tượng tác động",
+      "Thời gian, không gian, đối tượng tác động và hiệu lực hồi tố",
+      "Thời gian, không gian, đối tượng tác động và cơ quan ban hành"
+    ],
+    answer: 1,
+    exp: "Hiệu lực của văn bản quy phạm pháp luật gồm 3 phương diện cơ bản: hiệu lực theo thời gian, hiệu lực theo không gian và hiệu lực theo đối tượng tác động."
+  },
+  {
+    id: 10, topic: 1, keepLast: true,
+    q: "Nhà nước phân chia và quản lý dân cư theo:",
+    options: [
+      "Nghề nghiệp",
+      "Chính kiến",
+      "Đơn vị hành chính - lãnh thổ",
+      "Tất cả A, B và C đều đúng"
+    ],
+    answer: 2,
+    exp: "Một đặc trưng cơ bản của nhà nước là phân chia và quản lý dân cư theo các đơn vị hành chính - lãnh thổ, không phụ thuộc vào huyết thống, nghề nghiệp hay chính kiến."
+  },
+  {
+    id: 11, topic: 4, keepLast: true,
+    q: "Trường hợp nào sau đây là sự kiện pháp lý?",
+    options: [
+      "Ông M qua đời, để lại di sản thừa kế cho con",
+      "Anh K và Công ty Y ký kết hợp đồng lao động",
+      "Chị K đăng ký khai sinh cho con tại Ủy ban nhân dân xã",
+      "Tất cả A, B và C đều đúng"
+    ],
+    answer: 3,
+    exp: "Cả 3 đều là sự kiện pháp lý làm phát sinh, thay đổi hoặc chấm dứt quan hệ pháp luật (A là sự biến pháp lý; B và C là hành vi pháp lý)."
+  },
+  {
+    id: 12, topic: 2, keepLast: true,
+    q: "Theo Hiến pháp năm 2013, Tòa án nhân dân:",
+    options: [
+      "Là cơ quan xét xử của nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+      "Có nhiệm vụ bảo vệ công lý, bảo vệ quyền con người, quyền công dân",
+      "Thực hiện quyền tư pháp",
+      "Tất cả A, B và C đều đúng"
+    ],
+    answer: 3,
+    exp: "Theo Điều 102 Hiến pháp 2013, Tòa án nhân dân là cơ quan xét xử, thực hiện quyền tư pháp, có nhiệm vụ bảo vệ công lý, quyền con người, quyền công dân."
+  },
+  {
+    id: 13, topic: 2,
+    q: "Ủy ban nhân dân các cấp do cơ quan nào sau đây bầu ra?",
+    options: [
+      "Hội đồng nhân dân cùng cấp",
+      "Ủy ban Thường vụ Quốc hội",
+      "Chính phủ",
+      "Hội đồng bầu cử quốc gia"
+    ],
+    answer: 0,
+    exp: "Điều 114 Hiến pháp năm 2013: Ủy ban nhân dân ở cấp chính quyền địa phương do Hội đồng nhân dân cùng cấp bầu là cơ quan chấp hành của Hội đồng nhân dân."
+  },
+  {
+    id: 14, topic: 3, keepLast: true,
+    q: "Pháp luật là hệ thống các quy tắc xử sự có đặc điểm nào sau đây?",
+    options: [
+      "Có tính bắt buộc chung, do nhà nước ban hành hoặc thừa nhận",
+      "Được nhà nước bảo đảm thực hiện bằng sức mạnh cưỡng chế của nhà nước",
+      "Thể hiện ý chí của nhà nước nhằm điều chỉnh các quan hệ xã hội, duy trì trật tự xã hội",
+      "Tất cả A, B và C đều đúng"
+    ],
+    answer: 3,
+    exp: "Cả 3 nội dung A, B, C đều phản ánh đầy đủ khái niệm và bản chất của pháp luật."
+  },
+  {
+    id: 15, topic: 1,
+    q: "Hình thức chính thể mà Tổng thống vừa là nguyên thủ quốc gia, vừa là người đứng đầu Chính phủ là:",
+    options: [
+      "Cộng hòa dân chủ",
+      "Cộng hòa tổng thống",
+      "Cộng hòa đại nghị",
+      "Cộng hòa hỗn hợp"
+    ],
+    answer: 1,
+    exp: "Trong chính thể Cộng hòa tổng thống (như Hoa Kỳ), Tổng thống do cử tri bầu ra, vừa là nguyên thủ quốc gia vừa trực tiếp đứng đầu Chính phủ (không có Thủ tướng)."
+  },
+  {
+    id: 16, topic: 3,
+    q: "Khoản 4 Điều 31 Hiến pháp năm 2013 quy định: “Người bị bắt, tạm giữ, tạm giam, khởi tố, điều tra, truy tố, xét xử có quyền tự bào chữa, nhờ luật sư hoặc người khác bào chữa”. Bộ phận quy định của quy phạm pháp luật này là:",
+    options: [
+      "“Người bị bắt, tạm giữ, tạm giam, khởi tố, điều tra, truy tố, xét xử”",
+      "“Có quyền tự bào chữa, nhờ luật sư hoặc người khác bào chữa”",
+      "“Người bị bắt, tạm giữ, tạm giam, khởi tố, điều tra, truy tố, xét xử có quyền tự bào chữa”",
+      "“Nhờ luật sư hoặc người khác bào chữa”"
+    ],
+    answer: 1,
+    exp: "Phần A là bộ phận Giả định (nêu đối tượng, hoàn cảnh); phần B là bộ phận Quy định (nêu quyền được phép thực hiện)."
+  },
+  {
+    id: 17, topic: 2,
+    q: "Theo Hiến pháp năm 2013, quyền lực nhà nước ở Việt Nam:",
+    options: [
+      "Được tổ chức theo nguyên tắc tam quyền phân lập giữa quyền lập pháp, hành pháp và tư pháp",
+      "Là thống nhất, có sự phân công, phối hợp, kiểm soát giữa các cơ quan nhà nước trong việc thực hiện các quyền lập pháp, hành pháp, tư pháp",
+      "Là thống nhất, có sự phân chia và kiểm soát lẫn nhau giữa các cơ quan thực hiện quyền lập pháp, hành pháp, tư pháp",
+      "Là thống nhất, không có sự phân công giữa các cơ quan nhà nước trong việc thực hiện các quyền lập pháp, hành pháp, tư pháp"
+    ],
+    answer: 1,
+    exp: "Khoản 3 Điều 2 Hiến pháp 2013: Quyền lực nhà nước là thống nhất, có sự phân công, phối hợp, kiểm soát giữa các cơ quan nhà nước trong việc thực hiện các quyền lập pháp, hành pháp, tư pháp."
+  },
+  {
+    id: 18, topic: 2,
+    q: "Chính quyền địa phương ở các đơn vị hành chính của Việt Nam được tổ chức gồm:",
+    options: [
+      "Hội đồng nhân dân và Ủy ban nhân dân",
+      "Ủy ban nhân dân và các cơ quan nhà nước khác ở địa phương",
+      "Hội đồng nhân dân và các cơ quan nhà nước khác ở địa phương",
+      "Cơ quan của Đảng ở địa phương, Hội đồng nhân dân và Ủy ban nhân dân"
+    ],
+    answer: 0,
+    exp: "Điều 111 Hiến pháp 2013: Cấp chính quyền địa phương gồm có Hội đồng nhân dân và Ủy ban nhân dân được tổ chức phù hợp với đặc điểm nông thôn, đô thị, hải đảo, đơn vị hành chính - kinh tế đặc biệt."
+  },
+  {
+    id: 19, topic: 2, keepLast: true,
+    q: "Cơ quan nào sau đây có chức năng quản lý hành chính nhà nước?",
+    options: [
+      "Quốc hội",
+      "Chính phủ",
+      "Ủy ban nhân dân các cấp",
+      "Cả B và C đều đúng"
+    ],
+    answer: 3,
+    exp: "Chính phủ là cơ quan hành chính nhà nước cao nhất; Ủy ban nhân dân các cấp là cơ quan hành chính nhà nước ở địa phương. (Quốc hội là cơ quan lập pháp)."
+  },
+  {
+    id: 20, topic: 3,
+    q: "Giả định là bộ phận của quy phạm pháp luật:",
+    options: [
+      "Nêu lên những điều kiện, hoàn cảnh (tình huống) có thể xảy ra trong thực tế mà khi gặp phải thì cách xử sự được nêu trong quy phạm pháp luật sẽ được áp dụng",
+      "Nêu cách xử sự mà chủ thể được phép hoặc buộc phải thực hiện khi ở trong điều kiện, hoàn cảnh đã nêu",
+      "Nêu các biện pháp tác động mà nhà nước sẽ áp dụng đối với chủ thể không thực hiện đúng quy định của pháp luật",
+      "Nêu định nghĩa, giải thích các khái niệm, thuật ngữ được sử dụng trong quy phạm pháp luật"
+    ],
+    answer: 0,
+    exp: "Giả định nêu chủ thể, điều kiện, hoàn cảnh áp dụng QPPL. (B là Quy định; C là Chế tài)."
+  },
+  {
+    id: 21, topic: 2,
+    q: "Bộ máy nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam bao gồm các hệ thống cơ quan:",
+    options: [
+      "Cơ quan quyền lực nhà nước, Chủ tịch nước, cơ quan quản lý nhà nước, cơ quan xét xử, cơ quan kiểm sát",
+      "Cơ quan quyền lực nhà nước, cơ quan quản lý nhà nước, cơ quan xét xử, cơ quan kiểm sát",
+      "Cơ quan quyền lực nhà nước, Chủ tịch nước, cơ quan xét xử, cơ quan kiểm sát",
+      "Cơ quan quyền lực nhà nước, cơ quan quản lý nhà nước, cơ quan xét xử, cơ quan kiểm sát và các tổ chức chính trị - xã hội"
+    ],
+    answer: 0,
+    exp: "Bộ máy nhà nước CHXHCN Việt Nam gồm 5 khối: Cơ quan quyền lực NN (QH, HĐND), Chủ tịch nước, Cơ quan quản lý NN (Chính phủ, UBND), Cơ quan xét xử (TAND), Cơ quan kiểm sát (VKSND). Tổ chức chính trị - xã hội thuộc hệ thống chính trị, không phải cơ quan nhà nước."
+  },
+  {
+    id: 22, topic: 1,
+    q: "Căn cứ vào cách thức thành lập và thực hiện quyền lực nhà nước tối cao, hình thức chính thể của nhà nước gồm:",
+    options: [
+      "Chính thể quân chủ tuyệt đối và chính thể quân chủ hạn chế",
+      "Chính thể quân chủ và chính thể cộng hòa",
+      "Chính thể quân chủ và chính thể cộng hòa dân chủ",
+      "Chính thể cộng hòa tổng thống và chính thể cộng hòa đại nghị"
+    ],
+    answer: 1,
+    exp: "Có 2 hình thức chính thể cơ bản: Chính thể quân chủ (quyền lực tập trung toàn bộ hoặc một phần vào người đứng đầu theo nguyên tắc kế vị) và Chính thể cộng hòa (quyền lực tối cao thuộc về cơ quan được bầu trong thời hạn nhất định)."
+  },
+  {
+    id: 23, topic: 4,
+    q: "Nội dung của quan hệ pháp luật là:",
+    options: [
+      "Đối tượng (khách thể) mà các chủ thể quan tâm khi tham gia quan hệ pháp luật",
+      "Quyền và nghĩa vụ pháp lý của các chủ thể tham gia quan hệ pháp luật",
+      "Các bên (cá nhân, tổ chức) tham gia quan hệ pháp luật",
+      "Những lợi ích mà các chủ thể mong muốn đạt được khi tham gia quan hệ pháp luật"
+    ],
+    answer: 1,
+    exp: "Cấu thành quan hệ pháp luật gồm 3 yếu tố: Chủ thể (các bên tham gia), Khách thể (lợi ích/đối tượng hướng tới) và Nội dung (quyền và nghĩa vụ pháp lý của các chủ thể)."
+  },
+  {
+    id: 24, topic: 3,
+    q: "Các đặc trưng cơ bản của pháp luật là:",
+    options: [
+      "Tính quy phạm phổ biến, bắt buộc chung; tính khách quan; tính dân tộc và thời đại",
+      "Tính quy phạm phổ biến, bắt buộc chung; tính cưỡng chế; tính được bảo đảm thực hiện bằng nhà nước",
+      "Tính quy phạm phổ biến, bắt buộc chung; tính xác định chặt chẽ về mặt hình thức; tính được nhà nước bảo đảm thực hiện",
+      "Tính được nhà nước bảo đảm thực hiện; tính khách quan; tính quy phạm phổ biến; tính xác định chặt chẽ về mặt hình thức"
+    ],
+    answer: 2,
+    exp: "Pháp luật có 3 đặc trưng (thuộc tính) cơ bản: (1) Tính quy phạm phổ biến, bắt buộc chung; (2) Tính xác định chặt chẽ về mặt hình thức; (3) Tính được nhà nước bảo đảm thực hiện."
+  },
+  {
+    id: 25, topic: 4,
+    q: "Tài và Huệ là sinh viên năm thứ hai Khoa E, Trường Đại học X. Laptop của Tài đang sửa chữa nhưng Tài có việc gấp cần soạn thảo văn bản nên đã mượn laptop của Huệ. Quan hệ mượn laptop giữa Tài và Huệ là:",
+    options: [
+      "Không phải là quan hệ pháp luật",
+      "Quan hệ pháp luật hình sự",
+      "Quan hệ pháp luật dân sự",
+      "Quan hệ pháp luật hành chính"
+    ],
+    answer: 2,
+    exp: "Việc mượn tài sản giữa các cá nhân là Hợp đồng mượn tài sản (Điều 494 Bộ luật Dân sự 2015), phát sinh quyền và nghĩa vụ giữ gìn, hoàn trả tài sản → Quan hệ pháp luật dân sự."
+  },
+  {
+    id: 26, topic: 3, keepLast: true,
+    q: "Hình thức pháp luật nào sau đây là hình thức nhà nước thừa nhận các quyết định, bản án có hiệu lực của cơ quan tư pháp làm khuôn mẫu để giải quyết các vụ việc tương tự về sau?",
+    options: [
+      "Tập quán pháp",
+      "Tiền lệ pháp",
+      "Văn bản quy phạm pháp luật",
+      "Tất cả A, B và C đều đúng"
+    ],
+    answer: 1,
+    exp: "Tiền lệ pháp (Án lệ) là hình thức nhà nước thừa nhận các bản án, quyết định đã có hiệu lực của tòa án/cơ quan tư pháp làm khuôn mẫu giải quyết vụ việc tương tự."
+  },
+  {
+    id: 27, topic: 2,
+    q: "Hình thức chính thể và hình thức cấu trúc nhà nước của Việt Nam hiện nay lần lượt là:",
+    options: [
+      "Cộng hòa - đơn nhất",
+      "Quân chủ - đơn nhất",
+      "Cộng hòa - liên bang",
+      "Quân chủ - liên bang"
+    ],
+    answer: 0,
+    exp: "Nước Cộng hòa xã hội chủ nghĩa Việt Nam có hình thức chính thể là Cộng hòa (Cộng hòa dân chủ nhân dân) và hình thức cấu trúc là Nhà nước đơn nhất."
+  },
+  {
+    id: 28, topic: 5,
+    q: "Tham nhũng là hành vi của:",
+    options: [
+      "Người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi",
+      "Bất kỳ cá nhân nào chiếm đoạt hoặc làm thiệt hại tài sản của Nhà nước",
+      "Người có chức vụ, quyền hạn vi phạm kỷ luật trong thi hành công vụ, dù không vì vụ lợi",
+      "Cán bộ, công chức chỉ khi nhận tiền hối lộ bằng tiền mặt"
+    ],
+    answer: 0,
+    exp: "Khoản 1 Điều 3 Luật Phòng, chống tham nhũng năm 2018: Tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi."
+  },
+  {
+    id: 29, topic: 4,
+    q: "Năng lực hành vi của cá nhân là:",
+    options: [
+      "Quyền của cá nhân tham gia vào mọi quan hệ pháp luật",
+      "Khả năng của cá nhân có quyền và nghĩa vụ pháp lý do nhà nước quy định",
+      "Khả năng của cá nhân tự mình quyết định mọi vấn đề trong xã hội",
+      "Khả năng của cá nhân bằng hành vi của mình xác lập và thực hiện quyền, nghĩa vụ pháp lý"
+    ],
+    answer: 3,
+    exp: "Năng lực hành vi là khả năng cá nhân bằng chính hành vi của mình xác lập, thực hiện quyền và nghĩa vụ pháp lý. (Lưu ý: phương án B là định nghĩa của Năng lực pháp luật)."
+  },
+  {
+    id: 30, topic: 2,
+    q: "Theo quy định của Luật Tổ chức Chính phủ năm 2025, chế độ làm việc của Chính phủ là:",
+    options: [
+      "Họp thường kỳ mỗi tháng một phiên hoặc họp bất thường theo quyết định của Thủ tướng Chính phủ",
+      "Họp thường kỳ mỗi quý một phiên hoặc họp bất thường theo quyết định của Thủ tướng Chính phủ",
+      "Họp thường kỳ sáu tháng một phiên hoặc họp bất thường theo quyết định của Thủ tướng Chính phủ",
+      "Họp thường xuyên mỗi tuần hoặc mỗi ngày theo quyết định của Thủ tướng Chính phủ"
+    ],
+    answer: 0,
+    exp: "Điều 26 Luật Tổ chức Chính phủ năm 2025 (Luật số 63/2025/QH15): Chính phủ họp thường kỳ mỗi tháng một phiên; họp chuyên đề hoặc giải quyết công việc phát sinh đột xuất theo quyết định của Thủ tướng Chính phủ..."
+  },
+  {
+    id: 31, topic: 2,
+    q: "Theo Hiến pháp năm 2013, Thủ tướng Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam:",
+    options: [
+      "Do nhân dân bầu",
+      "Do Quốc hội bầu theo đề nghị của Ủy ban Thường vụ Quốc hội",
+      "Do Quốc hội bầu theo đề nghị của Chủ tịch Quốc hội",
+      "Do Quốc hội bầu theo đề nghị của Chủ tịch nước"
+    ],
+    answer: 3,
+    exp: "Điều 98 Hiến pháp 2013: Thủ tướng Chính phủ do Quốc hội bầu trong số đại biểu Quốc hội theo đề nghị của Chủ tịch nước."
+  },
+  {
+    id: 32, topic: 1,
+    q: "Xét theo phạm vi hoạt động, các chức năng cơ bản của nhà nước gồm:",
+    options: [
+      "Chức năng quản lý kinh tế và chức năng quản lý xã hội",
+      "Chức năng quản lý kinh tế và chức năng quản lý văn hóa",
+      "Chức năng đối nội và chức năng đối ngoại",
+      "Chức năng quốc phòng và chức năng quản lý chung"
+    ],
+    answer: 2,
+    exp: "Xét theo phạm vi hoạt động (lãnh thổ), chức năng của nhà nước được chia thành 2 chức năng cơ bản: chức năng đối nội và chức năng đối ngoại."
+  },
+  {
+    id: 33, topic: 5,
+    q: "Theo Bộ luật hình sự, tội phạm mà mức cao nhất của khung hình phạt do Bộ luật này quy định là đến 07 năm tù được phân loại là:",
+    options: [
+      "Tội phạm ít nghiêm trọng",
+      "Tội phạm nghiêm trọng",
+      "Tội phạm rất nghiêm trọng",
+      "Tội phạm đặc biệt nghiêm trọng"
+    ],
+    answer: 1,
+    exp: "Điều 9 Bộ luật Hình sự 2015: Ít nghiêm trọng (≤ 3 năm); Nghiêm trọng (> 3 đến 7 năm); Rất nghiêm trọng (> 7 đến 15 năm); Đặc biệt nghiêm trọng (> 15 năm, chung thân, tử hình)."
+  },
+  {
+    id: 34, topic: 5,
+    q: "Theo Bộ luật Lao động năm 2019, thời giờ làm việc bình thường không quá:",
+    options: [
+      "06 giờ trong 01 ngày và 36 giờ trong 01 tuần",
+      "08 giờ trong 01 ngày và 48 giờ trong 01 tuần",
+      "10 giờ trong 01 ngày và 60 giờ trong 01 tuần",
+      "12 giờ trong 01 ngày và 72 giờ trong 01 tuần"
+    ],
+    answer: 1,
+    exp: "Khoản 1 Điều 105 Bộ luật Lao động năm 2019: Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần."
+  },
+  {
+    id: 35, topic: 5,
+    q: "Trường hợp nào sau đây là hành vi tham nhũng?",
+    options: [
+      "Công chức thường xuyên đi làm muộn, về sớm làm ảnh hưởng đến kỷ luật lao động của cơ quan",
+      "Nhân viên cơ quan nhà nước làm hư hỏng tài sản của cơ quan do sơ suất, không vì vụ lợi",
+      "Cán bộ từ chối tiếp công dân vì phải tham dự một cuộc họp đột xuất của cơ quan",
+      "Cán bộ địa chính nhận 20 triệu đồng của người dân để cấp giấy chứng nhận quyền sử dụng đất trái quy định"
+    ],
+    answer: 3,
+    exp: "Nhận 20 triệu đồng để cấp sổ đỏ trái quy định là hành vi nhận hối lộ — lợi dụng chức vụ, quyền hạn vì vụ lợi (Điều 2 Luật Phòng, chống tham nhũng 2018)."
+  },
+  {
+    id: 36, topic: 2,
+    q: "Theo Hiến pháp năm 2013, quyền nào sau đây thuộc nhóm quyền chính trị của công dân?",
+    options: [
+      "Quyền sở hữu về thu nhập hợp pháp, của cải để dành",
+      "Quyền học tập",
+      "Quyền tự do kinh doanh trong những ngành nghề pháp luật không cấm",
+      "Quyền bầu cử và quyền ứng cử vào Quốc hội, Hội đồng nhân dân"
+    ],
+    answer: 3,
+    exp: "Quyền bầu cử và ứng cử thuộc nhóm quyền chính trị của công dân. (A, C thuộc nhóm quyền kinh tế; B thuộc nhóm quyền văn hóa - xã hội)."
+  },
+  {
+    id: 37, topic: 3,
+    q: "Bộ phận chế tài trong quy phạm pháp luật là bộ phận:",
+    options: [
+      "Nêu lên những điều kiện, hoàn cảnh có thể xảy ra trong thực tế mà khi gặp phải thì quy phạm pháp luật được áp dụng",
+      "Nêu cách xử sự mà chủ thể được phép hoặc buộc phải thực hiện trong điều kiện, hoàn cảnh đã nêu",
+      "Nêu các biện pháp tác động mà nhà nước dự kiến áp dụng đối với chủ thể không thực hiện đúng quy định của pháp luật",
+      "Nêu định nghĩa, giải thích các khái niệm được sử dụng trong quy phạm pháp luật"
+    ],
+    answer: 2,
+    exp: "Chế tài là bộ phận nêu các biện pháp tác động (hậu quả pháp lý bất lợi) mà nhà nước dự kiến áp dụng khi chủ thể không thực hiện đúng quy định."
+  },
+  {
+    id: 38, topic: 5,
+    q: "Đối tượng điều chỉnh chủ yếu của Luật Hành chính là:",
+    options: [
+      "Các quan hệ tài sản và quan hệ nhân thân",
+      "Các quan hệ phát sinh khi người phạm tội bị xử lý hình sự",
+      "Các quan hệ giữa người lao động và người sử dụng lao động",
+      "Các quan hệ xã hội phát sinh trong quá trình quản lý hành chính nhà nước"
+    ],
+    answer: 3,
+    exp: "Luật Hành chính điều chỉnh các quan hệ xã hội phát sinh trong quá trình quản lý hành chính nhà nước. (A là Dân sự; B là Hình sự; C là Lao động)."
+  },
+  {
+    id: 39, topic: 5,
+    q: "Theo Bộ luật Dân sự năm 2015, giao dịch dân sự có hiệu lực khi có đủ các điều kiện nào sau đây?",
+    options: [
+      "Phải được lập thành văn bản có công chứng và nội dung có lợi cho cả hai bên",
+      "Chủ thể có năng lực, nội dung hợp pháp và phải được đăng ký tại cơ quan nhà nước có thẩm quyền",
+      "Chủ thể có năng lực pháp luật và năng lực hành vi dân sự phù hợp; hoàn toàn tự nguyện; mục đích và nội dung không vi phạm điều cấm của luật, không trái đạo đức xã hội",
+      "Chủ thể từ đủ 18 tuổi trở lên, giao dịch được xác lập trực tiếp và có người làm chứng"
+    ],
+    answer: 2,
+    exp: "Điều 117 Bộ luật Dân sự 2015 quy định 3 điều kiện có hiệu lực của giao dịch dân sự: (1) Chủ thể có năng lực PL và năng lực HVDS phù hợp; (2) Hoàn toàn tự nguyện; (3) Mục đích và nội dung không vi phạm điều cấm của luật, không trái đạo đức xã hội."
+  },
+  {
+    id: 40, topic: 5,
+    q: "Nhận định nào sau đây đúng về điều kiện kết hôn theo Luật Hôn nhân và gia đình năm 2014?",
+    options: [
+      "Độ tuổi kết hôn tối thiểu của nam và nữ bằng nhau",
+      "Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên",
+      "Nữ từ đủ 20 tuổi trở lên, nam từ đủ 18 tuổi trở lên",
+      "Chỉ cần đủ 18 tuổi là được kết hôn, không phân biệt nam nữ"
+    ],
+    answer: 1,
+    exp: "Điểm a Khoản 1 Điều 8 Luật Hôn nhân và gia đình năm 2014: Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên."
+  }
+];
+
+// ===== STATE =====
+const STORAGE_KEY = "ussh_nnpl_giahan_v1";
+let state = {
+  dark: false,
+  mode: "practice",
+  topicFilter: null,
+  questions: [],
+  currentIndex: 0,
+  correctCount: 0,
+  answered: false,
+  userAnswers: {},   // for exam mode: idx -> chosenOptIdx
+  flagged: {},       // for exam mode: idx -> bool
+  timerSec: 1800,
+  timerId: null,
+  wrongInSession: [],
+  fcList: [],
+  fcIndex: 0,
+  fcFlipped: false,
+  history: { testsDone: 0, bestScore: null, wrongIds: [], starredIds: [] }
+};
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      state.history = {
+        testsDone: p.testsDone || 0,
+        bestScore: p.bestScore ?? null,
+        wrongIds: Array.isArray(p.wrongIds) ? p.wrongIds : [],
+        starredIds: Array.isArray(p.starredIds) ? p.starredIds : []
+      };
+      if (p.dark) {
+        state.dark = true;
+        document.body.classList.add("dark");
+        document.getElementById("btnTheme").textContent = "☀️ Sáng";
+      }
+    }
+  } catch (e) {}
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state.history, dark: state.dark }));
+  } catch (e) {}
+}
+
+function toggleTheme() {
+  state.dark = !state.dark;
+  document.body.classList.toggle("dark", state.dark);
+  document.getElementById("btnTheme").textContent = state.dark ? "☀️ Sáng" : "🌙 Tối";
+  saveHistory();
+}
+
+function shuffle(arr) {
+  const c = arr.slice();
+  for (let i = c.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [c[i], c[j]] = [c[j], c[i]];
+  }
+  return c;
+}
+
+// Xáo trộn đáp án thông minh: giữ nguyên vị trí D nếu có "Tất cả A, B và C..." hoặc "Cả B và C..."
+function prepareQuestion(rawQ) {
+  const indexed = rawQ.options.map((text, idx) => ({
+    text,
+    isCorrect: idx === rawQ.answer
+  }));
+  let finalOpts;
+  if (rawQ.keepLast) {
+    // Giữ nguyên thứ tự A, B, C, D để tránh lệch chữ cái tham chiếu ("Cả B và C")
+    finalOpts = indexed;
+  } else {
+    finalOpts = shuffle(indexed);
+  }
+  return { ...rawQ, options: finalOpts };
+}
+
+function stopTimer() {
+  if (state.timerId) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+}
+
+function showScreen(id) {
+  ["screenHome", "screenCheat", "screenQuiz", "screenFlashcard", "screenResult"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  stopTimer();
+  renderHome();
+  showScreen("screenHome");
+}
+
+function openCheatSheet() {
+  showScreen("screenCheat");
+}
+
+function confirmQuit() {
+  if (confirm("Quay lại trang chủ? Tiến trình lượt làm hiện tại sẽ không được lưu.")) {
+    goHome();
+  }
+}
+
+// ===== HOME =====
+function renderHome() {
+  document.getElementById("statTests").textContent = `📝 Đã thi: ${state.history.testsDone} lượt`;
+  document.getElementById("statBest").textContent =
+    state.history.bestScore !== null ? `🏆 Cao nhất: ${state.history.bestScore}/10` : "🏆 Cao nhất: --";
+
+  const wCount = state.history.wrongIds.length;
+  const sCount = state.history.starredIds.length;
+  document.getElementById("badgeWrongCount").textContent = `${wCount} câu`;
+  document.getElementById("badgeStarCount").textContent = `${sCount} câu`;
+  document.getElementById("btnWrongMode").style.opacity = wCount > 0 ? "1" : "0.62";
+  document.getElementById("btnStarMode").style.opacity = sCount > 0 ? "1" : "0.62";
+
+  const grid = document.getElementById("topicGrid");
+  grid.innerHTML = "";
+  TOPICS.forEach(t => {
+    const count = QUESTION_BANK.filter(q => q.topic === t.id).length;
+    const btn = document.createElement("button");
+    btn.className = "topic-btn";
+    btn.onclick = () => startQuiz("topic", t.id);
+    btn.innerHTML = `
+      <div class="topic-emoji">${t.emoji}</div>
+      <div class="topic-info">
+        <strong>${t.title}</strong>
+        <span>${count} câu hỏi xáo trộn</span>
+      </div>
+    `;
+    grid.appendChild(btn);
+  });
+}
+
+// ===== START QUIZ / EXAM =====
+function startQuiz(mode, topicId = null) {
+  stopTimer();
+  state.mode = mode;
+  state.topicFilter = topicId;
+
+  let pool = [];
+  if (mode === "practice" || mode === "exam") {
+    pool = shuffle(QUESTION_BANK);
+  } else if (mode === "topic") {
+    pool = shuffle(QUESTION_BANK.filter(q => q.topic === topicId));
+  } else if (mode === "wrong") {
+    pool = shuffle(QUESTION_BANK.filter(q => state.history.wrongIds.includes(q.id)));
+    if (pool.length === 0) {
+      alert("Chưa có câu nào làm sai! Gia Hân hãy chọn Luyện Tập hoặc Thi Thử nhé.");
+      return;
+    }
+  } else if (mode === "starred") {
+    pool = shuffle(QUESTION_BANK.filter(q => state.history.starredIds.includes(q.id)));
+    if (pool.length === 0) {
+      alert("Chưa có câu nào được đánh dấu ⭐. Trong lúc làm bài, bấm '☆ Lưu câu' để gom câu khó vào đây nhé!");
+      return;
+    }
+  }
+
+  state.questions = pool.map(prepareQuestion);
+  state.currentIndex = 0;
+  state.correctCount = 0;
+  state.wrongInSession = [];
+  state.userAnswers = {};
+  state.flagged = {};
+  state.answered = false;
+
+  const isExam = mode === "exam";
+  document.getElementById("examTimer").classList.toggle("hidden", !isExam);
+  document.getElementById("quizStreak").classList.toggle("hidden", isExam);
+  document.getElementById("btnFlag").classList.toggle("hidden", !isExam);
+  document.getElementById("btnPrev").classList.toggle("hidden", !isExam);
+  document.getElementById("btnSubmitExam").classList.toggle("hidden", !isExam);
+  document.getElementById("examNav").classList.toggle("hidden", !isExam);
+
+  if (isExam) {
+    state.timerSec = 30 * 60;
+    updateTimerDisplay();
+    state.timerId = setInterval(() => {
+      state.timerSec--;
+      updateTimerDisplay();
+      if (state.timerSec <= 0) {
+        stopTimer();
+        alert("Hết thời gian 30 phút! Hệ thống tự động nộp bài.");
+        finishExam();
+      }
+    }, 1000);
+  }
+
+  showScreen("screenQuiz");
+  renderQuestion();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(state.timerSec / 60);
+  const s = state.timerSec % 60;
+  document.getElementById("examTimer").textContent =
+    `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function restartSameMode() {
+  startQuiz(state.mode, state.topicFilter);
+}
+
+// ===== RENDER QUESTION =====
+const LETTERS = ["A", "B", "C", "D"];
+
+function renderQuestion() {
+  const qObj = state.questions[state.currentIndex];
+  const total = state.questions.length;
+  const isExam = state.mode === "exam";
+  state.answered = false;
+
+  document.getElementById("quizCounter").textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+  document.getElementById("quizStreak").textContent = `✓ Đúng: ${state.correctCount}`;
+
+  const progressPct = isExam
+    ? (Object.keys(state.userAnswers).length / total) * 100
+    : (state.currentIndex / total) * 100;
+  document.getElementById("progressBar").style.width = `${progressPct}%`;
+
+  const tInfo = TOPICS.find(t => t.id === qObj.topic);
+  document.getElementById("questionTopic").textContent = `${tInfo.emoji} ${tInfo.title} (Câu gốc #${qObj.id})`;
+  document.getElementById("questionText").textContent = qObj.q;
+
+  const isStarred = state.history.starredIds.includes(qObj.id);
+  const btnStar = document.getElementById("btnStar");
+  btnStar.textContent = isStarred ? "⭐ Đã lưu" : "☆ Lưu câu";
+  btnStar.classList.toggle("active", isStarred);
+
+  if (isExam) {
+    const isFlagged = !!state.flagged[state.currentIndex];
+    const btnFlag = document.getElementById("btnFlag");
+    btnFlag.classList.toggle("active", isFlagged);
+    btnFlag.textContent = isFlagged ? "🚩 Đã đánh dấu" : "🚩 Phân vân";
+  }
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+  const chosenExamIdx = state.userAnswers[state.currentIndex];
+
+  qObj.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    if (isExam && chosenExamIdx === idx) btn.classList.add("selected");
+    btn.onclick = () => selectOption(idx);
+    btn.innerHTML = `
+      <span class="opt-letter">${LETTERS[idx]}</span>
+      <span>${opt.text}</span>
+    `;
+    list.appendChild(btn);
+  });
+
+  document.getElementById("feedbackBox").className = "feedback-box hidden";
+  const btnNext = document.getElementById("btnNext");
+  if (isExam) {
+    btnNext.classList.remove("hidden");
+    btnNext.textContent = state.currentIndex === total - 1 ? "Câu đầu tiên ↺" : "Câu tiếp ➜";
+    renderExamNav();
+  } else {
+    btnNext.classList.add("hidden");
+    btnNext.textContent = state.currentIndex === total - 1 ? "Xem kết quả 🏆" : "Câu tiếp theo ➜";
+  }
+}
+
+function renderExamNav() {
+  const wrap = document.getElementById("navDots");
+  wrap.innerHTML = "";
+  state.questions.forEach((_, idx) => {
+    const d = document.createElement("button");
+    d.className = "nav-dot";
+    if (idx === state.currentIndex) d.classList.add("current");
+    if (state.flagged[idx]) d.classList.add("flagged");
+    else if (state.userAnswers[idx] !== undefined) d.classList.add("answered");
+    d.textContent = idx + 1;
+    d.onclick = () => {
+      state.currentIndex = idx;
+      renderQuestion();
+    };
+    wrap.appendChild(d);
+  });
+}
+
+function toggleStar() {
+  const qId = state.questions[state.currentIndex].id;
+  if (state.history.starredIds.includes(qId)) {
+    state.history.starredIds = state.history.starredIds.filter(id => id !== qId);
+  } else {
+    state.history.starredIds.push(qId);
+  }
+  saveHistory();
+  const isStarred = state.history.starredIds.includes(qId);
+  const btnStar = document.getElementById("btnStar");
+  btnStar.textContent = isStarred ? "⭐ Đã lưu" : "☆ Lưu câu";
+  btnStar.classList.toggle("active", isStarred);
+}
+
+function toggleFlag() {
+  state.flagged[state.currentIndex] = !state.flagged[state.currentIndex];
+  renderQuestion();
+}
+
+function selectOption(chosenIdx) {
+  const isExam = state.mode === "exam";
+  if (isExam) {
+    state.userAnswers[state.currentIndex] = chosenIdx;
+    renderQuestion();
+    return;
+  }
+
+  if (state.answered) return;
+  state.answered = true;
+
+  const qObj = state.questions[state.currentIndex];
+  const buttons = document.querySelectorAll("#optionsList .option-btn");
+  const chosenOpt = qObj.options[chosenIdx];
+  const correctOpt = qObj.options.find(o => o.isCorrect);
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (qObj.options[idx].isCorrect) btn.classList.add("correct");
+    else if (idx === chosenIdx) btn.classList.add("wrong");
+  });
+
+  const fbBox = document.getElementById("feedbackBox");
+  const fbTitle = document.getElementById("feedbackTitle");
+  const fbExp = document.getElementById("feedbackExp");
+
+  if (chosenOpt.isCorrect) {
+    state.correctCount++;
+    fbBox.className = "feedback-box ok";
+    fbTitle.textContent = "✓ Chính xác!";
+    fbExp.textContent = "📌 Căn cứ: " + qObj.exp;
+    state.history.wrongIds = state.history.wrongIds.filter(id => id !== qObj.id);
+  } else {
+    fbBox.className = "feedback-box no";
+    fbTitle.textContent = "✕ Chưa chính xác — xem căn cứ bên dưới nhé:";
+    fbExp.textContent = "📌 Căn cứ: " + qObj.exp;
+    state.wrongInSession.push({
+      q: qObj.q,
+      chosen: chosenOpt.text,
+      correct: correctOpt.text,
+      exp: qObj.exp
+    });
+    if (!state.history.wrongIds.includes(qObj.id)) {
+      state.history.wrongIds.push(qObj.id);
+    }
+  }
+
+  saveHistory();
+  document.getElementById("quizStreak").textContent = `✓ Đúng: ${state.correctCount}`;
+  document.getElementById("progressBar").style.width =
+    `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+  document.getElementById("btnNext").classList.remove("hidden");
+}
+
+function prevQuestion() {
+  if (state.currentIndex > 0) {
+    state.currentIndex--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (state.mode === "exam") {
+    state.currentIndex = (state.currentIndex + 1) % state.questions.length;
+    renderQuestion();
+    return;
+  }
+  if (state.currentIndex + 1 < state.questions.length) {
+    state.currentIndex++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function confirmSubmitExam() {
+  const answeredCount = Object.keys(state.userAnswers).length;
+  const total = state.questions.length;
+  const msg = answeredCount < total
+    ? `Gia Hân mới làm ${answeredCount}/${total} câu. Vẫn muốn nộp bài ngay?`
+    : `Đã hoàn thành đủ ${total}/${total} câu. Nộp bài để chấm điểm nhé?`;
+  if (confirm(msg)) {
+    finishExam();
+  }
+}
+
+function finishExam() {
+  stopTimer();
+  state.correctCount = 0;
+  state.wrongInSession = [];
+
+  state.questions.forEach((qObj, idx) => {
+    const chosenIdx = state.userAnswers[idx];
+    const correctOpt = qObj.options.find(o => o.isCorrect);
+    if (chosenIdx !== undefined && qObj.options[chosenIdx].isCorrect) {
+      state.correctCount++;
+      state.history.wrongIds = state.history.wrongIds.filter(id => id !== qObj.id);
+    } else {
+      state.wrongInSession.push({
+        q: qObj.q,
+        chosen: chosenIdx !== undefined ? qObj.options[chosenIdx].text : "(Chưa chọn đáp án)",
+        correct: correctOpt.text,
+        exp: qObj.exp
+      });
+      if (!state.history.wrongIds.includes(qObj.id)) {
+        state.history.wrongIds.push(qObj.id);
+      }
+    }
+  });
+  saveHistory();
+  showResult();
+}
+
+function showResult() {
+  const total = state.questions.length;
+  const score10 = Math.round((state.correctCount / total) * 100) / 10;
+
+  state.history.testsDone++;
+  if (state.history.bestScore === null || score10 > state.history.bestScore) {
+    state.history.bestScore = score10;
+  }
+  saveHistory();
+
+  let emoji = "🏆", msg = "Đỉnh cao A+! Gia Hân nắm chắc 100% kiến thức môn này!";
+  if (score10 < 10 && score10 >= 8.5) {
+    emoji = "🌟"; msg = "Rất xuất sắc (mức A)! Xem lại vài câu nhầm là đạt tuyệt đối!";
+  } else if (score10 >= 7.0 && score10 < 8.5) {
+    emoji = "👍"; msg = "Khá tốt (mức B)! Ôn lại danh sách câu sai bên dưới để lên A nhé!";
+  } else if (score10 < 7.0) {
+    emoji = "📚"; msg = "Cố lên Gia Hân! Lướt qua Bảng Mốc Luật & Flashcard rồi thi lại nha!";
+  }
+
+  document.getElementById("resEmoji").textContent = emoji;
+  document.getElementById("resScore").textContent = `${score10} / 10 điểm`;
+  document.getElementById("resMsg").textContent = msg;
+  document.getElementById("resSub").textContent = `Đúng ${state.correctCount} / ${total} câu.`;
+
+  document.getElementById("btnRetryWrong").classList.toggle("hidden", state.history.wrongIds.length === 0);
+
+  const reviewWrap = document.getElementById("reviewWrap");
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+
+  if (state.wrongInSession.length > 0) {
+    reviewWrap.classList.remove("hidden");
+    state.wrongInSession.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <div class="rv-q">${i + 1}. ${item.q}</div>
+        <div class="rv-wrong">✕ Đã chọn: ${item.chosen}</div>
+        <div class="rv-right">✓ Đáp án đúng: ${item.correct}</div>
+        <div class="rv-exp">📌 ${item.exp}</div>
+      `;
+      reviewList.appendChild(div);
+    });
+  } else {
+    reviewWrap.classList.add("hidden");
+  }
+
+  showScreen("screenResult");
+}
+
+// ===== FLASHCARDS =====
+function startFlashcards() {
+  state.fcList = shuffle(QUESTION_BANK);
+  state.fcIndex = 0;
+  state.fcFlipped = false;
+  showScreen("screenFlashcard");
+  renderFlashcard();
+}
+
+function shuffleFlashcards() {
+  state.fcList = shuffle(QUESTION_BANK);
+  state.fcIndex = 0;
+  state.fcFlipped = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const item = state.fcList[state.fcIndex];
+  const tInfo = TOPICS.find(t => t.id === item.topic);
+  document.getElementById("fcCounter").textContent = `Thẻ ${state.fcIndex + 1} / ${state.fcList.length} • ${tInfo.title}`;
+  document.getElementById("fcQuestion").textContent = item.q;
+  document.getElementById("fcAnswer").textContent = "✓ Đáp án: " + item.options[item.answer];
+  document.getElementById("fcExp").textContent = "📌 Căn cứ: " + item.exp;
+
+  document.getElementById("fcBack").classList.toggle("hidden", !state.fcFlipped);
+  document.getElementById("fcHint").classList.toggle("hidden", state.fcFlipped);
+  document.getElementById("fcTag").textContent = state.fcFlipped
+    ? "ĐÁP ÁN & CĂN CỨ PHÁP LÝ"
+    : "CÂU HỎI • CHẠM ĐỂ LẬT THẺ";
+}
+
+function flipCard() {
+  state.fcFlipped = !state.fcFlipped;
+  renderFlashcard();
+}
+
+function fcNext() {
+  state.fcIndex = (state.fcIndex + 1) % state.fcList.length;
+  state.fcFlipped = false;
+  renderFlashcard();
+}
+
+function fcPrev() {
+  state.fcIndex = (state.fcIndex - 1 + state.fcList.length) % state.fcList.length;
+  state.fcFlipped = false;
+  renderFlashcard();
+}
+
+// INIT
+loadHistory();
+renderHome();
+</script>
+</body>
+</html>
