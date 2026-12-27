@@ -676,6 +676,117 @@
     margin-top: 10px;
   }
 
+  /* FULL 75-MIN EXAM SCREEN */
+  .full-exam-section {
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: var(--card);
+  }
+
+  .fe-q-card {
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: var(--card);
+  }
+
+  .fe-q-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .fe-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .fe-opt {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-family: inherit;
+    line-height: 1.45;
+  }
+
+  .fe-opt:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-light); }
+  .fe-opt.selected { border-color: var(--gold); background: var(--gold-light); font-weight: 700; }
+  .fe-opt.correct { border-color: var(--success); background: var(--success-bg); font-weight: 700; }
+  .fe-opt.wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+  .essay-textarea {
+    width: 100%;
+    min-height: 135px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14.2px;
+    line-height: 1.55;
+    background: var(--card);
+    color: var(--text);
+    resize: vertical;
+    outline: none;
+  }
+
+  .essay-textarea:focus { border-color: var(--gold); }
+
+  .self-grade-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--gold-light);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+
+  .grade-input {
+    width: 78px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--gold);
+    font-size: 15px;
+    font-weight: 800;
+    text-align: center;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  .sticky-exam-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    background: var(--card);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  }
+
   /* QUIZ SCREEN */
   .progress-wrap {
     width: 100%;
@@ -942,7 +1053,7 @@
       <div>
         <div class="eyebrow">USSH • HỆ THỐNG PLĐC & TỰ LUẬN CHUẨN ĐIỀU LUẬT</div>
         <h2>Chào Gia Hân! Chinh phục điểm A+ nhé ⚖️✨</h2>
-        <p>Đầy đủ: Bảng hệ thống 10 chuyên đề + 7 bài tự luận Hình sự + 6 bài Chia tài sản & Thừa kế (có trích Điều, Khoản) + 55 câu Trắc nghiệm & Thi thử.</p>
+        <p>Đầy đủ: 3 Đề thi thử 75 phút chuẩn USSH (Trắc nghiệm + Tự luận) + Bảng hệ thống 10 chuyên đề + 9 bài Hình sự + 9 bài Chia tài sản & Thừa kế (trích đủ Điều, Khoản).</p>
       </div>
       <div class="stats-row">
         <div class="stat-pill" id="statTests">📝 Đã thi: 0 lượt</div>
@@ -950,24 +1061,45 @@
       </div>
     </div>
 
-    <div class="section-title">🌟 Học hệ thống & Luyện Tự luận (Mới cập nhật)</div>
+    <div class="section-title">🎓 Đề Thi Thử Chuẩn USSH 75 Phút (Mới — Nâng Cao)</div>
     <div class="mode-grid">
-      <button class="mode-btn new-mode" onclick="openKnowledge()">
+      <button class="mode-btn new-mode" onclick="openFullExamMenu(0)">
+        <span class="mode-badge">ĐỀ THI THỬ SỐ 1 • 75 PHÚT</span>
+        <span class="mode-title">📝 Đề 1: Trắc nghiệm (6đ) + Tự luận (4đ)</span>
+        <span class="mode-desc">24 câu TN nâng cao + Tự luận: Vụ Viễn đâm 4 nhát (Đ.123) & Thừa kế 2 tầng Ông An – Bà Bình.</span>
+      </button>
+
+      <button class="mode-btn new-mode" onclick="openFullExamMenu(1)">
+        <span class="mode-badge">ĐỀ THI THỬ SỐ 2 • 75 PHÚT</span>
+        <span class="mode-title">📝 Đề 2: Trắc nghiệm (6đ) + Tự luận (4đ)</span>
+        <span class="mode-desc">24 câu TN nâng cao + Tự luận: Vụ H đấm ông Q 11% (Đ.134) & Thừa kế 2 tầng + Ly thân Ông Thương.</span>
+      </button>
+
+      <button class="mode-btn new-mode" onclick="openFullExamMenu(2)">
+        <span class="mode-badge">ĐỀ THI THỬ SỐ 3 • 75 PHÚT</span>
+        <span class="mode-title">📝 Đề 3: Trắc nghiệm (6đ) + Tự luận (4đ)</span>
+        <span class="mode-desc">24 câu TN nâng cao + Tự luận: Vụ trộn thuốc an thần (Đ.168) & Thừa kế Tái hôn Ông Tí – Bà Dần – Bà Mùi.</span>
+      </button>
+    </div>
+
+    <div class="section-title">🌟 Học hệ thống & Luyện Tự luận chuyên sâu</div>
+    <div class="mode-grid">
+      <button class="mode-btn" onclick="openKnowledge()">
         <span class="mode-badge">HỆ THỐNG KIẾN THỨC</span>
         <span class="mode-title">📚 Bảng Cần Nhớ PLĐC (10 Chuyên Đề)</span>
         <span class="mode-desc">Tóm gọn toàn bộ giáo trình dễ nhớ + Cây phân biệt tội phạm + Bảng con số vàng & tìm nhanh điều luật.</span>
       </button>
 
-      <button class="mode-btn new-mode" onclick="openCriminal()">
+      <button class="mode-btn" onclick="openCriminal()">
         <span class="mode-badge">TỰ LUẬN HÌNH SỰ</span>
-        <span class="mode-title">⚖️ Cấu Thành Tội Phạm (7 Bài)</span>
-        <span class="mode-desc">Gồm bài mẫu của Thầy + các tội trọng tâm (Giết người, Cướp, Trộm, Lừa đảo, Cố ý gây thương tích, Vô ý...) kèm đủ 4 yếu tố & Điều, Khoản.</span>
+        <span class="mode-title">⚖️ Cấu Thành Tội Phạm (9 Bài)</span>
+        <span class="mode-desc">Đủ bài mẫu của Thầy + 2 bài mới (Viễn đâm 4 nhát, H đấm ông Q 11%) kèm 4 yếu tố & Điều, Khoản.</span>
       </button>
 
-      <button class="mode-btn new-mode" onclick="openInheritance()">
+      <button class="mode-btn" onclick="openInheritance()">
         <span class="mode-badge">TỰ LUẬN DÂN SỰ & HNGĐ</span>
-        <span class="mode-title">🏠 Chia Tài Sản & Thừa Kế (6 Bài)</span>
-        <span class="mode-desc">Gồm bài ông Tần – bà Tảo + đủ dạng: Di chúc vô hiệu (Đ.643), 2/3 suất (Đ.644), Thế vị (Đ.652), Ly hôn (Đ.59), Trừ nợ (Đ.615, Đ.658).</span>
+        <span class="mode-title">🏠 Chia Tài Sản & Thừa Kế (9 Bài)</span>
+        <span class="mode-desc">Đủ dạng khó: Thừa kế 2 tầng, Ly thân, Tái hôn, Di chúc vô hiệu (Đ.643), 2/3 suất (Đ.644), Thế vị (Đ.652).</span>
       </button>
     </div>
 
@@ -1007,6 +1139,24 @@
     <div class="section-title">📂 Hoặc luyện trắc nghiệm riêng theo từng chuyên đề</div>
     <div class="topic-grid" id="topicGrid"></div>
   </main>
+
+  <!-- FULL 75-MINUTE EXAM SCREEN -->
+  <section id="screenFullExam" class="card hidden">
+    <div class="sticky-exam-bar">
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span class="pill" id="feTitlePill">🎓 Đề Thi Thử Số 1</span>
+        <span class="timer-pill" id="feTimer">⏱️ 75:00</span>
+        <span class="pill" id="feProgressPill">TN: 0/24</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" id="feSubmitBtn" onclick="confirmSubmitFullExam()">Nộp bài & Chấm điểm ✓</button>
+        <button class="btn btn-secondary btn-sm" onclick="confirmQuitFullExam()">Thoát</button>
+      </div>
+    </div>
+
+    <div id="feScoreBanner" class="hidden" style="margin-bottom:18px;"></div>
+    <div id="feBody"></div>
+  </section>
 
   <!-- KNOWLEDGE SYSTEM SCREEN -->
   <section id="screenKnowledge" class="card hidden">
@@ -1711,6 +1861,78 @@ const CRIMINAL_CASES = [
     ],
     conclusion: "✅ KẾT LUẬN: Hành vi của anh Đạt cấu thành <b>Tội Vô ý làm chết người</b> theo <span class='law-tag'>Khoản 1 Điều 128 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)</span>.",
     trap: "Đừng nhầm với <b>Sự kiện bất ngờ (<span class='law-tag'>Đ.20 BLHS</span>)</b>: Sự kiện bất ngờ là người thực hiện KHÔNG THỂ thấy trước hoặc không buộc phải thấy trước hậu quả. Còn ở đây Đạt buộc phải biết nguyên tắc rút cầu dao tổng nhưng vẫn chủ quan → là <b>Lỗi vô ý (Đ.11)</b>!"
+  },
+  {
+    id: "hs8",
+    tab: "Bài 8: Viễn đâm 4 nhát (Đề mới)",
+    badge: "🔥 BÀI THAM KHẢO MỚI — ĐỀ THI THẬT",
+    title: "Vụ Viễn (30t) dùng dao bấm 10cm đâm 4 nhát vào bụng chủ quán nhậu Nghĩa",
+    scenario: "Khoảng 23g00 ngày 17/9/2019, chị Hà (nhân viên phục vụ quán nhậu X) yêu cầu Viễn (khách hàng, 30 tuổi) thanh toán tiền vì quán chuẩn bị đóng cửa. Viễn không đồng ý, lớn tiếng chửi bới và đập phá bàn ăn. Thấy vậy, anh Nghĩa (chủ quán) tiến đến can ngăn thì Viễn hất bàn ăn về phía anh. Hai bên cự cãi lớn tiếng, Viễn rút dao bấm dài 10cm đâm liên tiếp <b>04 nhát vào bụng</b> khiến Nghĩa gục tại chỗ. Nghĩa được đưa đi cấp cứu nhưng tử vong do nhiễm trùng nặng bởi các vết đâm làm thủng nhiều cơ quan nội tạng. Tại công an, Viễn khai không có thù oán từ trước mà chỉ bực tức vì bị 'đuổi về'.<br><br><b>Yêu cầu:</b> Hành vi của Viễn cấu thành Tội Giết người (Điều 123) hay Tội Cố ý gây thương tích (Điều 134 BLHS 2015)? Phân tích 04 yếu tố cấu thành tội phạm.",
+    checkQ: "Viễn khai không có thù oán từ trước, chỉ bực tức rút dao bấm 10cm đâm 4 nhát vào bụng làm thủng nội tạng gây tử vong. Tội danh nào đúng?",
+    checkOpts: [
+      "Tội Giết người có tính chất côn đồ (Điểm n Khoản 1 Điều 123 BLHS 2015)",
+      "Tội Cố ý gây thương tích dẫn đến chết người (Khoản 4 Điều 134 BLHS 2015)",
+      "Tội Giết người trong trạng thái tinh thần bị kích động mạnh (Điều 125 BLHS 2015)",
+      "Tội Vô ý làm chết người (Điều 128 BLHS 2015)"
+    ],
+    checkAns: 0,
+    checkExp: "Chuẩn xác! Dùng hung khí nguy hiểm (dao bấm 10cm) đâm liên tiếp 4 nhát vào vùng trọng yếu (bụng) làm thủng nhiều nội tạng chỉ vì mâu thuẫn nhỏ nhặt → Tội Giết người với tình tiết 'có tính chất côn đồ' (Điểm n Khoản 1 Điều 123 BLHS 2015)!",
+    steps: [
+      {
+        h: "1. Mặt khách quan của tội phạm",
+        t: "• <b>Hành vi nguy hiểm cho xã hội:</b> Viễn đập phá bàn ăn, hất bàn vào người can ngăn, sau đó dùng <b>hung khí nguy hiểm</b> (dao bấm dài 10cm) đâm liên tiếp <b>04 nhát vào vùng bụng</b> (vùng trọng yếu chứa nhiều cơ quan nội tạng) của anh Nghĩa.<br>• <b>Hậu quả:</b> Anh Nghĩa bị thủng nhiều cơ quan nội tạng, nhiễm trùng nặng và tử vong.<br>• <b>Mối quan hệ nhân quả:</b> 04 nhát dao đâm thủng nội tạng của Viễn là nguyên nhân trực tiếp dẫn đến nhiễm trùng nặng và cái chết của anh Nghĩa.<br>• <b>Thời gian, địa điểm:</b> Khoảng 23g00 ngày 17/9/2019, tại quán nhậu X."
+      },
+      {
+        h: "2. Mặt chủ quan của tội phạm",
+        t: "• <b>Lỗi:</b> <b>Lỗi cố ý trực tiếp</b> (<span class='law-tag'>Khoản 1 Điều 10 BLHS 2015</span>) (hoặc ít nhất cố ý gián tiếp theo K2 Đ.10 — nhưng với cường độ đâm liên tiếp 4 nhát dao 10cm vào bụng thì thực tiễn xét xử xác định cố ý trực tiếp tước đoạt tính mạng). Dù Viễn khai 'không thù oán trước', nhưng việc chọn dao nhọn đâm 4 nhát vào bụng thể hiện rõ ý thức chấp nhận/mong muốn hậu quả chết người.<br>• <b>Động cơ:</b> Có <b>tính chất côn đồ</b> (<span class='law-tag'>Điểm n Khoản 1 Điều 123 BLHS 2015</span>) — chỉ vì lý do nhỏ nhặt (được nhắc thanh toán lúc 23h đóng cửa) đã hung hãn đập phá và đâm chết chủ quán."
+      },
+      {
+        h: "3. Khách thể của tội phạm",
+        t: "Xâm phạm trực tiếp đến <b>quyền được sống, quyền bất khả xâm phạm về tính mạng</b> của anh Nghĩa (<span class='law-tag'>Điều 19 Hiến pháp 2013</span>)."
+      },
+      {
+        h: "4. Chủ thể của tội phạm",
+        t: "Viễn (30 tuổi) là <b>chủ thể thường</b>: đủ tuổi chịu trách nhiệm hình sự (<span class='law-tag'>Khoản 1 Điều 12 BLHS 2015</span>) và có đầy đủ năng lực trách nhiệm hình sự (<span class='law-tag'>Điều 21 BLHS 2015</span>). Lưu ý: Việc uống rượu bia không làm loại trừ trách nhiệm hình sự (<span class='law-tag'>Điều 13 BLHS 2015</span>)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN: Hành vi của Viễn cấu thành <b>Tội Giết người</b> (với tình tiết định khung có tính chất côn đồ) theo <span class='law-tag'>Điểm n Khoản 1 Điều 123 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)</span> — KHÔNG phải Tội Cố ý gây thương tích (Đ.134).",
+    trap: "Bẫy hay lừa sinh viên: Đề cố tình cho chi tiết 'không thù oán trước' và 'chết do nhiễm trùng tại bệnh viện' để làm mình phân vân sang Đ.134! Nhớ: Đâm <b>liên tiếp 4 nhát dao bấm vào bụng</b> là tấn công quyết liệt vào vùng trọng yếu, và người say rượu vẫn chịu TNHS đầy đủ theo <span class='law-tag'>Đ.13 BLHS 2015</span>!"
+  },
+  {
+    id: "hs9",
+    tab: "Bài 9: H đấm ông Q 11% (Đề mới)",
+    badge: "🔥 BÀI THAM KHẢO MỚI — ĐỀ THI THẬT",
+    title: "Vụ H (35t) hát karaoke 11h đêm, xô xát đấm vào mặt hàng xóm ông Q thương tật 11%",
+    scenario: "Ngày 6/3/2018, H (35 tuổi) mở dàn karaoke hát, đến 11h đêm hàng xóm là ông Q sang nói chuyện, hai bên cãi nhau rồi được khuyên ngăn về nhà. H đã tắt nhạc nhưng hai bên vẫn lời qua tiếng lại. Một lúc sau ông Q lại sang nhà H nói những lời xúc phạm H. Trong lúc lời qua tiếng lại, H xông vào đánh ông Q; trong lúc hai bên xô xát, H đấm mạnh vào mặt ông Q làm ông bị tổn thương vùng mũi và xây xát mặt. Kết quả giám định: ông Q bị thương với <b>tỷ lệ thương tật 11%</b>.<br><br><b>Yêu cầu:</b> Hành vi của H cấu thành tội phạm gì? Phân tích 04 yếu tố cấu thành tội phạm.",
+    checkQ: "H dùng tay không đấm ông Q khi xô xát, gây tỷ lệ thương tật đúng 11%. Hành vi của H cấu thành tội gì?",
+    checkOpts: [
+      "Tội Cố ý gây thương tích (Khoản 1 Điều 134 BLHS 2015)",
+      "Chỉ xử phạt hành chính vì không dùng hung khí nguy hiểm",
+      "Tội Giết người chưa đạt (Điều 123 BLHS 2015)",
+      "Tội Vô ý gây thương tích (Điều 138 BLHS 2015)"
+    ],
+    checkAns: 0,
+    checkExp: "Chính xác! Theo Khoản 1 Điều 134 BLHS 2015, gây thương tích với tỷ lệ tổn thương cơ thể từ 11% đến 30% (dù không dùng hung khí nguy hiểm) đã đủ yếu tố cấu thành Tội Cố ý gây thương tích!",
+    steps: [
+      {
+        h: "1. Mặt khách quan của tội phạm",
+        t: "• <b>Hành vi nguy hiểm cho xã hội:</b> Trong lúc lời qua tiếng lại và xô xát, H đã chủ động xông vào đánh, dùng tay đấm mạnh vào vùng mặt ông Q.<br>• <b>Hậu quả (dấu hiệu định lượng bắt buộc):</b> Gây tổn thương vùng mũi và xây xát mặt với <b>tỷ lệ tổn thương cơ thể 11%</b> — vừa đạt ngưỡng khởi tố hình sự (từ 11% đến 30% theo <span class='law-tag'>Khoản 1 Điều 134 BLHS 2015</span>, không cần thêm tình tiết tăng nặng như hung khí nguy hiểm).<br>• <b>Mối quan hệ nhân quả:</b> Cú đấm mạnh của H là nguyên nhân trực tiếp gây ra tỷ lệ thương tật 11% cho ông Q.<br>• <b>Thời gian:</b> Ngày 06/3/2018."
+      },
+      {
+        h: "2. Mặt chủ quan của tội phạm",
+        t: "• <b>Lỗi:</b> <b>Lỗi cố ý trực tiếp</b> (<span class='law-tag'>Khoản 1 Điều 10 BLHS 2015</span>) đối với việc gây thương tích. H nhận thức rõ việc đấm mạnh vào mặt sẽ gây đau đớn, tổn thương sức khỏe cho ông Q và vẫn thực hiện.<br>• <b>Động cơ:</b> Do bực tức vì bị ông Q sang nhà xúc phạm (lưu ý: chưa đủ mức 'trạng thái tinh thần bị kích động mạnh' theo Đ.135 vì ông Q mới chỉ xúc phạm lời nói và thương tật dưới 31%)."
+      },
+      {
+        h: "3. Khách thể của tội phạm",
+        t: "Xâm phạm trực tiếp đến <b>quyền bất khả xâm phạm về sức khỏe</b> của con người (ông Q) được pháp luật bảo vệ (<span class='law-tag'>Điều 20 Hiến pháp 2013</span>)."
+      },
+      {
+        h: "4. Chủ thể của tội phạm",
+        t: "H (35 tuổi) là <b>chủ thể thường</b>: đủ tuổi chịu trách nhiệm hình sự (<span class='law-tag'>Khoản 1 Điều 12 BLHS 2015</span>) và có đầy đủ năng lực trách nhiệm hình sự (<span class='law-tag'>Điều 21 BLHS 2015</span>)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN: Hành vi của H cấu thành <b>Tội Cố ý gây thương tích</b> theo <span class='law-tag'>Khoản 1 Điều 134 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)</span>.",
+    trap: "Mốc con số siêu quan trọng ở <span class='law-tag'>K1 Đ.134 BLHS</span>: Nếu thương tật <b>dưới 11%</b> mà dùng tay không (không có tình tiết tăng nặng điểm a–k) → chỉ xử phạt hành chính. Nhưng ở bài này là <b>đúng 11%</b> → đủ cấu thành tội phạm ngay tại Khoản 1 Điều 134! (Ngoài ra, theo <span class='law-tag'>K1 Đ.155 BLTTHS</span>, tội phạm thuộc K1 Đ.134 chỉ khởi tố khi có yêu cầu của bị hại ông Q)."
   }
 ];
 
@@ -1917,6 +2139,106 @@ const INHERITANCE_CASES = [
     ],
     conclusion: "✅ KẾT LUẬN CHIA DI SẢN (3 TỶ RÒNG): Bà Cúc = <b>1 tỷ</b> • Bà Liên = <b>1 tỷ</b> (chưa tính 3,3 tỷ phần tài sản chung của bà) • Chị Vy = <b>1 tỷ</b>. (Tổng = 3 tỷ ✓).",
     trap: "Phân biệt cực kỳ quan trọng: <b>Nợ chung vợ chồng</b> → trừ vào khối tài sản chung TRƯỚC KHI chia đôi (như Bài 1). <b>Nợ riêng & Chi phí mai táng</b> → chia đôi tài sản chung xong rồi mới trừ vào <b>phần di sản của người chết</b>!"
+  },
+  {
+    id: "tk7",
+    tab: "Bài 7: Ông An – Bà Bình (2 tầng • Mới)",
+    badge: "🔥 ĐỀ THAM KHẢO MỚI — THỪA KẾ 2 TẦNG",
+    title: "Thừa kế 2 tầng liên tiếp + Thế vị 2 lần + Cha mẹ vợ còn sống",
+    scenario: "Ông An và bà Bình có 02 con trai là anh Cương (1979) và anh Đức (1985). Anh Cương có vợ là chị Lan và 02 con là Long (2001), Dung (2004). Anh Cương qua đời năm <b>2015</b> do ung thư. Tháng <b>11/2017</b>, ông An qua đời vì tai nạn giao thông (không di chúc). Tháng <b>9/2018</b>, bà Bình lâm bệnh qua đời (không di chúc).<br>Tài sản riêng của ông An là sổ tiết kiệm <b>4 tỷ đồng</b> (được thừa kế riêng từ cha mẹ ông); tài sản chung của ông An và bà Bình là căn nhà <b>4 tỷ đồng</b>. Cha mẹ ruột của bà Bình là <b>ông Phước và bà Mai</b> vẫn còn sống.<br>Sau giỗ đầu bà Bình, anh Đức họp gia đình tự tuyên bố: Đức là con trai duy nhất nên lấy căn nhà 4 tỷ, mẹ con chị Lan nhận sổ tiết kiệm 4 tỷ.<br><br><b>Yêu cầu:</b><br>1. Anh Đức chia như vậy có hợp lý/đúng luật không? Vì sao?<br>2. Di sản của ông An và bà Bình là bao nhiêu? Những ai được hưởng và mỗi người bao nhiêu?",
+    checkQ: "Trong bài thừa kế 2 tầng này, di sản của ông An (2017) và di sản của bà Bình (2018) lần lượt là bao nhiêu?",
+    checkOpts: [
+      "Ông An: 6 tỷ đồng • Bà Bình: 4 tỷ đồng",
+      "Ông An: 4 tỷ đồng • Bà Bình: 4 tỷ đồng",
+      "Ông An: 6 tỷ đồng • Bà Bình: 2 tỷ đồng",
+      "Ông An: 8 tỷ đồng • Bà Bình: 0 đồng"
+    ],
+    checkAns: 0,
+    checkExp: "Chuẩn 100%! Ông An (2017) = 1/2 nhà chung (2 tỷ) + TS riêng (4 tỷ) = 6 tỷ. Bà Bình hưởng 1/3 di sản ông An (2 tỷ) + 1/2 nhà chung (2 tỷ) = 4 tỷ khi mất năm 2018!",
+    steps: [
+      {
+        h: "Câu 1 — Đánh giá cách chia của anh Đức",
+        t: "• <b>Cách chia của anh Đức là SAI (trái pháp luật)</b> vì 3 lý do:<br>1. Cả ông An và bà Bình đều không để lại di chúc nên phải chia theo pháp luật (<span class='law-tag'>Điểm a K1 Đ.650 BLDS 2015</span>), anh Đức không có quyền tự ý phân chia.<br>2. Chị Lan là <b>con dâu</b> nên KHÔNG thuộc hàng thừa kế thứ nhất của ông An, bà Bình (<span class='law-tag'>Điểm a K1 Đ.651 BLDS 2015</span>); chỉ có 2 cháu Long, Dung hưởng thừa kế thế vị phần anh Cương (<span class='law-tag'>Đ.652</span>).<br>3. Anh Đức đã bỏ sót <b>ông Phước và bà Mai</b> (cha mẹ ruột bà Bình) là người thuộc hàng thừa kế thứ nhất của bà Bình (<span class='law-tag'>Điểm a K1 Đ.651</span>)."
+      },
+      {
+        h: "Câu 2 (Tầng 1) — Chia di sản của ông An (mất 11/2017)",
+        t: "• Phần ông An trong căn nhà chung 4 tỷ (<span class='law-tag'>K2 Đ.66 Luật HNGĐ 2014</span>): <b>4 ÷ 2 = 2 tỷ</b> (bà Bình giữ 2 tỷ).<br>• Cộng tài sản riêng (sổ tiết kiệm thừa kế riêng — <span class='law-tag'>K1 Đ.43 Luật HNGĐ 2014</span>): <b>4 tỷ</b>.<br>→ <b>Di sản ông An (<span class='law-tag'>Đ.612 BLDS 2015</span>) = 2 + 4 = 6 tỷ đồng.</b><br>• Hàng thừa kế thứ nhất của ông An (<span class='law-tag'>Điểm a K1 Đ.651</span>) gồm <b>03 suất</b>: Bà Bình (vợ), Anh Đức (con), Anh Cương (con).<br>• Chia đều (<span class='law-tag'>K2 Đ.651</span>): Mỗi suất = <b>6 ÷ 3 = 2 tỷ</b>.<br>• Do anh Cương mất năm 2015 (trước ông An) → Long và Dung hưởng <b>thừa kế thế vị</b> (<span class='law-tag'>Đ.652</span>): mỗi cháu <b>2 ÷ 2 = 1 tỷ</b>.<br><i>(Kết quả tầng 1: Bà Bình 2 tỷ • Đức 2 tỷ • Long 1 tỷ • Dung 1 tỷ).</i>"
+      },
+      {
+        h: "Câu 2 (Tầng 2) — Chia di sản của bà Bình (mất 9/2018)",
+        t: "• <b>Di sản của bà Bình (<span class='law-tag'>Đ.612 BLDS 2015</span>)</b> = 1/2 căn nhà chung (2 tỷ) + phần hưởng thừa kế từ ông An (2 tỷ) = <b>4 tỷ đồng</b>.<br>• Hàng thừa kế thứ nhất của bà Bình (<span class='law-tag'>Điểm a K1 Đ.651</span>) gồm <b>04 suất</b>: <b>Ông Phước</b> (cha đẻ), <b>Bà Mai</b> (mẹ đẻ), <b>Anh Đức</b> (con), <b>Anh Cương</b> (con).<br>• Chia đều (<span class='law-tag'>K2 Đ.651</span>): Mỗi suất = <b>4 ÷ 4 = 1 tỷ</b>.<br>• Do anh Cương mất trước bà Bình → Long và Dung tiếp tục hưởng <b>thừa kế thế vị</b> (<span class='law-tag'>Đ.652</span>): mỗi cháu <b>1 ÷ 2 = 0,5 tỷ</b>.<br><i>(Kết quả tầng 2: Ông Phước 1 tỷ • Bà Mai 1 tỷ • Đức 1 tỷ • Long 0,5 tỷ • Dung 0,5 tỷ).</i>"
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN TỔNG HỢP (8 TỶ): Anh Đức = 2 + 1 = <b>3 tỷ</b> • Cháu Long = 1 + 0,5 = <b>1,5 tỷ</b> • Cháu Dung = 1 + 0,5 = <b>1,5 tỷ</b> • Ông Phước = <b>1 tỷ</b> • Bà Mai = <b>1 tỷ</b> • Chị Lan = <b>0 đồng</b>. (Tổng: 3 + 1,5 + 1,5 + 1 + 1 = 8 tỷ ✓).",
+    trap: "Bài thừa kế 2 tầng cực hay ra thi đại học! Luôn nhớ chia <b>theo đúng trình tự thời gian người chết trước → người chết sau</b>, và cộng phần thừa kế người chết sau nhận được từ người chết trước vào di sản tầng 2!"
+  },
+  {
+    id: "tk8",
+    tab: "Bài 8: Ông Thương – Bà Khanh (Ly thân • Mới)",
+    badge: "🔥 ĐỀ THAM KHẢO MỚI — LY THÂN & DI CHÚC",
+    title: "Thừa kế 2 tầng + Sống ly thân (chưa ly hôn) + Chung sống như vợ chồng & Con ngoài giá thú",
+    scenario: "Ông Thương và bà Khanh kết hôn năm 1990, có 03 con: Tài (1992), Danh (1994), Thi (1996). Khối tài sản chung gồm: 01 căn nhà trị giá <b>13 tỷ đồng</b> và 01 xưởng sản xuất nước đá trị giá <b>11 tỷ đồng</b> (cùng tọa lạc số 12, đường số 3, phường T).<br>Từ năm 2005, hai vợ chồng sống <b>ly thân</b> (chưa ly hôn). Ông Thương sống như vợ chồng với bà Thư và có 01 con chung là bé <b>Minh</b> (sinh 2007). Năm <b>2011</b>, anh Tài chết do TNGT (không có con). Năm <b>2018</b>, bà Khanh chết do bệnh tim (không di chúc). Năm <b>2020</b>, ông Thương chết, có <b>di chúc hợp pháp</b> để lại toàn bộ tài sản của ông cho Minh và bà Thư.<br>Anh Danh và chị Thi cho rằng bà Thư và Minh không phải vợ con hợp pháp nên không được hưởng di sản của ông Thương.<br><br><b>Yêu cầu:</b><br>1) Anh Danh và chị Thi nói đúng hay sai? Tại sao? (0,5đ)<br>2) Chia thừa kế khối di sản trên? (1đ)<br>3) Cơ quan nào có thẩm quyền giải quyết nếu tranh chấp? (0,5đ)",
+    checkQ: "Khi bà Khanh mất năm 2018 (đang ly thân từ 2005 nhưng chưa ly hôn), ông Thương có được hưởng thừa kế của bà Khanh không?",
+    checkOpts: [
+      "CÓ! Vì mới ly thân, chưa có bản án/quyết định ly hôn có hiệu lực nên ông Thương vẫn là chồng hợp pháp (Đ.651)",
+      "KHÔNG! Vì đã ly thân hơn 10 năm và ông Thương đã sống với người khác",
+      "Chỉ được hưởng 1/2 suất thừa kế",
+      "Bà Thư được hưởng thay ông Thương"
+    ],
+    checkAns: 0,
+    checkExp: "Chuẩn luật! Pháp luật Việt Nam không công nhận 'ly thân' làm chấm dứt hôn nhân. Khi chưa có quyết định/bản án ly hôn của Tòa án, ông Thương vẫn là chồng hợp pháp thuộc hàng thừa kế thứ nhất của bà Khanh (Điểm a K1 Đ.651 BLDS 2015)!",
+    steps: [
+      {
+        h: "Câu 1 — Đánh giá ý kiến anh Danh và chị Thi (0,5đ)",
+        t: "• <b>Anh Danh và chị Thi nói SAI</b> vì 2 căn cứ:<br>1. Ông Thương đã lập <b>di chúc hợp pháp</b> (<span class='law-tag'>Đ.624, Đ.630 BLDS 2015</span>). Người lập di chúc có toàn quyền chỉ định bất kỳ cá nhân nào (kể cả bà Thư dù không phải vợ hợp pháp) hưởng di sản của mình (<span class='law-tag'>K1 Đ.626 BLDS 2015</span>).<br>2. Bé Minh (sinh 2007) là <b>con ruột</b> của ông Thương; pháp luật bảo vệ quyền thừa kế bình đẳng giữa con trong giá thú và con ngoài giá thú (<span class='law-tag'>Đ.651, Đ.644 BLDS 2015</span>).<br><i>(Lưu ý thêm: Bà Thư nói toàn bộ 24 tỷ là di sản ông Thương cũng SAI, vì 1/2 là của bà Khanh đã phải chia từ năm 2018).</i>"
+      },
+      {
+        h: "Câu 2 (Tầng 1) — Chia di sản của bà Khanh mất năm 2018 (0,5đ)",
+        t: "• Tổng tài sản chung ông Thương – bà Khanh (<span class='law-tag'>K1 Đ.33 Luật HNGĐ 2014</span>): <b>13 + 11 = 24 tỷ đồng</b>.<br>• Chia đôi tài sản chung (<span class='law-tag'>K2 Đ.66 Luật HNGĐ 2014</span>): Di sản bà Khanh = <b>24 ÷ 2 = 12 tỷ</b> (ông Thương giữ 12 tỷ).<br>• Bà Khanh mất không di chúc → chia theo pháp luật (<span class='law-tag'>Điểm a K1 Đ.650</span>). Do mới ly thân (chưa ly hôn) nên ông Thương vẫn là chồng hợp pháp; anh Tài mất năm 2011 và không có con nên không có thế vị.<br>• Hàng thừa kế thứ nhất của bà Khanh (<span class='law-tag'>Điểm a K1 Đ.651</span>) gồm <b>03 người</b>: Ông Thương (chồng), Anh Danh (con), Chị Thi (con).<br>• Mỗi người hưởng (<span class='law-tag'>K2 Đ.651</span>): <b>12 ÷ 3 = 4 tỷ đồng</b>."
+      },
+      {
+        h: "Câu 2 (Tầng 2) — Chia di sản của ông Thương mất năm 2020 (0,5đ)",
+        t: "• <b>Tổng di sản ông Thương (<span class='law-tag'>Đ.612</span>)</b> = 12 tỷ (1/2 TS chung) + 4 tỷ (hưởng từ bà Khanh) = <b>16 tỷ đồng</b>.<br>• Kiểm tra <span class='law-tag'>K1 Đ.644 BLDS 2015</span>: Bà Khanh đã mất (2018); Anh Danh (26t) và Chị Thi (24t) đã thành niên, có khả năng lao động; Bé Minh (13t) đã được hưởng trong di chúc (> 2/3 suất) → Không ai bị trích bù Đ.644.<br>• Chia toàn bộ 16 tỷ theo di chúc hợp pháp cho bà Thư và bé Minh (chia đều): Mỗi người hưởng <b>16 ÷ 2 = 8 tỷ đồng</b>."
+      },
+      {
+        h: "Câu 3 — Thẩm quyền giải quyết tranh chấp (0,5đ)",
+        t: "Đối tượng tranh chấp là bất động sản (căn nhà và xưởng nước đá tại số 12, đường số 3, phường T) → Căn cứ <span class='law-tag'>Điểm c Khoản 1 Điều 39 BLTTDS 2015</span>, người thừa kế gửi đơn đến <b>Tòa án nhân dân nơi có bất động sản tọa lạc</b> (TAND cấp huyện / TAND khu vực nơi có phường T)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN TỔNG HỢP (24 TỶ): Anh Danh = <b>4 tỷ</b> • Chị Thi = <b>4 tỷ</b> • Bà Thư = <b>8 tỷ</b> • Bé Minh = <b>8 tỷ</b>. (Tổng: 4 + 4 + 8 + 8 = 24 tỷ ✓).",
+    trap: "Nhớ kỹ 2 bẫy cực hay thi: (1) <b>Ly thân ≠ Ly hôn</b> → vợ/chồng ly thân vẫn thuộc hàng thừa kế thứ nhất của nhau! (2) <b>Con ngoài giá thú</b> vẫn là con đẻ, có đầy đủ quyền thừa kế như con trong giá thú!"
+  },
+  {
+    id: "tk9",
+    tab: "Bài 9: Ông Tí – Bà Sửu – Bà Dần (Tái hôn • Mới)",
+    badge: "🔥 ĐỀ THAM KHẢO MỚI — TÁI HÔN & CHẾT CÙNG LÚC",
+    title: "Ly hôn vợ cũ + Tái hôn + Chết cùng lúc + Mẹ ruột còn sống (Bà Mùi)",
+    scenario: "Năm 1990, ông Tí kết hôn với bà Sửu và có 01 con trai là anh Thân (1992); 3 năm sau hai người <b>ly hôn</b>. Sau đó ông Tí kết hôn với bà Dần tại TP.HCM, có 02 con là Mẹo (1999) và Thìn (2000). Năm <b>2019</b>, ông Tí và anh Thân bị tai nạn <b>mất cùng lúc</b> (ông Tí không di chúc). Anh Thân có vợ và 02 con sinh đôi là Nhâm, Quý (sinh 2018).<br>Tài sản riêng của ông Tí trước khi lấy bà Dần là mảnh đất trị giá <b>2 tỷ đồng</b>; tài sản chung của ông Tí và bà Dần gồm căn nhà tại TP. Thủ Đức trị giá <b>10 tỷ đồng</b> và các tài sản khác trị giá <b>6 tỷ đồng</b>.<br>Sau khi ông Tí mất, bà Sửu tự chia: Mẹo và Thìn nhận mảnh đất 2 tỷ + tài sản khác 6 tỷ; bà Dần đang nuôi <b>bà Mùi (mẹ ruột ông Tí)</b> nên giữ căn nhà 10 tỷ.<br><br><b>Yêu cầu:</b><br>a) Việc chia của bà Sửu có đúng quy định pháp luật không? Tại sao?<br>b) Chia thừa kế di sản của ông Tí theo quy định pháp luật.<br>c) Nếu tranh chấp, nộp đơn kiện đến cơ quan nào?",
+    checkQ: "Hàng thừa kế thứ nhất của ông Tí có bao nhiêu suất? (Đọc kỹ đề kẻo sót nhân vật bị giấu ở đoạn cuối!)",
+    checkOpts: [
+      "5 suất: Bà Mùi (mẹ), Bà Dần (vợ), Mẹo (con), Thìn (con), và anh Thân (Nhâm & Quý thế vị)",
+      "4 suất: Bà Dần, Mẹo, Thìn, anh Thân",
+      "6 suất: gồm cả bà Sửu (vợ cũ)",
+      "3 suất: Bà Dần, Mẹo, Thìn"
+    ],
+    checkAns: 0,
+    checkExp: "Siêu tỉnh táo! Đề giấu khéo 'bà Mùi (mẹ ông Tí)' ở đoạn dưới cùng! Hàng 1 có đủ 5 suất (Bà Mùi, Bà Dần, Mẹo, Thìn, anh Thân → Nhâm & Quý thế vị). Bà Sửu đã ly hôn nên KHÔNG được hưởng!",
+    steps: [
+      {
+        h: "a) Đánh giá việc phân chia của bà Sửu",
+        t: "• <b>Việc chia của bà Sửu là SAI (trái pháp luật)</b> vì:<br>1. Bà Sửu đã <b>ly hôn</b> ông Tí nên không còn là vợ, không có quyền định đoạt hay hưởng thừa kế (<span class='law-tag'>Đ.651 BLDS 2015</span>).<br>2. Tự ý lấy cả phần tài sản của bà Dần trong khối tài sản chung để chia là xâm phạm quyền sở hữu của bà Dần (<span class='law-tag'>K2 Đ.66 Luật HNGĐ 2014</span>).<br>3. Chia bỏ sót quyền hưởng thừa kế theo pháp luật của <b>bà Mùi</b> (mẹ ruột ông Tí) và 2 cháu <b>Nhâm, Quý</b> (hưởng thế vị phần của anh Thân theo <span class='law-tag'>Đ.652</span>)."
+      },
+      {
+        h: "b) Xác định di sản & Chia thừa kế của ông Tí",
+        t: "• Tổng tài sản chung ông Tí – bà Dần (<span class='law-tag'>K1 Đ.33 Luật HNGĐ 2014</span>): <b>10 + 6 = 16 tỷ đồng</b>.<br>• Chia đôi tài sản chung (<span class='law-tag'>K2 Đ.66 Luật HNGĐ 2014</span>): Phần ông Tí = <b>16 ÷ 2 = 8 tỷ</b> (bà Dần giữ 8 tỷ của riêng bà).<br>• Cộng tài sản riêng ông Tí có trước hôn nhân (<span class='law-tag'>K1 Đ.43 Luật HNGĐ 2014</span>): <b>2 tỷ</b>.<br>→ <b>Tổng di sản của ông Tí (<span class='law-tag'>Đ.612 BLDS 2015</span>) = 8 + 2 = 10 tỷ đồng.</b><br>• Ông Tí không để lại di chúc → chia theo pháp luật (<span class='law-tag'>Điểm a K1 Đ.650</span>).<br>• Hàng thừa kế thứ nhất (<span class='law-tag'>Điểm a K1 Đ.651</span>) gồm <b>05 suất</b>: <b>Bà Mùi</b> (mẹ đẻ), <b>Bà Dần</b> (vợ), <b>Mẹo</b> (con), <b>Thìn</b> (con), <b>Anh Thân</b> (con riêng). <i>(Bà Sửu đã ly hôn & vợ anh Thân là con dâu nên không được hưởng).</i><br>• Mỗi suất (<span class='law-tag'>K2 Đ.651</span>) = <b>10 ÷ 5 = 2 tỷ đồng</b>.<br>• Vì anh Thân chết cùng lúc với ông Tí → 2 con anh Thân là <b>Nhâm và Quý</b> hưởng <b>thừa kế thế vị</b> (<span class='law-tag'>Đ.652</span>): mỗi cháu <b>2 ÷ 2 = 1 tỷ đồng</b>."
+      },
+      {
+        h: "c) Thẩm quyền giải quyết tranh chấp",
+        t: "Đối tượng tranh chấp có bất động sản là căn nhà tọa lạc tại TP. Thủ Đức → Căn cứ <span class='law-tag'>Điểm c Khoản 1 Điều 39 BLTTDS 2015</span>, thẩm quyền thuộc về <b>Tòa án nhân dân TP. Thủ Đức</b> (nay theo mô hình tổ chức mới từ 2025 là TAND khu vực nơi có bất động sản tọa lạc)."
+      }
+    ],
+    conclusion: "✅ KẾT LUẬN CHIA DI SẢN (10 TỶ): Bà Mùi = <b>2 tỷ</b> • Bà Dần = <b>2 tỷ</b> (chưa tính 8 tỷ TS chung của bà) • Mẹo = <b>2 tỷ</b> • Thìn = <b>2 tỷ</b> • Cháu Nhâm = <b>1 tỷ</b> • Cháu Quý = <b>1 tỷ</b>. (Tổng: 2+2+2+2+1+1 = 10 tỷ ✓).",
+    trap: "Khi làm bài thi Thừa kế, BẮT BUỘC gạch chân hết mọi nhân vật xuất hiện từ đầu đến cuối đề (như <b>bà Mùi</b> bị giấu ở câu áp chót!) để không bao giờ chia thiếu suất!"
   }
 ];
 
@@ -2552,6 +2874,33 @@ const QUESTION_BANK = [
 ];
 
 // =========================================================================
+// 4B. BỘ 3 ĐỀ THI THỬ CHUẨN USSH 75 PHÚT (24 CÂU TN 6Đ + 2 BÀI TỰ LUẬN 4Đ)
+// =========================================================================
+const FULL_EXAMS = [
+  {
+    id: 0,
+    title: "Đề Thi Thử Số 1 — Chuẩn USSH (75 Phút)",
+    mcqIds: [1, 2, 5, 7, 8, 9, 13, 15, 17, 21, 24, 25, 28, 30, 31, 33, 34, 39, 41, 43, 46, 48, 50, 51],
+    essayCrimId: "hs8",
+    essayInhId: "tk7"
+  },
+  {
+    id: 1,
+    title: "Đề Thi Thử Số 2 — Chuẩn USSH (75 Phút)",
+    mcqIds: [3, 4, 6, 11, 12, 16, 18, 19, 20, 23, 26, 27, 29, 32, 35, 36, 38, 40, 42, 44, 47, 49, 52, 54],
+    essayCrimId: "hs9",
+    essayInhId: "tk8"
+  },
+  {
+    id: 2,
+    title: "Đề Thi Thử Số 3 — Chuẩn USSH (75 Phút)",
+    mcqIds: [2, 4, 5, 8, 10, 14, 16, 17, 21, 22, 24, 29, 30, 31, 33, 34, 37, 39, 41, 45, 46, 50, 53, 55],
+    essayCrimId: "hs2",
+    essayInhId: "tk9"
+  }
+];
+
+// =========================================================================
 // 5. STATE & LOGIC
 // =========================================================================
 const STORAGE_KEY = "ussh_pldc_giahan_v2";
@@ -2575,6 +2924,12 @@ let state = {
   kOpenIds: { k1: true },
   crimIdx: 0,
   inhIdx: 0,
+  feIdx: 0,
+  feQuestions: [],
+  feAnswers: {},
+  feSubmitted: false,
+  feTimerSec: 4500,
+  feTimerId: null,
   history: { testsDone: 0, bestScore: null, wrongIds: [], starredIds: [] }
 };
 
@@ -2634,10 +2989,15 @@ function stopTimer() {
     clearInterval(state.timerId);
     state.timerId = null;
   }
+  if (state.feTimerId) {
+    clearInterval(state.feTimerId);
+    state.feTimerId = null;
+  }
 }
 
 const ALL_SCREENS = [
   "screenHome",
+  "screenFullExam",
   "screenKnowledge",
   "screenCriminal",
   "screenInheritance",
@@ -2883,6 +3243,199 @@ function toggleCaseSolution(prefix) {
   btn.textContent = isHidden
     ? "📖 Xem bài giải chuẩn chi tiết (có đủ Điều, Khoản)"
     : "🔽 Ẩn bài giải để tự nhẩm lại";
+}
+
+// ===== FULL 75-MINUTE EXAM (TRẮC NGHIỆM 6Đ + TỰ LUẬN 4Đ) =====
+function openFullExamMenu(examIdx) {
+  stopTimer();
+  const exam = FULL_EXAMS[examIdx];
+  state.feIdx = examIdx;
+  state.feQuestions = exam.mcqIds.map(id => prepareQuestion(QUESTION_BANK.find(q => q.id === id)));
+  state.feAnswers = {};
+  state.feSubmitted = false;
+  state.feTimerSec = 75 * 60;
+
+  document.getElementById("feTitlePill").textContent = "🎓 " + exam.title;
+  document.getElementById("feSubmitBtn").classList.remove("hidden");
+  document.getElementById("feScoreBanner").classList.add("hidden");
+  document.getElementById("feScoreBanner").innerHTML = "";
+  updateFeTimer();
+  updateFeProgress();
+
+  state.feTimerId = setInterval(() => {
+    state.feTimerSec--;
+    updateFeTimer();
+    if (state.feTimerSec <= 0) {
+      stopTimer();
+      alert("Hết thời gian 75 phút! Hệ thống tự động nộp bài và mở đáp án chi tiết.");
+      submitFullExam();
+    }
+  }, 1000);
+
+  renderFullExamBody();
+  showScreen("screenFullExam");
+}
+
+function updateFeTimer() {
+  const m = Math.floor(state.feTimerSec / 60);
+  const s = state.feTimerSec % 60;
+  document.getElementById("feTimer").textContent =
+    `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function updateFeProgress() {
+  const done = Object.keys(state.feAnswers).length;
+  document.getElementById("feProgressPill").textContent = `TN: ${done}/${state.feQuestions.length}`;
+}
+
+function renderFullExamBody() {
+  const exam = FULL_EXAMS[state.feIdx];
+  const crim = CRIMINAL_CASES.find(c => c.id === exam.essayCrimId);
+  const inh = INHERITANCE_CASES.find(c => c.id === exam.essayInhId);
+
+  let mcqHtml = state.feQuestions.map((qObj, qIdx) => {
+    const chosen = state.feAnswers[qIdx];
+    const optsHtml = qObj.options.map((opt, oIdx) => {
+      let cls = "fe-opt";
+      if (state.feSubmitted) {
+        if (opt.isCorrect) cls += " correct";
+        else if (chosen === oIdx) cls += " wrong";
+      } else if (chosen === oIdx) {
+        cls += " selected";
+      }
+      return `
+        <button class="${cls}" ${state.feSubmitted ? "disabled" : ""} onclick="selectFeOption(${qIdx}, ${oIdx})">
+          <b>${LETTERS[oIdx]}.</b> <span>${opt.text}</span>
+        </button>
+      `;
+    }).join("");
+
+    let expHtml = "";
+    if (state.feSubmitted) {
+      const isRight = chosen !== undefined && qObj.options[chosen].isCorrect;
+      expHtml = `<div class="qc-fb ${isRight ? "ok" : "no"}" style="margin-top:8px;"><b>${isRight ? "✓ Đúng (+0,25đ)" : "✕ Chưa đúng"}:</b> ${qObj.exp}</div>`;
+    }
+
+    return `
+      <div class="fe-q-card">
+        <div class="fe-q-title">Câu ${qIdx + 1}. ${qObj.q}</div>
+        <div class="fe-opts">${optsHtml}</div>
+        ${expHtml}
+      </div>
+    `;
+  }).join("");
+
+  const renderEssaySolution = (c) => `
+    <div class="solution-wrap">
+      <div style="font-weight:800; color:var(--navy); margin-bottom:10px;">📖 ĐÁP ÁN CHUẨN & CĂN CỨ ĐIỀU LUẬT:</div>
+      ${c.steps.map(s => `<div class="sol-step"><h4>${s.h}</h4><div>${s.t}</div></div>`).join("")}
+      <div class="sol-conclusion">${c.conclusion}</div>
+      <div class="callout-warn" style="margin-top:10px;"><b>⚠️ Lưu ý chấm điểm:</b> ${c.trap}</div>
+    </div>
+  `;
+
+  const savedCrim = document.getElementById("feEssayCrim") ? document.getElementById("feEssayCrim").value : "";
+  const savedInh = document.getElementById("feEssayInh") ? document.getElementById("feEssayInh").value : "";
+
+  const html = `
+    <div class="full-exam-section">
+      <div class="section-title" style="margin-top:0;">PHẦN I. TRẮC NGHIỆM KHÁCH QUAN (6,0 điểm — 24 câu × 0,25 điểm)</div>
+      <p style="font-size:13.5px; color:var(--muted); margin-top:0;">Chọn 01 đáp án đúng nhất cho mỗi câu. Hệ thống sẽ tự chấm Phần I ngay khi Gia Hân bấm Nộp bài.</p>
+      ${mcqHtml}
+    </div>
+
+    <div class="full-exam-section">
+      <div class="section-title" style="margin-top:0;">PHẦN II. TỰ LUẬN TÌNH HUỐNG (4,0 điểm — 02 câu × 2,0 điểm)</div>
+      <p style="font-size:13.5px; color:var(--muted); margin-top:0;">Gia Hân gõ dàn ý hoặc bài làm trực tiếp vào khung bên dưới (nhớ ghi rõ Điều, Khoản!). Khi bấm Nộp bài, đáp án chuẩn sẽ mở ra để tự đối chiếu và chấm điểm.</p>
+
+      <div class="case-box">
+        <div class="case-badge-row"><span class="case-source">CÂU TỰ LUẬN 1 (2,0 ĐIỂM) • LUẬT HÌNH SỰ</span></div>
+        <h3 style="margin:0 0 8px; font-size:16.5px; color:var(--navy);">${crim.title}</h3>
+        <div class="case-scenario">${crim.scenario}</div>
+        <textarea id="feEssayCrim" class="essay-textarea" placeholder="Gõ bài làm / dàn ý 4 yếu tố cấu thành tội phạm & kết luận Điều, Khoản tại đây..." ${state.feSubmitted ? "readonly" : ""}>${savedCrim}</textarea>
+        ${state.feSubmitted ? renderEssaySolution(crim) : ""}
+      </div>
+
+      <div class="case-box" style="margin-bottom:0;">
+        <div class="case-badge-row"><span class="case-source">CÂU TỰ LUẬN 2 (2,0 ĐIỂM) • LUẬT DÂN SỰ & THỪA KẾ</span></div>
+        <h3 style="margin:0 0 8px; font-size:16.5px; color:var(--navy);">${inh.title}</h3>
+        <div class="case-scenario">${inh.scenario}</div>
+        <textarea id="feEssayInh" class="essay-textarea" placeholder="Gõ bài làm / các bước chia thừa kế, thẩm quyền Tòa án & căn cứ Điều, Khoản tại đây..." ${state.feSubmitted ? "readonly" : ""}>${savedInh}</textarea>
+        ${state.feSubmitted ? renderEssaySolution(inh) : ""}
+      </div>
+    </div>
+  `;
+
+  document.getElementById("feBody").innerHTML = html;
+}
+
+function selectFeOption(qIdx, oIdx) {
+  if (state.feSubmitted) return;
+  state.feAnswers[qIdx] = oIdx;
+  updateFeProgress();
+  // Update button styling in place without losing textarea focus/scroll
+  const cards = document.querySelectorAll("#feBody .fe-q-card");
+  if (cards[qIdx]) {
+    cards[qIdx].querySelectorAll(".fe-opt").forEach((btn, idx) => {
+      btn.classList.toggle("selected", idx === oIdx);
+    });
+  }
+}
+
+function confirmQuitFullExam() {
+  if (state.feSubmitted || confirm("Thoát Đề Thi Thử 75 Phút? Tiến trình bài làm hiện tại sẽ không được lưu.")) {
+    goHome();
+  }
+}
+
+function confirmSubmitFullExam() {
+  const done = Object.keys(state.feAnswers).length;
+  const total = state.feQuestions.length;
+  const msg = done < total
+    ? `Gia Hân mới chọn ${done}/${total} câu Trắc nghiệm. Vẫn muốn nộp bài để chấm điểm & mở đáp án Tự luận?`
+    : `Đã làm đủ ${total}/${total} câu Trắc nghiệm. Nộp bài để chấm điểm & xem đáp án Tự luận nhé?`;
+  if (confirm(msg)) submitFullExam();
+}
+
+function submitFullExam() {
+  stopTimer();
+  state.feSubmitted = true;
+
+  let correctMcq = 0;
+  state.feQuestions.forEach((qObj, idx) => {
+    const c = state.feAnswers[idx];
+    if (c !== undefined && qObj.options[c].isCorrect) correctMcq++;
+  });
+  const mcqScore = Math.round(correctMcq * 0.25 * 100) / 100;
+
+  document.getElementById("feSubmitBtn").classList.add("hidden");
+  renderFullExamBody();
+
+  const banner = document.getElementById("feScoreBanner");
+  banner.classList.remove("hidden");
+  banner.innerHTML = `
+    <div class="sol-conclusion" style="margin-top:0;">
+      <div style="font-size:17px; margin-bottom:6px;">🎯 KẾT QUẢ PHẦN I (TRẮC NGHIỆM): <b>${mcqScore} / 6,0 điểm</b> (Đúng ${correctMcq} / ${state.feQuestions.length} câu)</div>
+      <div style="font-size:14px; font-weight:500;">Bên dưới đã mở đầy đủ Đáp án chuẩn & Điều luật cho Phần II Tự luận (4,0 điểm). Gia Hân tự đối chiếu bài làm rồi nhập điểm tự chấm vào ô dưới để tính Tổng điểm nhé:</div>
+      <div class="self-grade-box">
+        <div>
+          <b>Tự chấm Phần II (tối đa 4,0đ):</b>
+          <input type="number" id="feSelfEssay" class="grade-input" min="0" max="4" step="0.25" value="3.5" oninput="updateFeTotal(${mcqScore})">
+          <span style="font-size:13px; color:var(--muted);"> / 4,0đ</span>
+        </div>
+        <div style="font-size:18px; font-weight:800; color:var(--navy);" id="feTotalScore">🏆 Tổng điểm: ${Math.min(10, mcqScore + 3.5).toFixed(2)} / 10</div>
+      </div>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateFeTotal(mcqScore) {
+  let e = parseFloat(document.getElementById("feSelfEssay").value);
+  if (isNaN(e) || e < 0) e = 0;
+  if (e > 4) e = 4;
+  const total = Math.round((mcqScore + e) * 100) / 100;
+  document.getElementById("feTotalScore").textContent = `🏆 Tổng điểm: ${total.toFixed(2)} / 10`;
 }
 
 // ===== START QUIZ / EXAM =====
